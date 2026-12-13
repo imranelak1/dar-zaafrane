@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T10:58:53Z",
+  "title": "Design System: Dar Zaafrane",
+  "extensions": {
+    "colorMeta": {
+      "majorelle": {
+        "role": "primary",
+        "displayName": "Majorelle Blue",
+        "canonical": "#3445A8",
+        "oklch": "oklch(43.8% 0.159 270.9)",
+        "tonalRamp": [
+          "#060A19",
+          "#151E52",
+          "#293789",
+          "#4256B9",
+          "#6079DF",
+          "#869FFA",
+          "#B5C7FF",
+          "#E8EEFF"
+        ]
+      },
+      "majorelle-deep": {
+        "role": "primary",
+        "displayName": "Deep Majorelle",
+        "canonical": "#1E2766",
+        "oklch": "oklch(30.7% 0.110 272.0)",
+        "tonalRamp": [
+          "#080A15",
+          "#1A2245",
+          "#313D74",
+          "#4C5C9F",
+          "#6C7DC3",
+          "#90A2E1",
+          "#BAC7F5",
+          "#E9EEFF"
+        ]
+      },
+      "majorelle-tint": {
+        "role": "primary",
+        "displayName": "Majorelle Tint",
+        "canonical": "#E3E7FA",
+        "oklch": "oklch(93.1% 0.026 276.4)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#23252D",
+          "#3F414E",
+          "#5D6070",
+          "#7E8192",
+          "#A1A4B3",
+          "#C6C8D4",
+          "#EDEEF2"
+        ]
+      },
+      "shell-muted": {
+        "role": "neutral",
+        "displayName": "Wall Muted Text",
+        "canonical": "#D3D8F5",
+        "oklch": "oklch(88.7% 0.040 277.8)",
+        "tonalRamp": [
+          "#0A0B0F",
+          "#222431",
+          "#3D4054",
+          "#5B5F78",
+          "#7C809A",
+          "#9FA3BB",
+          "#C5C8D9",
+          "#EDEEF4"
+        ]
+      },
+      "wall-tile": {
+        "role": "primary",
+        "displayName": "Glazed Tile Blue",
+        "canonical": "#3B4EB6",
+        "oklch": "oklch(47.1% 0.165 270.8)",
+        "tonalRamp": [
+          "#040033",
+          "#10046B",
+          "#20288E",
+          "#3648AF",
+          "#4F66D1",
+          "#6B85F3",
+          "#A6BBFE",
+          "#E9EEFE"
+        ]
+      },
+      "wall-joint": {
+        "role": "primary",
+        "displayName": "Joint Blue",
+        "canonical": "#2B3A94",
+        "oklch": "oklch(39.4% 0.148 270.8)",
+        "tonalRamp": [
+          "#040032",
+          "#0F0A66",
+          "#212D86",
+          "#384BA6",
+          "#5269C7",
+          "#6E87E9",
+          "#A6BBFD",
+          "#E9EEFE"
+        ]
+      },
+      "lemon": {
+        "role": "secondary",
+        "displayName": "Lemon",
+        "canonical": "#F4C430",
+        "oklch": "oklch(84.0% 0.160 89.2)",
+        "tonalRamp": [
+          "#110A00",
+          "#302300",
+          "#523F00",
+          "#785D01",
+          "#A07D04",
+          "#C7A027",
+          "#E2C77F",
+          "#F7EED6"
+        ]
+      },
+      "lemon-tint": {
+        "role": "secondary",
+        "displayName": "Lemon Tint",
+        "canonical": "#FDF1C7",
+        "oklch": "oklch(95.7% 0.056 94.0)",
+        "tonalRamp": [
+          "#0D0B06",
+          "#2A2511",
+          "#4A4223",
+          "#6B613C",
+          "#8D825C",
+          "#AFA583",
+          "#D0C9B1",
+          "#F1EEE6"
+        ]
+      },
+      "lemon-tint-ink": {
+        "role": "secondary",
+        "displayName": "Lemon Tint Ink",
+        "canonical": "#4A3800",
+        "oklch": "oklch(35.1% 0.072 88.5)",
+        "tonalRamp": [
+          "#0E0B05",
+          "#2E240A",
+          "#4F4017",
+          "#725F2F",
+          "#948050",
+          "#B5A379",
+          "#D5C8AA",
+          "#F3EEE3"
+        ]
+      },
+      "cactus": {
+        "role": "tertiary",
+        "displayName": "Cactus Green",
+        "canonical": "#2F6B45",
+        "oklch": "oklch(47.7% 0.088 153.6)",
+        "tonalRamp": [
+          "#060D08",
+          "#0C2C19",
+          "#1B4D2F",
+          "#356F4A",
+          "#57926A",
+          "#80B38F",
+          "#B0D4BA",
+          "#E6F2E9"
+        ]
+      },
+      "cactus-tint": {
+        "role": "tertiary",
+        "displayName": "Cactus Tint",
+        "canonical": "#D4EBDC",
+        "oklch": "oklch(91.9% 0.032 157.2)",
+        "tonalRamp": [
+          "#090C0A",
+          "#1E2821",
+          "#36473C",
+          "#53675A",
+          "#74887B",
+          "#98AA9E",
+          "#C0CDC4",
+          "#EBF0ED"
+        ]
+      },
+      "cactus-tint-ink": {
+        "role": "tertiary",
+        "displayName": "Cactus Tint Ink",
+        "canonical": "#0E3A20",
+        "oklch": "oklch(31.1% 0.067 153.6)",
+        "tonalRamp": [
+          "#070D08",
+          "#142B1C",
+          "#284B34",
+          "#426C50",
+          "#638E70",
+          "#8AB095",
+          "#B6D1BD",
+          "#E8F1EA"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16193A",
+        "oklch": "oklch(23.1% 0.063 276.4)",
+        "tonalRamp": [
+          "#0A0B11",
+          "#202337",
+          "#3A3F5F",
+          "#585E84",
+          "#787FA8",
+          "#9CA3C7",
+          "#C2C8E2",
+          "#ECEEF8"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute",
+        "canonical": "#4D5275",
+        "oklch": "oklch(44.9% 0.058 277.5)",
+        "tonalRamp": [
+          "#0A0B10",
+          "#212336",
+          "#3B405C",
+          "#595E82",
+          "#7A80A5",
+          "#9DA3C4",
+          "#C3C8E0",
+          "#ECEEF7"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#F4F6FB",
+        "oklch": "oklch(97.3% 0.007 268.5)",
+        "tonalRamp": [
+          "#0A0B0E",
+          "#242529",
+          "#404246",
+          "#5F6165",
+          "#808287",
+          "#A3A5AA",
+          "#C7C9CE",
+          "#ECEEF3"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "frieze-glaze": {
+        "role": "neutral",
+        "displayName": "Glaze White",
+        "canonical": "#FBFBF8",
+        "oklch": "oklch(98.7% 0.004 106.5)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#222220",
+          "#3B3B38",
+          "#555553",
+          "#72726F",
+          "#8F8F8D",
+          "#BEBEBB",
+          "#EEEEEE"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#DDE1EE",
+        "oklch": "oklch(91.1% 0.018 272.3)",
+        "tonalRamp": [
+          "#0B0B0D",
+          "#23252A",
+          "#3F424B",
+          "#5D616C",
+          "#7E828D",
+          "#A1A5AF",
+          "#C6C9D0",
+          "#EDEEF1"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#7D82A3",
+        "oklch": "oklch(61.4% 0.050 278.1)",
+        "tonalRamp": [
+          "#0A0B10",
+          "#212434",
+          "#3C4059",
+          "#5A5F7D",
+          "#7B80A0",
+          "#9EA3C0",
+          "#C4C8DD",
+          "#EDEEF6"
+        ]
+      },
+      "status-recue": {
+        "role": "status",
+        "displayName": "Reçue Periwinkle",
+        "canonical": "#7D88D6",
+        "oklch": "oklch(65.1% 0.117 276.5)",
+        "tonalRamp": [
+          "#080A15",
+          "#1D2046",
+          "#353B76",
+          "#5159A1",
+          "#717BC6",
+          "#949FE4",
+          "#BDC6F7",
+          "#EAEEFF"
+        ]
+      },
+      "status-preparation": {
+        "role": "tertiary",
+        "displayName": "Terracotta",
+        "canonical": "#C0603A",
+        "oklch": "oklch(59.7% 0.134 41.5)",
+        "tonalRamp": [
+          "#1A0400",
+          "#3E1100",
+          "#652203",
+          "#8F3405",
+          "#B0522B",
+          "#D2704A",
+          "#FCA483",
+          "#FEE9E2"
+        ]
+      },
+      "status-pending": {
+        "role": "status",
+        "displayName": "Pending Slate",
+        "canonical": "#B9BFD9",
+        "oklch": "oklch(80.8% 0.037 275.2)",
+        "tonalRamp": [
+          "#0A0B0F",
+          "#222430",
+          "#3D4153",
+          "#5B6076",
+          "#7C8199",
+          "#9FA4BA",
+          "#C5C8D8",
+          "#EDEEF4"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error Red",
+        "canonical": "#B3261E",
+        "oklch": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#180504",
+          "#4D0101",
+          "#800404",
+          "#AF251D",
+          "#D74D40",
+          "#F67C6C",
+          "#FFB3A8",
+          "#FFE9E5"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0F1230",
+        "oklch": "oklch(19.9% 0.059 275.4)",
+        "tonalRamp": [
+          "#0A0B10",
+          "#202436",
+          "#3A405D",
+          "#585F83",
+          "#7880A6",
+          "#9CA3C5",
+          "#C2C8E1",
+          "#ECEEF7"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "#171B40",
+        "oklch": "oklch(24.2% 0.070 275.3)",
+        "tonalRamp": [
+          "#090B11",
+          "#1F2339",
+          "#393F62",
+          "#565E88",
+          "#767FAC",
+          "#9AA3CB",
+          "#C1C8E5",
+          "#EBEEF9"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#2E335E",
+        "oklch": "oklch(33.9% 0.075 276.6)",
+        "tonalRamp": [
+          "#090B12",
+          "#1F233B",
+          "#393F64",
+          "#565D8B",
+          "#767FAF",
+          "#9AA2CE",
+          "#C1C7E7",
+          "#EBEEF9"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Night Text",
+        "canonical": "#E9EBF8",
+        "oklch": "oklch(94.2% 0.018 279.1)",
+        "tonalRamp": [
+          "#0B0B0D",
+          "#24252A",
+          "#40414A",
+          "#5F606B",
+          "#80818D",
+          "#A3A4AF",
+          "#C7C9D0",
+          "#EEEEF1"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#B1B5D8",
+        "oklch": "oklch(78.2% 0.050 280.0)",
+        "tonalRamp": [
+          "#0A0B10",
+          "#222433",
+          "#3D4059",
+          "#5B5E7D",
+          "#7C80A0",
+          "#9FA3C0",
+          "#C5C7DD",
+          "#EDEEF6"
+        ]
+      },
+      "night-periwinkle": {
+        "role": "primary",
+        "displayName": "Night Periwinkle",
+        "canonical": "#B8C1FF",
+        "oklch": "oklch(82.6% 0.088 277.9)",
+        "tonalRamp": [
+          "#090A13",
+          "#1F223E",
+          "#393D69",
+          "#565C92",
+          "#767DB6",
+          "#99A1D4",
+          "#C0C7EC",
+          "#EBEEFB"
+        ]
+      },
+      "night-majorelle-bright": {
+        "role": "primary",
+        "displayName": "Night Bright Majorelle",
+        "canonical": "#8E9BFF",
+        "oklch": "oklch(72.2% 0.146 276.5)",
+        "tonalRamp": [
+          "#070031",
+          "#180664",
+          "#2C2A84",
+          "#4348A4",
+          "#5D66C5",
+          "#7985E6",
+          "#ACB8FF",
+          "#EAEEFF"
+        ]
+      },
+      "night-cactus": {
+        "role": "tertiary",
+        "displayName": "Night Cactus",
+        "canonical": "#7FCB98",
+        "oklch": "oklch(77.9% 0.105 153.9)",
+        "tonalRamp": [
+          "#040E07",
+          "#032E16",
+          "#0A4F2B",
+          "#267245",
+          "#4B9465",
+          "#77B68B",
+          "#AAD6B7",
+          "#E4F3E8"
+        ]
+      },
+      "night-shell-muted": {
+        "role": "neutral",
+        "displayName": "Night Wall Muted",
+        "canonical": "#B9C0EC",
+        "oklch": "oklch(81.7% 0.062 277.8)",
+        "tonalRamp": [
+          "#0A0B11",
+          "#212337",
+          "#3B3F5E",
+          "#595E84",
+          "#797FA7",
+          "#9DA2C7",
+          "#C3C7E2",
+          "#ECEEF7"
+        ]
+      },
+      "night-wall-tile": {
+        "role": "primary",
+        "displayName": "Night Tile",
+        "canonical": "#24307A",
+        "oklch": "oklch(34.7% 0.126 271.3)",
+        "tonalRamp": [
+          "#04032E",
+          "#10135C",
+          "#25317B",
+          "#3D4E9A",
+          "#576BBB",
+          "#7389DC",
+          "#A7BBFD",
+          "#E8EEFF"
+        ]
+      },
+      "night-wall-joint": {
+        "role": "primary",
+        "displayName": "Night Joint",
+        "canonical": "#18205A",
+        "oklch": "oklch(27.7% 0.104 271.8)",
+        "tonalRamp": [
+          "#040528",
+          "#121952",
+          "#283470",
+          "#41508E",
+          "#5C6DAE",
+          "#798BCF",
+          "#A9BBF8",
+          "#E9EEFE"
+        ]
+      },
+      "backdrop-ground": {
+        "role": "neutral",
+        "displayName": "Backdrop Ground",
+        "canonical": "#E6E9F4",
+        "oklch": "oklch(93.5% 0.015 273.8)",
+        "tonalRamp": [
+          "#0A0B10",
+          "#1F2129",
+          "#383A43",
+          "#52555E",
+          "#6F717B",
+          "#8C8F99",
+          "#BBBDC6",
+          "#EDEEF1"
+        ]
+      },
+      "backdrop-tile": {
+        "role": "neutral",
+        "displayName": "Backdrop Tile",
+        "canonical": "#DCE0EF",
+        "oklch": "oklch(90.8% 0.021 274.0)",
+        "tonalRamp": [
+          "#090B11",
+          "#1E212C",
+          "#373A46",
+          "#515561",
+          "#6D717E",
+          "#8B8F9C",
+          "#BABDCA",
+          "#EDEEF2"
+        ]
+      },
+      "backdrop-joint": {
+        "role": "neutral",
+        "displayName": "Backdrop Joint",
+        "canonical": "#CFD4E8",
+        "oklch": "oklch(87.2% 0.028 274.6)",
+        "tonalRamp": [
+          "#090B13",
+          "#1D212F",
+          "#363A49",
+          "#505465",
+          "#6C7182",
+          "#8A8EA1",
+          "#B9BDCE",
+          "#EDEEF3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "House name on the login header (M3 displaySmall)."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "ETA minutes on the tracking panel (M3 displayMedium, w800, tabular)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "House name in the expanded menu header, raised to 800 there (M3 headlineMedium); dish name on the detail screen; ETA on the live-order bar at 800."
+      },
+      "headline-small": {
+        "displayName": "Headline Small",
+        "purpose": "Menu section heads, screen headings and the price on the dish detail screen (M3 headlineSmall)."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "App-bar titles at 22/28 w700, empty-state titles, detail subheads (M3 titleLarge)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dish names, kitchen column heads, order numbers (M3 titleMedium)."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Filled-button labels at 700, courier and reviewer names (M3 titleSmall)."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Prices and totals: titleMedium at 700 with tabular figures."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Dish descriptions, search placeholder, login strapline (M3 bodyLarge)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Messages, notices, snackbar text, order lines, the menu header cuisine and ETA line (M3 bodyMedium)."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Ingredients lines, addresses, timestamps (M3 bodySmall)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, tags, text and outlined buttons, counts (M3 labelLarge, w600)."
+      },
+      "label-medium": {
+        "displayName": "Label Medium",
+        "purpose": "Ratings, nav labels at 12sp (700 selected / 500 unselected), sold-out line (M3 labelMedium)."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Étoile labels and stamped step times, review dates (M3 labelSmall)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "map-pin",
+        "value": "0 3px 8px rgba(0, 0, 0, 0.25)",
+        "purpose": "The one designed shadow: lifts the round restaurant, home and courier pins off OpenStreetMap tiles."
+      },
+      {
+        "name": "flow-flat",
+        "value": "none",
+        "purpose": "Everything in the flow (cards, rows, app bars, navigation, sheets, dialogs) runs at elevation 0 with surface tint disabled; the zellige wall and frieze are flat pattern with no relief. Floating overlays (snackbar, popup menus, extended FABs) keep untuned Material 3 default elevation."
+      },
+      {
+        "name": "device-frame",
+        "value": "0 24px 60px rgba(22, 25, 58, 0.2)",
+        "purpose": "Web presentation only: the drawn phone on the pale zellige backdrop. Chrome outside the app, not part of its vocabulary."
+      }
+    ],
+    "motion": [
+      {
+        "name": "etoiles-track-fill",
+        "value": "600ms cubic-bezier(0.215, 0.61, 0.355, 1)",
+        "purpose": "Les étoiles: the status track advances (Curves.easeOutCubic). Zero when MediaQuery.disableAnimations."
+      },
+      {
+        "name": "etoile-scale",
+        "value": "420ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+        "purpose": "Les étoiles: a reached khatam scales 0.82 to 1 (Curves.easeOutBack). Zero when MediaQuery.disableAnimations."
+      },
+      {
+        "name": "etoile-fill",
+        "value": "300ms linear",
+        "purpose": "Les étoiles: khatam fill and ring colour change (AnimatedContainer). Zero when MediaQuery.disableAnimations."
+      },
+      {
+        "name": "menu-category-jump",
+        "value": "420ms cubic-bezier(0.215, 0.61, 0.355, 1)",
+        "purpose": "Tapping a category chip scrolls the menu to its section; jumps instantly when MediaQuery.disableAnimations."
+      },
+      {
+        "name": "role-switch",
+        "value": "280ms linear",
+        "purpose": "Cross-fade between login and the client, restaurateur and courier shells (AnimatedSwitcher). Zero when MediaQuery.disableAnimations."
+      },
+      {
+        "name": "header-title-fade",
+        "value": "180ms linear",
+        "purpose": "Opacity-only fade of the house name into the collapsed menu app bar."
+      },
+      {
+        "name": "ripple",
+        "value": "InkSparkle",
+        "purpose": "Material 3 sparkle ink splash on every tappable surface."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "0px",
+        "purpose": "Phone: bottom NavigationBar, single-column screens."
+      },
+      {
+        "name": "phone-frame",
+        "value": "600px",
+        "purpose": "Web only: a browser window >= 600 wide shows the app inside a drawn 412 x 892 phone on the pale zellige backdrop; the app then sees a 412 screen. ?cadre=non disables the frame."
+      },
+      {
+        "name": "split",
+        "value": "720px",
+        "purpose": "Login header and form side by side; dish detail photo beside details (width > 720)."
+      },
+      {
+        "name": "rail",
+        "value": "840px",
+        "purpose": "NavigationRail replaces the bottom bar (>= 840); tracking map beside its panel (> 840)."
+      },
+      {
+        "name": "kitchen-columns",
+        "value": "1000px",
+        "purpose": "Kitchen board shows four status columns (>= 1000)."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Majorelle filled button for the commit action of a screen: sign in, place the order, advance a kitchen order.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Valider la commande · 159 DH</button>",
+      "css": ".ds-btn-primary { font-family: Alexandria, system-ui, sans-serif; background: #3445A8; color: #FFFFFF; min-height: 52px; min-width: 64px; padding: 0 24px; border: none; border-radius: 12px; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.1px; font-variant-numeric: tabular-nums; cursor: pointer; } .ds-btn-primary { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0); transition: box-shadow 150ms linear; } .ds-btn-primary:hover { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.08); } .ds-btn-primary:focus-visible { outline: none; box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.10); } .ds-btn-primary:active { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.10); }"
+    },
+    {
+      "name": "Lemon Button",
+      "kind": "button",
+      "refersTo": "button-lemon",
+      "description": "Lemon filled button for an action on the user's own things: add this dish with its price, rate my delivered dishes (which leads with an ink outline khatam).",
+      "html": "<button class=\"ds-btn-lemon\" type=\"button\">Ajouter · 110 DH</button>",
+      "css": ".ds-btn-lemon { font-family: Alexandria, system-ui, sans-serif; background: #F4C430; color: #16193A; min-height: 52px; min-width: 64px; padding: 0 24px; border: none; border-radius: 12px; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.1px; font-variant-numeric: tabular-nums; cursor: pointer; } .ds-btn-lemon { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0); transition: box-shadow 150ms linear; } .ds-btn-lemon:hover { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.08); } .ds-btn-lemon:focus-visible { outline: none; box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.10); } .ds-btn-lemon:active { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.10); }"
+    },
+    {
+      "name": "Category Chips",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Pinned, scroll-spied category bar on the ground; the chip for the section in view floods lemon.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-selected\" type=\"button\" aria-pressed=\"true\">Entrées</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Plats</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Desserts</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Boissons</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; padding: 12px 16px; background: #F4F6FB; } .ds-chip { font-family: Alexandria, system-ui, sans-serif; background: #FFFFFF; color: #16193A; border: 1px solid #DDE1EE; border-radius: 9999px; padding: 5px 14px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; cursor: pointer; } .ds-chip { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0); transition: box-shadow 150ms linear; } .ds-chip:hover { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.08); } .ds-chip:focus-visible { outline: none; box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.10); } .ds-chip:active { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.10); } .ds-chip-selected { background: #F4C430; border-color: #F4C430; font-weight: 700; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White outlined field with 12dp corners; the stroke turns Majorelle at 2dp on focus, error red on error.",
+      "html": "<div class=\"ds-fields\"><input class=\"ds-input\" type=\"email\" placeholder=\"Adresse e-mail\" aria-label=\"Adresse e-mail\"><input class=\"ds-input ds-input-error\" type=\"password\" placeholder=\"Mot de passe\" aria-label=\"Mot de passe\" aria-invalid=\"true\"><span class=\"ds-input-msg\">Saisissez votre mot de passe.</span></div>",
+      "css": ".ds-fields { display: flex; flex-direction: column; gap: 16px; width: 320px; } .ds-input { font-family: Alexandria, system-ui, sans-serif; background: #FFFFFF; color: #16193A; border: 1px solid #7D82A3; border-radius: 12px; padding: 15px 16px; font-size: 16px; line-height: 24px; letter-spacing: 0.5px; outline: none; caret-color: #3445A8; transition: border-color 150ms linear, box-shadow 150ms linear; } .ds-input::placeholder { color: #4D5275; } .ds-input::selection { background: rgba(244, 196, 48, 0.45); } .ds-input:focus, .ds-input:focus-visible { border-color: #3445A8; box-shadow: inset 0 0 0 1px #3445A8; } .ds-input-error { border-color: #B3261E; } .ds-input-error:focus { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; } .ds-input-msg { font-family: Alexandria, system-ui, sans-serif; margin: -12px 0 0 16px; color: #B3261E; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; }"
+    },
+    {
+      "name": "App Bar (tiled wall + frieze)",
+      "kind": "nav",
+      "refersTo": "app-bar",
+      "description": "DzAppBar, used by every screen: a 56dp toolbar on the tone-on-tone zellige wall with a white 22/28 w700 title, closed by the 16dp polychrome frieze.",
+      "html": "<header class=\"ds-appbar\"><div class=\"ds-appbar-bar\"><button class=\"ds-appbar-back\" type=\"button\" aria-label=\"Retour\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z\"/></svg></button><h1 class=\"ds-appbar-title\">Commande n° 1038</h1></div><div class=\"ds-appbar-frieze\" aria-hidden=\"true\"></div></header>",
+      "css": ".ds-appbar { width: 390px; } .ds-appbar-bar { display: flex; align-items: center; height: 56px; padding: 0 16px 0 4px; background: #3445A8 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect width='90' height='90' fill='%233445A8'/%3E%3Cpolygon points='15,3 18.51,6.52 23.49,6.51 23.48,11.49 27,15 23.48,18.51 23.49,23.49 18.51,23.48 15,27 11.49,23.48 6.51,23.49 6.52,18.51 3,15 6.52,11.49 6.51,6.51 11.49,6.52' fill='%233A4DB4' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='15,33 18.51,36.52 23.49,36.51 23.48,41.49 27,45 23.48,48.51 23.49,53.49 18.51,53.48 15,57 11.49,53.48 6.51,53.49 6.52,48.51 3,45 6.52,41.49 6.51,36.51 11.49,36.52' fill='%233D50B7' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='15,63 18.51,66.52 23.49,66.51 23.48,71.49 27,75 23.48,78.51 23.49,83.49 18.51,83.48 15,87 11.49,83.48 6.51,83.49 6.52,78.51 3,75 6.52,71.49 6.51,66.51 11.49,66.52' fill='%233A4DB5' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,3 48.51,6.52 53.49,6.51 53.48,11.49 57,15 53.48,18.51 53.49,23.49 48.51,23.48 45,27 41.49,23.48 36.51,23.49 36.52,18.51 33,15 36.52,11.49 36.51,6.51 41.49,6.52' fill='%233B4EB6' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,33 48.51,36.52 53.49,36.51 53.48,41.49 57,45 53.48,48.51 53.49,53.49 48.51,53.48 45,57 41.49,53.48 36.51,53.49 36.52,48.51 33,45 36.52,41.49 36.51,36.51 41.49,36.52' fill='%234153B8' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,63 48.51,66.52 53.49,66.51 53.48,71.49 57,75 53.48,78.51 53.49,83.49 48.51,83.48 45,87 41.49,83.48 36.51,83.49 36.52,78.51 33,75 36.52,71.49 36.51,66.51 41.49,66.52' fill='%233B4EB5' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,3 78.51,6.52 83.49,6.51 83.48,11.49 87,15 83.48,18.51 83.49,23.49 78.51,23.48 75,27 71.49,23.48 66.51,23.49 66.52,18.51 63,15 66.52,11.49 66.51,6.51 71.49,6.52' fill='%234153B8' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,33 78.51,36.52 83.49,36.51 83.48,41.49 87,45 83.48,48.51 83.49,53.49 78.51,53.48 75,57 71.49,53.48 66.51,53.49 66.52,48.51 63,45 66.52,41.49 66.51,36.51 71.49,36.52' fill='%233B4EB6' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,63 78.51,66.52 83.49,66.51 83.48,71.49 87,75 83.48,78.51 83.49,83.49 78.51,83.48 75,87 71.49,83.48 66.51,83.49 66.52,78.51 63,75 66.52,71.49 66.51,66.51 71.49,66.52' fill='%233F52B7' stroke='%232B3A94' stroke-width='1'/%3E%3Cpath d='M0.00 -3.90L3.90 0.00L0.00 3.90L-3.90 0.00ZM0.00 26.10L3.90 30.00L0.00 33.90L-3.90 30.00ZM0.00 56.10L3.90 60.00L0.00 63.90L-3.90 60.00ZM0.00 86.10L3.90 90.00L0.00 93.90L-3.90 90.00ZM30.00 -3.90L33.90 0.00L30.00 3.90L26.10 0.00ZM30.00 26.10L33.90 30.00L30.00 33.90L26.10 30.00ZM30.00 56.10L33.90 60.00L30.00 63.90L26.10 60.00ZM30.00 86.10L33.90 90.00L30.00 93.90L26.10 90.00ZM60.00 -3.90L63.90 0.00L60.00 3.90L56.10 0.00ZM60.00 26.10L63.90 30.00L60.00 33.90L56.10 30.00ZM60.00 56.10L63.90 60.00L60.00 63.90L56.10 60.00ZM60.00 86.10L63.90 90.00L60.00 93.90L56.10 90.00ZM90.00 -3.90L93.90 0.00L90.00 3.90L86.10 0.00ZM90.00 26.10L93.90 30.00L90.00 33.90L86.10 30.00ZM90.00 56.10L93.90 60.00L90.00 63.90L86.10 60.00ZM90.00 86.10L93.90 90.00L90.00 93.90L86.10 90.00Z' fill='%232B3A94'/%3E%3C/svg%3E\") repeat; background-size: 90px 90px; } .ds-appbar-back { width: 48px; height: 48px; margin-right: 20px; border: none; border-radius: 50%; background: transparent; color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background-color 150ms linear; } .ds-appbar-back svg { width: 24px; height: 24px; fill: currentColor; } .ds-appbar-back:hover { background: rgba(255, 255, 255, 0.08); } .ds-appbar-back:focus-visible { outline: none; background: rgba(255, 255, 255, 0.10); } .ds-appbar-back:active { background: rgba(255, 255, 255, 0.10); } .ds-appbar-title { margin: 0; font-family: Alexandria, system-ui, sans-serif; color: #FFFFFF; font-size: 22px; line-height: 28px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-appbar-frieze { height: 16px; background: #FBFBF8 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30.08' height='16'%3E%3Crect width='30.08' height='16' fill='%23FBFBF8'/%3E%3Cpolygon points='7.52,0.48 9.72,2.69 12.84,2.68 12.83,5.80 15.04,8 12.83,10.20 12.84,13.32 9.72,13.31 7.52,15.52 5.32,13.31 2.20,13.32 2.21,10.20 0,8 2.21,5.80 2.20,2.68 5.32,2.69' fill='%233445A8'/%3E%3Cpolygon points='22.56,0.48 24.76,2.69 27.88,2.68 27.87,5.80 30.08,8 27.87,10.20 27.88,13.32 24.76,13.31 22.56,15.52 20.36,13.31 17.24,13.32 17.25,10.20 15.04,8 17.25,5.80 17.24,2.68 20.36,2.69' fill='%232F6B45'/%3E%3Cpath d='M0.00 4.80L3.20 8.00L0.00 11.20L-3.20 8.00ZM15.04 4.80L18.24 8.00L15.04 11.20L11.84 8.00ZM30.08 4.80L33.28 8.00L30.08 11.20L26.88 8.00Z' fill='%232B3A94'/%3E%3Crect y='0.03' width='30.08' height='1.75' fill='%232B3A94'/%3E%3Crect y='14.22' width='30.08' height='1.75' fill='%232B3A94'/%3E%3C/svg%3E\") repeat-x; background-size: 30.08px 16px; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Bottom bar, 72dp, transparent over the tone-on-tone zellige wall; the selected tab sits in a lemon pill with an ink icon; badges are lemon, inverted on the selected tab.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navigation\"><button class=\"ds-nav-item\" type=\"button\" aria-current=\"page\"><span class=\"ds-nav-ind\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z\"/></svg></span><span class=\"ds-nav-label\">Carte</span></button><button class=\"ds-nav-item\" type=\"button\"><span class=\"ds-nav-ind\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z\"/></svg><span class=\"ds-nav-badge\">2</span></span><span class=\"ds-nav-label\">Panier</span></button><button class=\"ds-nav-item\" type=\"button\"><span class=\"ds-nav-ind\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM15 20H6c-.55 0-1-.45-1-1v-1h10v2zm4-1c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14z\"/><path d=\"M9 7h6v2H9zM16 7h2v2h-2zM9 10h6v2H9zM16 10h2v2h-2z\"/></svg><span class=\"ds-nav-badge\">1</span></span><span class=\"ds-nav-label\">Commandes</span></button><button class=\"ds-nav-item\" type=\"button\"><span class=\"ds-nav-ind\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 10c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z\"/></svg></span><span class=\"ds-nav-label\">Profil</span></button></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; width: 390px; height: 72px; padding: 0 8px; background: #3445A8 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect width='90' height='90' fill='%233445A8'/%3E%3Cpolygon points='15,3 18.51,6.52 23.49,6.51 23.48,11.49 27,15 23.48,18.51 23.49,23.49 18.51,23.48 15,27 11.49,23.48 6.51,23.49 6.52,18.51 3,15 6.52,11.49 6.51,6.51 11.49,6.52' fill='%233A4DB4' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='15,33 18.51,36.52 23.49,36.51 23.48,41.49 27,45 23.48,48.51 23.49,53.49 18.51,53.48 15,57 11.49,53.48 6.51,53.49 6.52,48.51 3,45 6.52,41.49 6.51,36.51 11.49,36.52' fill='%233D50B7' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='15,63 18.51,66.52 23.49,66.51 23.48,71.49 27,75 23.48,78.51 23.49,83.49 18.51,83.48 15,87 11.49,83.48 6.51,83.49 6.52,78.51 3,75 6.52,71.49 6.51,66.51 11.49,66.52' fill='%233A4DB5' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,3 48.51,6.52 53.49,6.51 53.48,11.49 57,15 53.48,18.51 53.49,23.49 48.51,23.48 45,27 41.49,23.48 36.51,23.49 36.52,18.51 33,15 36.52,11.49 36.51,6.51 41.49,6.52' fill='%233B4EB6' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,33 48.51,36.52 53.49,36.51 53.48,41.49 57,45 53.48,48.51 53.49,53.49 48.51,53.48 45,57 41.49,53.48 36.51,53.49 36.52,48.51 33,45 36.52,41.49 36.51,36.51 41.49,36.52' fill='%234153B8' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,63 48.51,66.52 53.49,66.51 53.48,71.49 57,75 53.48,78.51 53.49,83.49 48.51,83.48 45,87 41.49,83.48 36.51,83.49 36.52,78.51 33,75 36.52,71.49 36.51,66.51 41.49,66.52' fill='%233B4EB5' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,3 78.51,6.52 83.49,6.51 83.48,11.49 87,15 83.48,18.51 83.49,23.49 78.51,23.48 75,27 71.49,23.48 66.51,23.49 66.52,18.51 63,15 66.52,11.49 66.51,6.51 71.49,6.52' fill='%234153B8' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,33 78.51,36.52 83.49,36.51 83.48,41.49 87,45 83.48,48.51 83.49,53.49 78.51,53.48 75,57 71.49,53.48 66.51,53.49 66.52,48.51 63,45 66.52,41.49 66.51,36.51 71.49,36.52' fill='%233B4EB6' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,63 78.51,66.52 83.49,66.51 83.48,71.49 87,75 83.48,78.51 83.49,83.49 78.51,83.48 75,87 71.49,83.48 66.51,83.49 66.52,78.51 63,75 66.52,71.49 66.51,66.51 71.49,66.52' fill='%233F52B7' stroke='%232B3A94' stroke-width='1'/%3E%3Cpath d='M0.00 -3.90L3.90 0.00L0.00 3.90L-3.90 0.00ZM0.00 26.10L3.90 30.00L0.00 33.90L-3.90 30.00ZM0.00 56.10L3.90 60.00L0.00 63.90L-3.90 60.00ZM0.00 86.10L3.90 90.00L0.00 93.90L-3.90 90.00ZM30.00 -3.90L33.90 0.00L30.00 3.90L26.10 0.00ZM30.00 26.10L33.90 30.00L30.00 33.90L26.10 30.00ZM30.00 56.10L33.90 60.00L30.00 63.90L26.10 60.00ZM30.00 86.10L33.90 90.00L30.00 93.90L26.10 90.00ZM60.00 -3.90L63.90 0.00L60.00 3.90L56.10 0.00ZM60.00 26.10L63.90 30.00L60.00 33.90L56.10 30.00ZM60.00 56.10L63.90 60.00L60.00 63.90L56.10 60.00ZM60.00 86.10L63.90 90.00L60.00 93.90L56.10 90.00ZM90.00 -3.90L93.90 0.00L90.00 3.90L86.10 0.00ZM90.00 26.10L93.90 30.00L90.00 33.90L86.10 30.00ZM90.00 56.10L93.90 60.00L90.00 63.90L86.10 60.00ZM90.00 86.10L93.90 90.00L90.00 93.90L86.10 90.00Z' fill='%232B3A94'/%3E%3C/svg%3E\") repeat; background-size: 90px 90px; } .ds-nav-item { font-family: Alexandria, system-ui, sans-serif; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: none; background: none; color: #D3D8F5; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; cursor: pointer; } .ds-nav-ind { position: relative; width: 64px; height: 32px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; transition: background-color 200ms linear; } .ds-nav-ind svg { width: 24px; height: 24px; fill: currentColor; } .ds-nav-item:hover .ds-nav-ind { background: rgba(211, 216, 245, 0.08); } .ds-nav-item:focus-visible { outline: none; } .ds-nav-item:focus-visible .ds-nav-ind { background: rgba(211, 216, 245, 0.10); } .ds-nav-item[aria-current=\"page\"] { color: #FFFFFF; font-weight: 700; } .ds-nav-item[aria-current=\"page\"] .ds-nav-ind { background: #F4C430; color: #16193A; } .ds-nav-badge { position: absolute; top: 2px; left: 34px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 9999px; background: #F4C430; color: #16193A; font-size: 11px; line-height: 16px; font-weight: 500; text-align: center; font-variant-numeric: tabular-nums; } .ds-nav-item[aria-current=\"page\"] .ds-nav-badge { background: #16193A; color: #F4C430; }"
+    },
+    {
+      "name": "Dish Row",
+      "kind": "card",
+      "refersTo": "dish-row",
+      "description": "Dense full-bleed white row: 84dp round plate with a 1dp ring, name, ingredients, tabular price, 15dp cactus khatam rating, 40dp lemon add in a 48dp hit area. Sold-out stays visible, struck through and greyed.",
+      "html": "<div class=\"ds-dish-list\"><div class=\"ds-dish\" tabindex=\"0\" role=\"link\" aria-label=\"Harira\"><span class=\"ds-dish-plate\" role=\"img\" aria-label=\"Photo : Harira\"></span><span class=\"ds-dish-body\"><span class=\"ds-dish-name\">Harira</span><span class=\"ds-dish-ing\">Tomate, Lentilles, Pois chiches, Céleri</span><span class=\"ds-dish-meta\"><span class=\"ds-dish-price\">25 DH</span><span class=\"ds-dish-rating\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><polygon points=\"12,0 15.51,3.52 20.49,3.51 20.48,8.49 24,12 20.48,15.51 20.49,20.49 15.51,20.48 12,24 8.49,20.48 3.51,20.49 3.52,15.51 0,12 3.52,8.49 3.51,3.51 8.49,3.52\"/></svg>4,5</span></span></span><button class=\"ds-dish-add\" type=\"button\" aria-label=\"Ajouter Harira au panier\"><span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z\"/></svg></span></button></div><div class=\"ds-dish ds-dish-soldout\" tabindex=\"0\" role=\"link\" aria-label=\"Pastilla au poulet\"><span class=\"ds-dish-plate\" role=\"img\" aria-label=\"Photo : Pastilla au poulet\"></span><span class=\"ds-dish-body\"><span class=\"ds-dish-name\">Pastilla au poulet</span><span class=\"ds-dish-ing\">Feuille de brick, Poulet, Amandes, Cannelle</span><span class=\"ds-dish-meta\"><span class=\"ds-dish-price\">90 DH</span><span class=\"ds-dish-soldout-note\">Épuisé ce soir</span></span></span><span class=\"ds-dish-spacer\"></span></div></div>",
+      "css": ".ds-dish-list { width: 390px; background: #F4F6FB; } .ds-dish { font-family: Alexandria, system-ui, sans-serif; display: flex; align-items: center; padding: 12px 12px 12px 20px; background: #FFFFFF; border-bottom: 1px solid #DDE1EE; cursor: pointer; outline: none; box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0); transition: box-shadow 150ms linear; } .ds-dish:hover { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.04); } .ds-dish:focus-visible { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.10); } .ds-dish-plate { flex: none; width: 84px; height: 84px; margin-right: 16px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #C96A2B 0 34%, #E3A447 35% 50%, #F7F1E6 51% 100%); box-shadow: inset 0 0 0 1px #DDE1EE; } .ds-dish-body { flex: 1; min-width: 0; display: flex; flex-direction: column; } .ds-dish-name { color: #16193A; font-size: 16px; line-height: 1.25; font-weight: 600; letter-spacing: 0.15px; } .ds-dish-ing { margin-top: 2px; color: #4D5275; font-size: 12px; line-height: 1.33; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-dish-meta { margin-top: 8px; display: flex; align-items: center; gap: 12px; } .ds-dish-price { color: #16193A; font-size: 16px; line-height: 1.25; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-dish-rating { display: inline-flex; align-items: center; gap: 2px; color: #4D5275; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; font-variant-numeric: tabular-nums; } .ds-dish-rating svg { width: 15px; height: 15px; fill: #2F6B45; } .ds-dish-add { flex: none; margin-left: 4px; width: 48px; height: 48px; padding: 4px; border: none; background: transparent; cursor: pointer; } .ds-dish-add span { width: 40px; height: 40px; border-radius: 50%; background: #F4C430; color: #16193A; display: flex; align-items: center; justify-content: center; transition: box-shadow 150ms linear; } .ds-dish-add svg { width: 24px; height: 24px; fill: currentColor; } .ds-dish-add:hover span { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.08); } .ds-dish-add:focus-visible { outline: none; } .ds-dish-add:focus-visible span { box-shadow: inset 0 0 0 999px rgba(22, 25, 58, 0.10); } .ds-dish-spacer { flex: none; width: 48px; margin-left: 4px; } .ds-dish-soldout .ds-dish-plate { opacity: 0.45; } .ds-dish-soldout .ds-dish-name { color: #4D5275; text-decoration: line-through; } .ds-dish-soldout .ds-dish-price { color: #4D5275; } .ds-dish-soldout-note { color: #B3261E; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }"
+    },
+    {
+      "name": "Les Étoiles (on the wall)",
+      "kind": "custom",
+      "refersTo": "etoiles-band",
+      "description": "Signature: order status as four eight-point khatam stars on a solid Majorelle lane inside a 16dp-radius band of tiled wall. Done stars fill lemon with an ink check, the current star is lemon with a white ring, pending stars are wall-muted outlines; every reached step is stamped with its time.",
+      "html": "<div class=\"ds-et\" role=\"img\" aria-label=\"Statut de la commande : En livraison. Votre livreur est en route.\"><div class=\"ds-et-row\"><span class=\"ds-et-track\"><span class=\"ds-et-progress\"></span></span><span class=\"ds-et-cell\"><svg class=\"ds-et-star ds-et-star-done\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><polygon points=\"18,1 22.98,5.98 30.02,5.98 30.02,13.02 35,18 30.02,22.98 30.02,30.02 22.98,30.02 18,35 13.02,30.02 5.98,30.02 5.98,22.98 1,18 5.98,13.02 5.98,5.98 13.02,5.98\"/><svg x=\"9\" y=\"9\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" class=\"ds-et-star-check\"><path d=\"M8.795 15.875l-3.47-3.47a.996.996 0 1 0-1.41 1.41l4.18 4.18c.39.39 1.02.39 1.41 0l10.58-10.58a.996.996 0 1 0-1.41-1.41L8.795 15.875z\"/></svg></svg></span><span class=\"ds-et-cell\"><svg class=\"ds-et-star ds-et-star-done\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><polygon points=\"18,1 22.98,5.98 30.02,5.98 30.02,13.02 35,18 30.02,22.98 30.02,30.02 22.98,30.02 18,35 13.02,30.02 5.98,30.02 5.98,22.98 1,18 5.98,13.02 5.98,5.98 13.02,5.98\"/><svg x=\"9\" y=\"9\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" class=\"ds-et-star-check\"><path d=\"M8.795 15.875l-3.47-3.47a.996.996 0 1 0-1.41 1.41l4.18 4.18c.39.39 1.02.39 1.41 0l10.58-10.58a.996.996 0 1 0-1.41-1.41L8.795 15.875z\"/></svg></svg></span><span class=\"ds-et-cell\"><svg class=\"ds-et-star ds-et-star-current\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><polygon points=\"18,1 22.98,5.98 30.02,5.98 30.02,13.02 35,18 30.02,22.98 30.02,30.02 22.98,30.02 18,35 13.02,30.02 5.98,30.02 5.98,22.98 1,18 5.98,13.02 5.98,5.98 13.02,5.98\"/></svg></span><span class=\"ds-et-cell\"><svg class=\"ds-et-star ds-et-star-pending\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><polygon points=\"18,1 22.98,5.98 30.02,5.98 30.02,13.02 35,18 30.02,22.98 30.02,30.02 22.98,30.02 18,35 13.02,30.02 5.98,30.02 5.98,22.98 1,18 5.98,13.02 5.98,5.98 13.02,5.98\"/></svg></span></div><div class=\"ds-et-labels\"><span><b class=\"ds-et-label\">Reçue</b><span class=\"ds-et-time\">14:18</span></span><span><b class=\"ds-et-label\">Préparation</b><span class=\"ds-et-time\">14:21</span></span><span><b class=\"ds-et-label ds-et-label-current\">Livraison</b><span class=\"ds-et-time\">14:38</span></span><span><b class=\"ds-et-label\">Livrée</b><span class=\"ds-et-time\">—</span></span></div></div>",
+      "css": ".ds-et { font-family: Alexandria, system-ui, sans-serif; width: 350px; box-sizing: border-box; padding: 16px 4px 14px; border-radius: 16px; background: #3445A8 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='78'%3E%3Crect width='78' height='78' fill='%233445A8'/%3E%3Cpolygon points='13,2.60 16.04,5.65 20.35,5.65 20.35,9.96 23.40,13 20.35,16.04 20.35,20.35 16.04,20.35 13,23.40 9.96,20.35 5.65,20.35 5.65,16.04 2.60,13 5.65,9.96 5.65,5.65 9.96,5.65' fill='%233A4DB4' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='13,28.60 16.04,31.65 20.35,31.65 20.35,35.96 23.40,39 20.35,42.04 20.35,46.35 16.04,46.35 13,49.40 9.96,46.35 5.65,46.35 5.65,42.04 2.60,39 5.65,35.96 5.65,31.65 9.96,31.65' fill='%233D50B7' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='13,54.60 16.04,57.65 20.35,57.65 20.35,61.96 23.40,65 20.35,68.04 20.35,72.35 16.04,72.35 13,75.40 9.96,72.35 5.65,72.35 5.65,68.04 2.60,65 5.65,61.96 5.65,57.65 9.96,57.65' fill='%233A4DB5' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='39,2.60 42.04,5.65 46.35,5.65 46.35,9.96 49.40,13 46.35,16.04 46.35,20.35 42.04,20.35 39,23.40 35.96,20.35 31.65,20.35 31.65,16.04 28.60,13 31.65,9.96 31.65,5.65 35.96,5.65' fill='%233B4EB6' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='39,28.60 42.04,31.65 46.35,31.65 46.35,35.96 49.40,39 46.35,42.04 46.35,46.35 42.04,46.35 39,49.40 35.96,46.35 31.65,46.35 31.65,42.04 28.60,39 31.65,35.96 31.65,31.65 35.96,31.65' fill='%234153B8' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='39,54.60 42.04,57.65 46.35,57.65 46.35,61.96 49.40,65 46.35,68.04 46.35,72.35 42.04,72.35 39,75.40 35.96,72.35 31.65,72.35 31.65,68.04 28.60,65 31.65,61.96 31.65,57.65 35.96,57.65' fill='%233B4EB5' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='65,2.60 68.04,5.65 72.35,5.65 72.35,9.96 75.40,13 72.35,16.04 72.35,20.35 68.04,20.35 65,23.40 61.96,20.35 57.65,20.35 57.65,16.04 54.60,13 57.65,9.96 57.65,5.65 61.96,5.65' fill='%234153B8' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='65,28.60 68.04,31.65 72.35,31.65 72.35,35.96 75.40,39 72.35,42.04 72.35,46.35 68.04,46.35 65,49.40 61.96,46.35 57.65,46.35 57.65,42.04 54.60,39 57.65,35.96 57.65,31.65 61.96,31.65' fill='%233B4EB6' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='65,54.60 68.04,57.65 72.35,57.65 72.35,61.96 75.40,65 72.35,68.04 72.35,72.35 68.04,72.35 65,75.40 61.96,72.35 57.65,72.35 57.65,68.04 54.60,65 57.65,61.96 57.65,57.65 61.96,57.65' fill='%233F52B7' stroke='%232B3A94' stroke-width='1'/%3E%3Cpath d='M0.00 -3.38L3.38 0.00L0.00 3.38L-3.38 0.00ZM0.00 22.62L3.38 26.00L0.00 29.38L-3.38 26.00ZM0.00 48.62L3.38 52.00L0.00 55.38L-3.38 52.00ZM0.00 74.62L3.38 78.00L0.00 81.38L-3.38 78.00ZM26.00 -3.38L29.38 0.00L26.00 3.38L22.62 0.00ZM26.00 22.62L29.38 26.00L26.00 29.38L22.62 26.00ZM26.00 48.62L29.38 52.00L26.00 55.38L22.62 52.00ZM26.00 74.62L29.38 78.00L26.00 81.38L22.62 78.00ZM52.00 -3.38L55.38 0.00L52.00 3.38L48.62 0.00ZM52.00 22.62L55.38 26.00L52.00 29.38L48.62 26.00ZM52.00 48.62L55.38 52.00L52.00 55.38L48.62 52.00ZM52.00 74.62L55.38 78.00L52.00 81.38L48.62 78.00ZM78.00 -3.38L81.38 0.00L78.00 3.38L74.62 0.00ZM78.00 22.62L81.38 26.00L78.00 29.38L74.62 26.00ZM78.00 48.62L81.38 52.00L78.00 55.38L74.62 52.00ZM78.00 74.62L81.38 78.00L78.00 81.38L74.62 78.00Z' fill='%232B3A94'/%3E%3C/svg%3E\") repeat; background-size: 78px 78px; } .ds-et-row { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 42px; padding: 6px 0; align-items: center; border-radius: 9999px; background: #3445A8; } .ds-et-track { position: absolute; left: 12.5%; right: 12.5%; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: #D3D8F5; } .ds-et-progress { display: block; height: 100%; width: 80%; border-radius: 2px; background: #F4C430; transition: width 600ms cubic-bezier(0.215, 0.61, 0.355, 1); } .ds-et-cell { position: relative; display: flex; justify-content: center; } .ds-et-star { width: 36px; height: 36px; overflow: visible; transition: transform 420ms cubic-bezier(0.175, 0.885, 0.32, 1.275); } .ds-et-star polygon { transition: fill 300ms linear, stroke 300ms linear; } .ds-et-star-done polygon { fill: #F4C430; stroke: #F4C430; stroke-width: 2px; } .ds-et-star-check { fill: #16193A; } .ds-et-star-current polygon { fill: #F4C430; stroke: #FFFFFF; stroke-width: 3px; } .ds-et-star-pending { transform: scale(0.82); } .ds-et-star-pending polygon { fill: #3445A8; stroke: #D3D8F5; stroke-width: 2px; } .ds-et-labels { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6px; text-align: center; } .ds-et-label, .ds-et-time { display: block; color: #D3D8F5; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; } .ds-et-label-current { color: #FFFFFF; font-weight: 700; } .ds-et-time { font-variant-numeric: tabular-nums; } @media (prefers-reduced-motion: reduce) { .ds-et-progress, .ds-et-star, .ds-et-star polygon { transition: none; } }"
+    },
+    {
+      "name": "Live Order Bar",
+      "kind": "custom",
+      "refersTo": "live-order-bar",
+      "description": "A strip of tiled wall directly above the navigation bar while an order is live: order number and status, compact on-wall étoiles on their solid lane, and the ETA in lemon. Opens tracking.",
+      "html": "<a class=\"ds-live\" href=\"#\" aria-label=\"Arrivée dans 15 minutes. Voir le suivi.\"><span class=\"ds-live-main\"><span class=\"ds-live-title\">N° 1042 · En livraison</span><span class=\"ds-live-pots\"><span class=\"ds-live-track\"><span class=\"ds-live-progress\"></span></span><span class=\"ds-live-cell\"><svg class=\"ds-live-star ds-live-star-done\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><polygon points=\"10,1 12.63,3.64 16.36,3.64 16.36,7.37 19,10 16.36,12.63 16.36,16.36 12.63,16.36 10,19 7.37,16.36 3.64,16.36 3.64,12.63 1,10 3.64,7.37 3.64,3.64 7.37,3.64\"/></svg></span><span class=\"ds-live-cell\"><svg class=\"ds-live-star ds-live-star-done\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><polygon points=\"10,1 12.63,3.64 16.36,3.64 16.36,7.37 19,10 16.36,12.63 16.36,16.36 12.63,16.36 10,19 7.37,16.36 3.64,16.36 3.64,12.63 1,10 3.64,7.37 3.64,3.64 7.37,3.64\"/></svg></span><span class=\"ds-live-cell\"><svg class=\"ds-live-star ds-live-star-current\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><polygon points=\"10,1 12.63,3.64 16.36,3.64 16.36,7.37 19,10 16.36,12.63 16.36,16.36 12.63,16.36 10,19 7.37,16.36 3.64,16.36 3.64,12.63 1,10 3.64,7.37 3.64,3.64 7.37,3.64\"/></svg></span><span class=\"ds-live-cell\"><svg class=\"ds-live-star ds-live-star-pending\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><polygon points=\"10,1 12.63,3.64 16.36,3.64 16.36,7.37 19,10 16.36,12.63 16.36,16.36 12.63,16.36 10,19 7.37,16.36 3.64,16.36 3.64,12.63 1,10 3.64,7.37 3.64,3.64 7.37,3.64\"/></svg></span></span></span><span class=\"ds-live-eta\"><b>15</b><span>min</span></span><span class=\"ds-live-chev\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z\"/></svg></span></a>",
+      "css": ".ds-live { font-family: Alexandria, system-ui, sans-serif; display: flex; align-items: center; width: 390px; box-sizing: border-box; padding: 12px 8px 12px 16px; background: #3445A8 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect width='90' height='90' fill='%233445A8'/%3E%3Cpolygon points='15,3 18.51,6.52 23.49,6.51 23.48,11.49 27,15 23.48,18.51 23.49,23.49 18.51,23.48 15,27 11.49,23.48 6.51,23.49 6.52,18.51 3,15 6.52,11.49 6.51,6.51 11.49,6.52' fill='%233A4DB4' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='15,33 18.51,36.52 23.49,36.51 23.48,41.49 27,45 23.48,48.51 23.49,53.49 18.51,53.48 15,57 11.49,53.48 6.51,53.49 6.52,48.51 3,45 6.52,41.49 6.51,36.51 11.49,36.52' fill='%233D50B7' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='15,63 18.51,66.52 23.49,66.51 23.48,71.49 27,75 23.48,78.51 23.49,83.49 18.51,83.48 15,87 11.49,83.48 6.51,83.49 6.52,78.51 3,75 6.52,71.49 6.51,66.51 11.49,66.52' fill='%233A4DB5' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,3 48.51,6.52 53.49,6.51 53.48,11.49 57,15 53.48,18.51 53.49,23.49 48.51,23.48 45,27 41.49,23.48 36.51,23.49 36.52,18.51 33,15 36.52,11.49 36.51,6.51 41.49,6.52' fill='%233B4EB6' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,33 48.51,36.52 53.49,36.51 53.48,41.49 57,45 53.48,48.51 53.49,53.49 48.51,53.48 45,57 41.49,53.48 36.51,53.49 36.52,48.51 33,45 36.52,41.49 36.51,36.51 41.49,36.52' fill='%234153B8' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='45,63 48.51,66.52 53.49,66.51 53.48,71.49 57,75 53.48,78.51 53.49,83.49 48.51,83.48 45,87 41.49,83.48 36.51,83.49 36.52,78.51 33,75 36.52,71.49 36.51,66.51 41.49,66.52' fill='%233B4EB5' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,3 78.51,6.52 83.49,6.51 83.48,11.49 87,15 83.48,18.51 83.49,23.49 78.51,23.48 75,27 71.49,23.48 66.51,23.49 66.52,18.51 63,15 66.52,11.49 66.51,6.51 71.49,6.52' fill='%234153B8' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,33 78.51,36.52 83.49,36.51 83.48,41.49 87,45 83.48,48.51 83.49,53.49 78.51,53.48 75,57 71.49,53.48 66.51,53.49 66.52,48.51 63,45 66.52,41.49 66.51,36.51 71.49,36.52' fill='%233B4EB6' stroke='%232B3A94' stroke-width='1'/%3E%3Cpolygon points='75,63 78.51,66.52 83.49,66.51 83.48,71.49 87,75 83.48,78.51 83.49,83.49 78.51,83.48 75,87 71.49,83.48 66.51,83.49 66.52,78.51 63,75 66.52,71.49 66.51,66.51 71.49,66.52' fill='%233F52B7' stroke='%232B3A94' stroke-width='1'/%3E%3Cpath d='M0.00 -3.90L3.90 0.00L0.00 3.90L-3.90 0.00ZM0.00 26.10L3.90 30.00L0.00 33.90L-3.90 30.00ZM0.00 56.10L3.90 60.00L0.00 63.90L-3.90 60.00ZM0.00 86.10L3.90 90.00L0.00 93.90L-3.90 90.00ZM30.00 -3.90L33.90 0.00L30.00 3.90L26.10 0.00ZM30.00 26.10L33.90 30.00L30.00 33.90L26.10 30.00ZM30.00 56.10L33.90 60.00L30.00 63.90L26.10 60.00ZM30.00 86.10L33.90 90.00L30.00 93.90L26.10 90.00ZM60.00 -3.90L63.90 0.00L60.00 3.90L56.10 0.00ZM60.00 26.10L63.90 30.00L60.00 33.90L56.10 30.00ZM60.00 56.10L63.90 60.00L60.00 63.90L56.10 60.00ZM60.00 86.10L63.90 90.00L60.00 93.90L56.10 90.00ZM90.00 -3.90L93.90 0.00L90.00 3.90L86.10 0.00ZM90.00 26.10L93.90 30.00L90.00 33.90L86.10 30.00ZM90.00 56.10L93.90 60.00L90.00 63.90L86.10 60.00ZM90.00 86.10L93.90 90.00L90.00 93.90L86.10 90.00Z' fill='%232B3A94'/%3E%3C/svg%3E\") repeat; background-size: 90px 90px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); text-decoration: none; color: #FFFFFF; } .ds-live { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0); transition: box-shadow 150ms linear; } .ds-live:hover { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.08); } .ds-live:focus-visible { outline: none; box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.10); } .ds-live:active { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.10); } .ds-live-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; } .ds-live-title { color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-live-pots { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 26px; padding: 6px 0; border-radius: 9999px; background: #3445A8; align-items: center; } .ds-live-track { position: absolute; left: 12.5%; right: 12.5%; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: #D3D8F5; } .ds-live-progress { display: block; height: 100%; width: 70%; border-radius: 2px; background: #F4C430; } .ds-live-cell { position: relative; display: flex; justify-content: center; } .ds-live-star { width: 20px; height: 20px; overflow: visible; } .ds-live-star-done polygon { fill: #F4C430; stroke: #F4C430; stroke-width: 2px; } .ds-live-star-current polygon { fill: #F4C430; stroke: #FFFFFF; stroke-width: 2.2px; } .ds-live-star-pending { transform: scale(0.82); } .ds-live-star-pending polygon { fill: #3445A8; stroke: #D3D8F5; stroke-width: 2px; } .ds-live-eta { display: flex; align-items: baseline; gap: 3px; margin-left: 12px; } .ds-live-eta b { color: #F4C430; font-size: 28px; line-height: 36px; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-live-eta span { color: #D3D8F5; font-size: 14px; font-weight: 600; letter-spacing: 0.1px; } .ds-live-chev svg { width: 24px; height: 24px; fill: #FFFFFF; }"
+    },
+    {
+      "name": "Kitchen Order Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White 16dp card with a hairline border on the kitchen board: order number and stamped time, items, compact light-ground étoiles (cactus current ring, Majorelle done track), tabular total, one Majorelle action.",
+      "html": "<article class=\"ds-kcard\"><div class=\"ds-kcard-head\"><span class=\"ds-kcard-no\">N° 1040</span><span class=\"ds-kcard-time\">14:04 · il y a 14 min</span><button class=\"ds-kcard-more\" type=\"button\" aria-label=\"Plus d’actions\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z\"/></svg></button></div><p class=\"ds-kcard-who\">Omar Tazi · Riad Dar Lalla, derb Dabachi, Médina</p><ul class=\"ds-kcard-items\"><li><b>1×</b>Pastilla au poulet</li><li><b>1×</b>Zaalouk</li></ul><div class=\"ds-kpots\" role=\"img\" aria-label=\"Statut de la commande : En préparation\"><div class=\"ds-kpots-row\"><span class=\"ds-kpots-track\"><span class=\"ds-kpots-progress\"></span></span><span class=\"ds-kpots-cell\"><svg class=\"ds-kpots-star ds-kpots-star-done\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><polygon points=\"10,1 12.63,3.64 16.36,3.64 16.36,7.37 19,10 16.36,12.63 16.36,16.36 12.63,16.36 10,19 7.37,16.36 3.64,16.36 3.64,12.63 1,10 3.64,7.37 3.64,3.64 7.37,3.64\"/></svg></span><span class=\"ds-kpots-cell\"><svg class=\"ds-kpots-star ds-kpots-star-current\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><polygon points=\"10,1 12.63,3.64 16.36,3.64 16.36,7.37 19,10 16.36,12.63 16.36,16.36 12.63,16.36 10,19 7.37,16.36 3.64,16.36 3.64,12.63 1,10 3.64,7.37 3.64,3.64 7.37,3.64\"/></svg></span><span class=\"ds-kpots-cell\"><svg class=\"ds-kpots-star ds-kpots-star-pending\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><polygon points=\"10,1 12.63,3.64 16.36,3.64 16.36,7.37 19,10 16.36,12.63 16.36,16.36 12.63,16.36 10,19 7.37,16.36 3.64,16.36 3.64,12.63 1,10 3.64,7.37 3.64,3.64 7.37,3.64\"/></svg></span><span class=\"ds-kpots-cell\"><svg class=\"ds-kpots-star ds-kpots-star-pending\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><polygon points=\"10,1 12.63,3.64 16.36,3.64 16.36,7.37 19,10 16.36,12.63 16.36,16.36 12.63,16.36 10,19 7.37,16.36 3.64,16.36 3.64,12.63 1,10 3.64,7.37 3.64,3.64 7.37,3.64\"/></svg></span></div><div class=\"ds-kpots-labels\"><span><b>Reçue</b><i>14:04</i></span><span><b class=\"ds-kpots-cur\">Préparation</b><i>14:06</i></span><span><b>Livraison</b><i>—</i></span><span><b>Livrée</b><i>—</i></span></div></div><div class=\"ds-kcard-total\"><span class=\"ds-kcard-sum\">135 DH</span><span class=\"ds-kcard-pay\">Payée (carte test)</span></div><button class=\"ds-kcard-action\" type=\"button\">Confier au livreur</button></article>",
+      "css": ".ds-kcard { font-family: Alexandria, system-ui, sans-serif; width: 360px; box-sizing: border-box; padding: 12px 8px 12px 16px; background: #FFFFFF; border: 1px solid #DDE1EE; border-radius: 16px; color: #16193A; } .ds-kcard-head { display: flex; align-items: baseline; gap: 8px; } .ds-kcard-no { font-size: 16px; line-height: 1.25; font-weight: 600; letter-spacing: 0.15px; font-variant-numeric: tabular-nums; } .ds-kcard-time { flex: 1; color: #4D5275; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-variant-numeric: tabular-nums; } .ds-kcard-more { align-self: center; width: 40px; height: 40px; border: none; border-radius: 50%; background: transparent; cursor: pointer; } .ds-kcard-more svg { width: 24px; height: 24px; fill: #16193A; } .ds-kcard-more:hover { background: rgba(22, 25, 58, 0.08); } .ds-kcard-more:focus-visible { outline: none; background: rgba(22, 25, 58, 0.10); } .ds-kcard-who { margin: 2px 8px 8px 0; color: #4D5275; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; } .ds-kcard-items { list-style: none; margin: 0 8px 12px 0; padding: 0; font-size: 14px; line-height: 1.45; letter-spacing: 0.25px; } .ds-kcard-items b { display: inline-block; width: 28px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-kpots { margin-right: 8px; } .ds-kpots-row { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 26px; align-items: center; } .ds-kpots-track { position: absolute; left: 12.5%; right: 12.5%; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: #B9BFD9; } .ds-kpots-progress { display: block; height: 100%; width: 33.3%; border-radius: 2px; background: #3445A8; } .ds-kpots-cell { position: relative; display: flex; justify-content: center; } .ds-kpots-star { width: 20px; height: 20px; overflow: visible; } .ds-kpots-star-done polygon { fill: #F4C430; stroke: #F4C430; stroke-width: 2px; } .ds-kpots-star-current polygon { fill: #F4C430; stroke: #2F6B45; stroke-width: 2.2px; } .ds-kpots-star-pending { transform: scale(0.82); } .ds-kpots-star-pending polygon { fill: #F4F6FB; stroke: #B9BFD9; stroke-width: 2px; } .ds-kpots-labels { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6px; text-align: center; } .ds-kpots-labels b, .ds-kpots-labels i { display: block; font-style: normal; color: #4D5275; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; } .ds-kpots-labels i { font-variant-numeric: tabular-nums; } .ds-kpots-labels .ds-kpots-cur { color: #16193A; font-weight: 700; } .ds-kcard-total { display: flex; align-items: baseline; gap: 12px; margin: 12px 8px 12px 0; } .ds-kcard-sum { font-size: 16px; line-height: 1.25; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-kcard-pay { color: #4D5275; font-size: 14px; letter-spacing: 0.25px; } .ds-kcard-action { font-family: Alexandria, system-ui, sans-serif; width: calc(100% - 8px); min-height: 52px; padding: 0 24px; border: none; border-radius: 12px; background: #3445A8; color: #FFFFFF; font-size: 14px; font-weight: 700; letter-spacing: 0.1px; cursor: pointer; } .ds-kcard-action { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0); transition: box-shadow 150ms linear; } .ds-kcard-action:hover { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.08); } .ds-kcard-action:focus-visible { outline: none; box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.10); } .ds-kcard-action:active { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.10); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Majorelle Garden Wall",
+    "overview": "Every screen is a courtyard seen through a blue wall, and the wall is tiled in Fez zellige. A Majorelle band runs across the top (the app bar, or the 182dp menu header that folds into it) and across the bottom (navigation bar, or the rail on wide screens). A narrow polychrome frieze closes every header where it meets the content, like the tiled dado of a riad. The food sits between them on a cool pale ground in dense white rows. Inside that frame one colour behaves like a glazed lemon pot set against the wall: whatever belongs to the user at this moment is lemon. That covers the tab they are on, the chip they chose, the count in their cart, the button that adds to it and the step their order has reached.\n\nThe zellige is a material, not a picture. The wall is tone-on-tone: eight-point khatam stars and corner diamonds sit one step lighter and darker than Majorelle, so text on it reads as if on flat blue. The only full-colour tilework is the 16dp frieze. The same khatam star is the house mark wherever a small sign is needed: order steps, delivered checks, ratings and review marks, section bullets, the kitchen's column marks and the empty-state medallion. The system stays flat and tonal. Depth comes from three planes (wall, ground, white row) and 1dp hairlines, never from shadows. Corners are circles for food, stars for status and rating, a stadium for anything you pick, and a modest 12dp for anything you press. The density is a working menu, not a magazine: full-bleed rows, 84dp round plates and prices in tabular figures, with one family (Alexandria) carrying hierarchy through weight. The signature is \"les étoiles\": the order status drawn as four khatam stars on a strip of tiled wall, filling with lemon as the kitchen and courier advance.\n\nThe world explicitly refuses the delivery-app default of a white screen with a single orange accent and large rounded hero cards. Food photography is the only imagery inside content. Outside the frame and the frieze, colour is reserved for meaning: lemon = yours, cactus = good news, error red = unavailable.",
+    "keyCharacteristics": [
+      "A tone-on-tone zellige wall in Majorelle at the top and bottom of every screen; content on ground between.",
+      "A 16dp polychrome zellige frieze under every header (18dp under the login header).",
+      "Lemon only for what is the user's right now, always with ink on it. Even the frieze keeps lemon out.",
+      "The eight-point khatam star is the one small mark: order steps, delivered checks, ratings, section bullets, empty states.",
+      "Dense full-bleed white rows on 1dp hairlines. Every dish photo in a list is a round plate with a 1dp ring.",
+      "Order status is four khatam stars on a strip of wall, each finished step stamped with its time.",
+      "Flat: elevation 0 everywhere in the app; the map pins carry the only shadow.",
+      "Alexandria 400–800 alone; tabular figures for every price, ETA and clock time."
+    ],
+    "rules": [
+      {
+        "name": "The Lemon Is Yours Rule",
+        "body": "Full lemon marks only what belongs to the user right now:\n- the selected nav indicator, selected chip or segment, and cart and order count badges;\n- add buttons (\"+\", \"Ajouter · prix\", \"Ajouter un plat\", \"Nouveau code\") and \"Noter mes plats\";\n- finished and current étoiles, and the done track on the wall;\n- the user's ETA on the live-order bar, and the courier's pin and trip progress;\n- the user's own avatar, a selected photo ring, and text selection (45% alpha).\n\nIt is never decoration: no lemon headings, section fills, borders, icons or illustrations, and no lemon in the wall or the frieze, whose diamonds are Joint Blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Wall Rule",
+        "body": "Majorelle is the frame, not a fill, and the frame is always tiled. It drenches the top and bottom bars, the tracking status band and the live-order bar, each painted with the zellige wall. On the wall, les étoiles sit on a solid Majorelle lane so the steps never merge with the tiles' stars. Inside content it appears only as:\n- the primary button, primary-coloured text and focus strokes;\n- the 14dp section bullets and the frieze's blue stars;\n- the map's route and restaurant pin.\n\nNo Majorelle cards, no Majorelle section backgrounds, and no flat untiled Majorelle surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Tile Rule",
+        "body": "The wall's pattern stays tone-on-tone: tile and joint sit within one step of the Majorelle ground (about 1.15:1 and 1.2:1 against it), and the per-tile glaze variation stays within 3% toward white. White text therefore keeps at least 6.6:1 and wall-muted text at least 4.7:1 anywhere on the pattern. Colour beyond blue lives only in the frieze.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cactus Off the Wall Rule",
+        "body": "Cactus on Majorelle is about 1.3:1. Cactus never sits on the wall: where the current-step ring would be cactus on light ground, it turns white on the wall. In the frieze, cactus stars sit on glaze white, not on blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every price, total, discount, quantity, rating value, ETA and clock time is set with tabular figures, so columns of money and times align on the kitchen board and in summaries.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Alexandria is the only face. Emphasis comes from weight (500 → 800) and size, never from a second family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Wall Rule",
+        "body": "Nothing in the flow casts a shadow: no elevation on cards, rows, bars or inline buttons, and no relief on tiles. If something needs to separate, it changes plane (wall, ground, white) or takes a 1dp hairline. Map pins are the one designed exception.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Plate Rule",
+        "body": "A dish photo inside any list or picker is a circle, like a plate seen from above, with a 1dp hairline ring drawn over it so a pale photo never loses its edge. Rounded-rectangle thumbnails are not part of this system.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Khatam Rule",
+        "body": "Every star in the system has one geometry: an eight-point khatam, the outline of two overlapping squares (`StarBorder`, 8 points, inner radius 0.765 of the outer, a point straight up), always built through `khatam()`. It marks status, rating and ornament, never a button, container or photo. Five-point star glyphs are not part of this system.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do frame every screen with the tiled Majorelle app bar and its 16dp frieze (`DzAppBar`, or the 182dp menu header) and the tiled navigation bar or rail, with content on the ground (#F4F6FB) between them.",
+      "Do paint every Majorelle surface with `ZelligeWall` (tile #3B4EB6, joint #2B3A94; at night #24307A and #18205A), and lay the 16dp `ZelligeFrieze` under every header.",
+      "Do reserve full lemon (#F4C430) for what the user owns right now: the selected tab, the selected chip, counts in their cart, add buttons, and their order's current and finished steps. Put ink (#16193A) on it.",
+      "Do draw order status with les étoiles, with every reached step stamped with its time. On the wall, use the on-wall variant (solid lane, white current ring, lemon track, wall-muted pending).",
+      "Do use the khatam (`khatam()`, 8 points, inner ratio 0.765) for every small mark: ratings, review marks, delivered checks, section bullets, column marks, empty-state medallions.",
+      "Do keep sold-out dishes in the list: 45% plate, struck-through muted name, \"Épuisé ce soir\" in error red, no add button.",
+      "Do set prices, totals, quantities, ratings, ETAs and clock times in tabular figures.",
+      "Do show dish photos in lists as circles with the 1dp hairline ring (84dp in menu rows).",
+      "Do separate with a plane change or a 1dp hairline (#DDE1EE), and keep every surface at elevation 0.",
+      "Do keep touch targets at 48dp minimum (the 40dp add button sits in a 48dp hit area; the 30dp rating stars sit in 48dp buttons; filled buttons are 52dp tall).",
+      "Do gate every animation on the platform's reduce-motion flag and drop it to zero: étoiles 600ms and 420ms, category jump 420ms easeOutCubic, role switch 280ms cross-fade."
+    ],
+    "donts": [
+      "Don't use lemon as decoration: no lemon headings, section backgrounds, borders, icons or illustrations on things that aren't selected or the user's, and no lemon in the wall, the frieze or the status code.",
+      "Don't set white text on lemon (1.6:1); lemon always carries ink.",
+      "Don't put cactus green on the Majorelle wall (about 1.3:1); switch to white there.",
+      "Don't raise the wall's tile contrast or add colour to it. The wall stays tone-on-tone, so white text keeps at least 6.6:1; colour beyond blue belongs to the frieze alone.",
+      "Don't leave a Majorelle surface flat and untiled, or fill cards or content sections with Majorelle. The wall is the frame; the tracking status band and the live-order bar are its only strips inside the flow.",
+      "Don't use the frieze as a divider inside content. It closes headers only.",
+      "Don't draw five-point stars, circles or generic check icons for ratings, order steps or delivered marks; the khatam is the only star. (The \"Marquer livrée\" button keeps its Material check icon, as a button icon.)",
+      "Don't add shadows, bevels or elevation to cards, rows, bars, tiles or inline buttons; map pins are the only designed shadow.",
+      "Don't fall back to the category default: a white screen with one orange accent and big rounded hero cards.",
+      "Don't introduce a second typeface; hierarchy comes from Alexandria's weights and the M3 sizes.",
+      "Don't crop list photos into rounded rectangles or squares."
+    ]
+  }
+}
