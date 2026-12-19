@@ -1,0 +1,16 @@
+**
+!lib/
+!lib/**
+!web/
+!web/**
+!assets/
+!assets/**
+!pubspec.yaml
+!pubspec.lock
+!backend/
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!backend/target/
+!backend/target/dar-zaafrane-1.0.0.jar
+!backend/ci-settings.xml

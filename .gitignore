@@ -63,3 +63,10 @@ app.*.map.json
 /docs/rapport/main.pdf
 /docs/rapport/main.synctex.gz
 /docs/rapport/main.toc
+
+# Rapports des outils de CI et de couverture
+/reports/
+*.tfstate*
+.terraform/
+*.tfvars
+*.tfplan
