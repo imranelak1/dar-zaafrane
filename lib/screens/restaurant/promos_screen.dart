@@ -85,19 +85,29 @@ class PromosScreen extends StatelessWidget {
                               message: p.active ? 'Désactiver' : 'Activer',
                               child: Switch(
                                 value: p.active,
-                                onChanged: (_) => state.togglePromo(p),
+                                onChanged: (_) => runMutation(
+                                  context,
+                                  () => state.togglePromoAsync(p),
+                                ),
                               ),
                             ),
                             IconButton(
                               tooltip: 'Supprimer ${p.code}',
                               icon: const Icon(Icons.delete_outline),
-                              onPressed: () {
-                                state.deletePromo(p);
+                              onPressed: () async {
+                                final removed = await runMutation(
+                                  context,
+                                  () => state.deletePromoAsync(p),
+                                );
+                                if (!context.mounted || !removed) return;
                                 showSnack(
                                   context,
                                   '${p.code} supprimé',
                                   actionLabel: 'Annuler',
-                                  onAction: () => state.savePromo(p),
+                                  onAction: () => runMutation(
+                                    context,
+                                    () => state.savePromoAsync(p),
+                                  ),
                                 );
                               },
                             ),
@@ -119,6 +129,8 @@ class PromosScreen extends StatelessWidget {
     final desc = TextEditingController();
     final key = GlobalKey<FormState>();
     var percent = true;
+    var saving = false;
+    String? submitError;
 
     await showModalBottomSheet<void>(
       context: context,
@@ -208,30 +220,56 @@ class PromosScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
+                  if (submitError != null)
+                    Text(
+                      submitError!,
+                      style: TextStyle(color: ctx.colors.error),
+                    ),
                   FilledButton(
-                    onPressed: () {
-                      if (!key.currentState!.validate()) return;
-                      final v = double.parse(value.text.replaceAll(',', '.'));
-                      final m =
-                          double.tryParse(min.text.replaceAll(',', '.')) ?? 0;
-                      final c = code.text.trim().toUpperCase();
-                      state.savePromo(
-                        PromoCode(
-                          code: c,
-                          restaurantId: state.myRestaurant?.id,
-                          percent: percent ? v.round() : 0,
-                          amountCents: percent ? 0 : (v * 100).round(),
-                          minSubtotalCents: (m * 100).round(),
-                          description: desc.text.trim().isEmpty
-                              ? (percent
-                                    ? '${v.round()} % sur votre commande'
-                                    : '${dirhams((v * 100).round())} offerts')
-                              : desc.text.trim(),
-                        ),
-                      );
-                      Navigator.pop(ctx);
-                      showSnack(context, 'Code $c créé');
-                    },
+                    onPressed: saving
+                        ? null
+                        : () async {
+                            if (saving || !key.currentState!.validate()) return;
+                            setSheet(() {
+                              saving = true;
+                              submitError = null;
+                            });
+                            final v = double.parse(
+                              value.text.replaceAll(',', '.'),
+                            );
+                            final m =
+                                double.tryParse(
+                                  min.text.replaceAll(',', '.'),
+                                ) ??
+                                0;
+                            final c = code.text.trim().toUpperCase();
+                            try {
+                              await state.savePromoAsync(
+                                PromoCode(
+                                  code: c,
+                                  restaurantId: state.myRestaurant?.id,
+                                  percent: percent ? v.round() : 0,
+                                  amountCents: percent ? 0 : (v * 100).round(),
+                                  minSubtotalCents: (m * 100).round(),
+                                  description: desc.text.trim().isEmpty
+                                      ? (percent
+                                            ? '${v.round()} % sur votre commande'
+                                            : '${dirhams((v * 100).round())} offerts')
+                                      : desc.text.trim(),
+                                ),
+                              );
+                            } on AuthException catch (e) {
+                              if (!ctx.mounted) return;
+                              setSheet(() {
+                                saving = false;
+                                submitError = e.message;
+                              });
+                              return;
+                            }
+                            if (!ctx.mounted || !context.mounted) return;
+                            Navigator.pop(ctx);
+                            showSnack(context, 'Code $c créé');
+                          },
                     child: const Text('Créer le code'),
                   ),
                 ],

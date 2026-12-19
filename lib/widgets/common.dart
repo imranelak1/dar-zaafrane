@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../state/app_state.dart';
 import '../theme/brand.dart';
 import '../utils/format.dart';
 import 'zellige.dart';
@@ -298,4 +299,18 @@ void showSnack(
           : SnackBarAction(label: actionLabel, onPressed: onAction ?? () {}),
     ),
   );
+}
+
+/// Les confirmations de succès attendent la réponse du service.
+Future<bool> runMutation(
+  BuildContext context,
+  Future<void> Function() action,
+) async {
+  try {
+    await action();
+    return true;
+  } on AuthException catch (e) {
+    if (context.mounted) showSnack(context, e.message);
+    return false;
+  }
 }

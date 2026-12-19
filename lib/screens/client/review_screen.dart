@@ -39,7 +39,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  bool _saving = false;
+
+  Future<void> _submit() async {
+    if (_saving) return;
     final state = context.read<AppState>();
     final rated = widget.dishIds
         .where((id) => (_ratings[id] ?? 0) > 0)
@@ -48,13 +51,22 @@ class _ReviewScreenState extends State<ReviewScreen> {
       showSnack(context, 'Choisissez au moins une note avant de publier.');
       return;
     }
+    setState(() => _saving = true);
     for (final id in rated) {
-      state.submitReview(
-        dishId: id,
-        rating: _ratings[id]!,
-        comment: _comments[id]!.text,
-        orderId: widget.orderId,
+      final saved = await runMutation(
+        context,
+        () => state.submitReviewAsync(
+          dishId: id,
+          rating: _ratings[id]!,
+          comment: _comments[id]!.text,
+          orderId: widget.orderId,
+        ),
       );
+      if (!mounted) return;
+      if (!saved) {
+        setState(() => _saving = false);
+        return;
+      }
     }
     Navigator.of(context).pop();
     showSnack(
@@ -149,7 +161,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-          child: FilledButton(onPressed: _submit, child: const Text('Publier')),
+          child: FilledButton(
+            onPressed: _saving ? null : _submit,
+            child: const Text('Publier'),
+          ),
         ),
       ),
     );

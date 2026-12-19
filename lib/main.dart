@@ -16,7 +16,14 @@ import 'widgets/phone_frame.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('fr_FR');
-  final state = await AppState.load();
+  const api = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://127.0.0.1:8080',
+  );
+  final state = await AppState.load(
+    apiBase: api == 'same-origin' ? Uri.base.origin : api,
+    demoModes: const bool.fromEnvironment('DEMO_MODES'),
+  );
   runApp(
     MultiProvider(
       providers: [

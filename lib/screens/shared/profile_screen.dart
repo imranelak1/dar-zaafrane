@@ -28,6 +28,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   late final _address = TextEditingController(text: _user.address);
   String? _emailError;
   bool _dirty = false;
+  bool _saving = false;
 
   @override
   void dispose() {
@@ -37,21 +38,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
+    if (_saving) return;
     setState(() => _emailError = null);
     if (!_form.currentState!.validate()) return;
+    setState(() => _saving = true);
     try {
-      context.read<AppState>().updateProfile(
+      await context.read<AppState>().updateProfileAsync(
         name: _name.text,
         email: _email.text,
         phone: _phone.text,
         address: _address.text,
       );
+      if (!mounted) return;
       setState(() => _dirty = false);
       FocusScope.of(context).unfocus();
       showSnack(context, 'Profil enregistré');
     } on AuthException catch (e) {
-      setState(() => _emailError = e.message);
+      if (mounted) setState(() => _emailError = e.message);
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -110,6 +116,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final next = TextEditingController();
     final key = GlobalKey<FormState>();
     String? currentError;
+    var saving = false;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -151,19 +158,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 const SizedBox(height: 20),
                 FilledButton(
-                  onPressed: () {
-                    if (!key.currentState!.validate()) return;
-                    try {
-                      context.read<AppState>().changePassword(
-                        current.text,
-                        next.text,
-                      );
-                      Navigator.pop(ctx);
-                      showSnack(context, 'Mot de passe modifié');
-                    } on AuthException catch (e) {
-                      setSheet(() => currentError = e.message);
-                    }
-                  },
+                  onPressed: saving
+                      ? null
+                      : () async {
+                          if (saving || !key.currentState!.validate()) return;
+                          setSheet(() => saving = true);
+                          try {
+                            await ctx.read<AppState>().changePasswordAsync(
+                              current.text,
+                              next.text,
+                            );
+                            if (!mounted || !ctx.mounted) return;
+                            Navigator.pop(ctx);
+                            showSnack(context, 'Mot de passe modifié');
+                          } on AuthException catch (e) {
+                            if (!ctx.mounted) return;
+                            setSheet(() {
+                              currentError = e.message;
+                              saving = false;
+                            });
+                          }
+                        },
                   child: const Text('Enregistrer'),
                 ),
               ],
@@ -179,7 +194,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final brand = context.brand;
-    final isClient = _user.role == UserRole.client;
+    final state = context.watch<AppState>();
+    final user = state.currentUser ?? _user;
+    final isClient = user.role == UserRole.client;
 
     return Scaffold(
       appBar: DzAppBar(title: const Text('Profil')),
@@ -196,9 +213,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   backgroundColor: brand.accent,
                   foregroundColor: brand.onAccent,
                   child: Text(
-                    _user.name.isEmpty
-                        ? '?'
-                        : _user.name.trim()[0].toUpperCase(),
+                    user.name.isEmpty ? '?' : user.name.trim()[0].toUpperCase(),
                     style: context.text.headlineSmall!.copyWith(
                       color: brand.onAccent,
                     ),
@@ -209,9 +224,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_user.name, style: context.text.titleLarge),
+                      Text(user.name, style: context.text.titleLarge),
                       Text(
-                        _user.role.label,
+                        user.role.label,
                         style: context.text.bodyMedium!.copyWith(
                           color: context.colors.onSurfaceVariant,
                         ),
@@ -227,7 +242,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onPressed: widget.onShowOrders,
                 icon: const Icon(Icons.receipt_long_outlined),
                 label: Text(
-                  'Historique des commandes (${context.watch<AppState>().myOrders.length})',
+                  'Historique des commandes (${state.myOrders.length})',
                 ),
               ),
             ],
@@ -271,7 +286,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
             const SizedBox(height: 20),
             FilledButton(
-              onPressed: _dirty ? _save : null,
+              onPressed: _dirty && !_saving ? _save : null,
               child: const Text('Enregistrer les modifications'),
             ),
             const SizedBox(height: 32),
@@ -283,14 +298,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
               trailing: const Icon(Icons.chevron_right),
               onTap: _changePassword,
             ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.restart_alt),
-              title: const Text('Réinitialiser la démo'),
-              subtitle: const Text('Avant une soutenance'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: _resetDemo,
-            ),
+            if (!state.connectedMode)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.restart_alt),
+                title: const Text('Réinitialiser la démo'),
+                subtitle: const Text('Avant une soutenance'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: _resetDemo,
+              ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.logout, color: context.colors.error),

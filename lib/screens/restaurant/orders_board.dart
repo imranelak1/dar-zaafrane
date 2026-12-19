@@ -361,15 +361,23 @@ class KitchenOrderCard extends StatelessWidget {
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(48, 48),
                       ),
-                      onPressed: () {
+                      onPressed: () async {
                         if (order.status == OrderStatus.recue) {
-                          state.acceptOrder(order);
+                          final ok = await runMutation(
+                            context,
+                            () => state.acceptOrderAsync(order),
+                          );
+                          if (!context.mounted || !ok) return;
                           showSnack(
                             context,
                             'N° ${order.id} acceptée : préparation lancée, un livreur est appelé.',
                           );
                         } else {
-                          state.markReady(order);
+                          final ok = await runMutation(
+                            context,
+                            () => state.markReadyAsync(order),
+                          );
+                          if (!context.mounted || !ok) return;
                           showSnack(
                             context,
                             'N° ${order.id} prête. ${courier?.firstName ?? 'Le livreur'} la récupère au comptoir.',
@@ -431,8 +439,12 @@ class _ControlStrip extends StatelessWidget {
           toggle(
             label: restaurant.open ? 'Ouvert' : 'Fermé',
             value: restaurant.open,
-            onChanged: (v) {
-              state.setRestaurantOpen(restaurant, v);
+            onChanged: (v) async {
+              final ok = await runMutation(
+                context,
+                () => state.setRestaurantOpenAsync(restaurant, v),
+              );
+              if (!context.mounted || !ok) return;
               showSnack(
                 context,
                 v
@@ -446,7 +458,10 @@ class _ControlStrip extends StatelessWidget {
             child: toggle(
               label: 'Pilote automatique',
               value: restaurant.autoPilot,
-              onChanged: (v) => state.setAutoPilot(restaurant, v),
+              onChanged: (v) => runMutation(
+                context,
+                () => state.setAutoPilotAsync(restaurant, v),
+              ),
             ),
           ),
         ],

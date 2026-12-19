@@ -39,12 +39,17 @@ class DishesAdmin extends StatelessWidget {
     );
     if (ok != true || !context.mounted) return;
     final index = state.indexOfDish(dish);
-    state.deleteDish(dish);
+    final removed = await runMutation(
+      context,
+      () => state.deleteDishAsync(dish),
+    );
+    if (!context.mounted || !removed) return;
     showSnack(
       context,
       '${dish.name} retiré de la carte',
       actionLabel: 'Annuler',
-      onAction: () => state.restoreDish(dish, index),
+      onAction: () =>
+          runMutation(context, () => state.restoreDishAsync(dish, index)),
     );
   }
 
@@ -157,7 +162,10 @@ class _AdminRow extends StatelessWidget {
                     : 'Remettre en vente',
                 child: Switch(
                   value: dish.available,
-                  onChanged: (_) => state.toggleDishAvailability(dish),
+                  onChanged: (_) => runMutation(
+                    context,
+                    () => state.toggleDishAvailabilityAsync(dish),
+                  ),
                 ),
               ),
               IconButton(

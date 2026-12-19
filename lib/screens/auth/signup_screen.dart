@@ -31,19 +31,27 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  bool _submitting = false;
+
+  Future<void> _submit() async {
+    if (_submitting) return;
     setState(() => _emailError = null);
     if (!_form.currentState!.validate()) return;
+    setState(() => _submitting = true);
     try {
-      context.read<AppState>().signUp(
+      await context.read<AppState>().signUpAsync(
         name: _name.text,
         email: _email.text,
         password: _password.text,
       );
+      if (!mounted) return;
       TextInput.finishAutofillContext();
       Navigator.of(context).popUntil((r) => r.isFirst);
     } on AuthException catch (e) {
+      if (!mounted) return;
       setState(() => _emailError = e.message);
+    } finally {
+      if (mounted) setState(() => _submitting = false);
     }
   }
 
@@ -132,12 +140,16 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       const SizedBox(height: 28),
                       FilledButton(
-                        onPressed: _submit,
-                        child: const Text('Créer mon compte'),
+                        onPressed: _submitting ? null : _submit,
+                        child: Text(
+                          _submitting ? 'Création…' : 'Créer mon compte',
+                        ),
                       ),
                       const SizedBox(height: 8),
                       TextButton(
-                        onPressed: () => Navigator.of(context).pop(),
+                        onPressed: _submitting
+                            ? null
+                            : () => Navigator.of(context).pop(),
                         child: const Text('J’ai déjà un compte'),
                       ),
                     ],

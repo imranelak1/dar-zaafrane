@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../data/seed.dart';
 import '../../state/app_state.dart';
+import '../../state/cart.dart';
 import '../../theme/brand.dart';
 import '../../widgets/zellige.dart';
 import 'signup_screen.dart';
@@ -31,13 +32,19 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  bool _submitting = false;
+
+  Future<void> _submit() async {
+    if (_submitting) return;
     setState(() => _emailError = _passwordError = null);
     if (!_form.currentState!.validate()) return;
+    setState(() => _submitting = true);
     try {
-      context.read<AppState>().signIn(_email.text, _password.text);
+      await context.read<AppState>().signInAsync(_email.text, _password.text);
+      if (!mounted) return;
       TextInput.finishAutofillContext();
     } on AuthException catch (e) {
+      if (!mounted) return;
       setState(() {
         if (e.field == 'email') {
           _emailError = e.message;
@@ -45,17 +52,42 @@ class _LoginScreenState extends State<LoginScreen> {
           _passwordError = e.message;
         }
       });
+    } finally {
+      if (mounted) setState(() => _submitting = false);
     }
   }
 
   void _demo(String email) {
+    if (_submitting) return;
     _email.text = email;
     _password.text = kDemoPassword;
     _submit();
   }
 
+  void _selectMode(Set<bool> selection) {
+    final state = context.read<AppState>();
+    if (_submitting ||
+        !state.canSwitchMode ||
+        selection.first == state.connectedMode) {
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    _form.currentState!.reset();
+    _email.clear();
+    _password.clear();
+    setState(() {
+      _obscure = true;
+      _emailError = _passwordError = null;
+    });
+    context.read<Cart>().clear();
+    state.selectDemoMode(online: selection.first);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final online = context.select<AppState, bool?>(
+      (state) => state.canSwitchMode ? state.connectedMode : null,
+    );
     final brand = context.brand;
     final wide = MediaQuery.sizeOf(context).width > 720;
 
@@ -122,6 +154,26 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text('Connexion', style: context.text.headlineSmall),
+              if (online != null) ...[
+                const SizedBox(height: 12),
+                SegmentedButton<bool>(
+                  segments: const [
+                    ButtonSegment(value: false, label: Text('Démo locale')),
+                    ButtonSegment(value: true, label: Text('Serveur')),
+                  ],
+                  selected: {online},
+                  onSelectionChanged: _submitting ? null : _selectMode,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  online
+                      ? 'Commandes partagées avec les autres appareils.'
+                      : 'Les commandes restent sur cet appareil.',
+                  style: context.text.bodySmall!.copyWith(
+                    color: context.colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
               const SizedBox(height: 20),
               TextFormField(
                 controller: _email,
@@ -165,26 +217,32 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: _submit,
-                child: const Text('Se connecter'),
+                onPressed: _submitting ? null : _submit,
+                child: Text(_submitting ? 'Connexion…' : 'Se connecter'),
               ),
               const SizedBox(height: 8),
               TextButton(
-                onPressed: () => Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => const SignupScreen())),
+                onPressed: _submitting
+                    ? null
+                    : () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const SignupScreen()),
+                      ),
                 child: const Text('Pas encore de compte ? Créer un compte'),
               ),
               const SizedBox(height: 28),
               Row(
                 children: [
                   Expanded(child: Divider(color: brand.hairline)),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(
-                      'Comptes de démonstration',
-                      style: context.text.labelLarge!.copyWith(
-                        color: context.colors.onSurfaceVariant,
+                  Flexible(
+                    flex: 8,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        'Comptes de démonstration',
+                        textAlign: TextAlign.center,
+                        style: context.text.labelLarge!.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ),

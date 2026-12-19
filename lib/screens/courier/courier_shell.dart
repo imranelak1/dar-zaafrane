@@ -88,7 +88,10 @@ class _CourierHome extends StatelessWidget {
         else if (online)
           const _Waiting()
         else
-          _Offline(onGoOnline: () => state.setOnline(true)),
+          _Offline(
+            onGoOnline: () =>
+                runMutation(context, () => state.setOnlineAsync(true)),
+          ),
       ],
     );
     final map = FleetMap(
@@ -170,7 +173,13 @@ class _OnlineBar extends StatelessWidget {
                 ],
               ),
             ),
-            Switch(value: online, onChanged: busy ? null : state.setOnline),
+            Switch(
+              value: online,
+              onChanged: busy
+                  ? null
+                  : (value) =>
+                        runMutation(context, () => state.setOnlineAsync(value)),
+            ),
           ],
         ),
       ),
@@ -346,7 +355,10 @@ class _OfferCard extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(48, 52),
                   ),
-                  onPressed: () => state.declineOffer(order),
+                  onPressed: () => runMutation(
+                    context,
+                    () => state.declineOfferAsync(order),
+                  ),
                   child: const Text('Refuser'),
                 ),
               ),
@@ -357,8 +369,12 @@ class _OfferCard extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(48, 52),
                   ),
-                  onPressed: () {
-                    state.acceptOffer(order);
+                  onPressed: () async {
+                    final ok = await runMutation(
+                      context,
+                      () => state.acceptOfferAsync(order),
+                    );
+                    if (!context.mounted || !ok) return;
                     showSnack(
                       context,
                       'Course n° ${order.id} acceptée : direction ${restaurant.name}.',
@@ -448,8 +464,12 @@ class _JobCard extends StatelessWidget {
     Widget? action;
     if (courier.phase == CourierPhase.auRestaurant && order.ready) {
       action = FilledButton.icon(
-        onPressed: () {
-          state.confirmPickup(order);
+        onPressed: () async {
+          final ok = await runMutation(
+            context,
+            () => state.confirmPickupAsync(order),
+          );
+          if (!context.mounted || !ok) return;
           showSnack(
             context,
             'Commande récupérée. Le client vous suit sur la carte.',
@@ -464,9 +484,13 @@ class _JobCard extends StatelessWidget {
           backgroundColor: brand.star,
           foregroundColor: context.colors.onTertiary,
         ),
-        onPressed: () {
+        onPressed: () async {
           final gain = state.payoutFor(order);
-          state.confirmDelivery(order);
+          final ok = await runMutation(
+            context,
+            () => state.confirmDeliveryAsync(order),
+          );
+          if (!context.mounted || !ok) return;
           showSnack(context, 'N° ${order.id} livrée. +${dirhams(gain)}');
         },
         icon: const Icon(Icons.task_alt),

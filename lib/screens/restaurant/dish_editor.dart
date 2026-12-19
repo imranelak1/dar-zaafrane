@@ -115,32 +115,43 @@ class _DishEditorState extends State<DishEditor> {
     return (v * 100).round();
   }
 
-  void _save() {
-    if (!_form.currentState!.validate()) return;
+  bool _saving = false;
+
+  Future<void> _save() async {
+    if (_saving || !_form.currentState!.validate()) return;
     final state = context.read<AppState>();
     final image = _url.text.trim().startsWith('http')
         ? _url.text.trim()
         : _image;
-    state.saveDish(
-      Dish(
-        id: widget.dish?.id ?? 'd-${DateTime.now().millisecondsSinceEpoch}',
-        restaurantId:
-            widget.dish?.restaurantId ?? state.myRestaurant?.id ?? 'riad',
-        name: _name.text.trim(),
-        category: _category,
-        description: _description.text.trim(),
-        ingredients: _ingredients.text
-            .split(',')
-            .map((e) => e.trim())
-            .where((e) => e.isNotEmpty)
-            .toList(),
-        priceCents: _parsePrice(_price.text)!,
-        image: image,
-        available: _available,
-        vegetarian: _vegetarian,
-        spicy: _spicy,
+    setState(() => _saving = true);
+    final saved = await runMutation(
+      context,
+      () => state.saveDishAsync(
+        Dish(
+          id: widget.dish?.id ?? 'd-${DateTime.now().millisecondsSinceEpoch}',
+          restaurantId:
+              widget.dish?.restaurantId ?? state.myRestaurant?.id ?? 'riad',
+          name: _name.text.trim(),
+          category: _category,
+          description: _description.text.trim(),
+          ingredients: _ingredients.text
+              .split(',')
+              .map((e) => e.trim())
+              .where((e) => e.isNotEmpty)
+              .toList(),
+          priceCents: _parsePrice(_price.text)!,
+          image: image,
+          available: _available,
+          vegetarian: _vegetarian,
+          spicy: _spicy,
+        ),
       ),
     );
+    if (!mounted) return;
+    if (!saved) {
+      setState(() => _saving = false);
+      return;
+    }
     Navigator.of(context).pop();
     showSnack(
       context,
@@ -335,7 +346,7 @@ class _DishEditorState extends State<DishEditor> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: FilledButton(
-            onPressed: _save,
+            onPressed: _saving ? null : _save,
             child: Text(_isNew ? 'Ajouter à la carte' : 'Enregistrer'),
           ),
         ),

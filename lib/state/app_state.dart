@@ -9,6 +9,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:http/http.dart' as http;
+import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/routes.dart';
@@ -17,6 +19,8 @@ import '../data/seed_marketplace.dart';
 import '../models/models.dart';
 import '../utils/geo.dart';
 import 'password.dart';
+
+part 'remote_state.dart';
 
 /// Temps accéléré : une seconde réelle vaut 15 secondes affichées.
 const double kTimeScale = 15;
@@ -68,6 +72,13 @@ class AppState extends ChangeNotifier {
   AppUser? _currentUser;
   int _nextOrderId = 1042;
   Timer? _ticker;
+  _Remote? _remote;
+  bool get connectedMode => _remote != null;
+  String? _demoApi;
+  bool _demoTicker = false;
+  bool get canSwitchMode => _demoApi != null && _currentUser == null;
+  void _updated() => notifyListeners();
+
   double _trafficCountdown = 3;
   double _sinceSave = 0;
 
@@ -76,12 +87,44 @@ class AppState extends ChangeNotifier {
     bool ticker = true,
     bool traffic = true,
     int seed = 7,
+    String apiBase = '',
+    bool demoModes = false,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     final s = AppState._(prefs, traffic: traffic, seed: seed);
+    final api = apiBase.replaceFirst(RegExp(r'/+$'), '');
+    if (api.isNotEmpty) {
+      if (!demoModes) {
+        s._remote = _Remote(api);
+        s._emptyMarket();
+        return s;
+      }
+      // L'APK de démonstration démarre systématiquement en mode local.
+      s._demoApi = api;
+      s._demoTicker = ticker;
+    }
     s._restore();
     if (ticker) s._startTicker();
     return s;
+  }
+
+  /// Les deux modes ne partagent ni commandes, ni compte, ni minuterie.
+  /// Le serveur n'est contacté qu'à la connexion ou à l'inscription.
+  void selectDemoMode({required bool online}) {
+    if (!canSwitchMode || online == connectedMode) return;
+    if (online) {
+      _ticker?.cancel();
+      _ticker = null;
+      _save();
+      _remote = _Remote(_demoApi!);
+      _emptyMarket();
+    } else {
+      _remote!.disconnect();
+      _remote = null;
+      _restore();
+      if (_demoTicker) _startTicker();
+    }
+    notifyListeners();
   }
 
   // ---------------------------------------------------------------------------
@@ -304,6 +347,12 @@ class AppState extends ChangeNotifier {
   }
 
   void signOut() {
+    if (connectedMode) {
+      _remote!.disconnect();
+      _emptyMarket();
+      notifyListeners();
+      return;
+    }
     _currentUser = null;
     _save();
     notifyListeners();
@@ -1116,6 +1165,7 @@ class AppState extends ChangeNotifier {
   }
 
   void _save() {
+    if (connectedMode) return;
     final data = {
       'users': _users.map((e) => e.toJson()).toList(),
       'restaurants': _restaurants.map((e) => e.toJson()).toList(),
@@ -1132,6 +1182,7 @@ class AppState extends ChangeNotifier {
 
   @override
   void dispose() {
+    _remote?.disconnect();
     _ticker?.cancel();
     super.dispose();
   }

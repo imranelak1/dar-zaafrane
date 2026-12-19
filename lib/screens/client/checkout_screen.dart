@@ -67,17 +67,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Future<void> _pay() async {
+    if (_paying) return;
     setState(() => _cardError = null);
     if (!_form.currentState!.validate()) return;
     final cart = context.read<Cart>();
     final state = context.read<AppState>();
 
+    final payment = _payment;
+    final digits = _digits;
+    final address = _address.text.trim();
+    final note = _note.text.trim();
     setState(() => _paying = true);
     // Simule l'aller-retour vers un prestataire de paiement (mode test).
     await Future<void>.delayed(const Duration(milliseconds: 1200));
     if (!mounted) return;
 
-    if (_payment == PaymentMethod.carteTest && _digits == '4000000000000002') {
+    if (payment == PaymentMethod.carteTest && digits == '4000000000000002') {
       setState(() {
         _paying = false;
         _cardError = 'Carte refusée par la banque (carte de test « refus »). Essayez 4242 4242 4242 4242.';
@@ -85,16 +90,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       return;
     }
 
-    final order = state.placeOrder(
-      lines: cart.lines,
-      address: _address.text.trim(),
-      payment: _payment,
-      cardLast4: _payment == PaymentMethod.carteTest
-          ? _digits.substring(_digits.length - 4)
-          : null,
-      promo: cart.promo,
-      note: _note.text.trim(),
-    );
+    late final Order order;
+    try {
+      order = await state.placeOrderAsync(
+        lines: cart.lines,
+        address: address,
+        payment: payment,
+        cardLast4: payment == PaymentMethod.carteTest
+            ? digits.substring(digits.length - 4)
+            : null,
+        promo: cart.promo,
+        note: note,
+      );
+    } on AuthException catch (e) {
+      if (!mounted) return;
+      setState(() => _paying = false);
+      showSnack(context, e.message);
+      return;
+    }
+    if (!mounted) return;
     cart.clear();
     final nav = Navigator.of(context);
     nav.popUntil((r) => r.isFirst);

@@ -75,7 +75,14 @@ class _OpsShellState extends State<OpsShell> {
 }
 
 Future<void> _rush(BuildContext context) async {
-  final n = context.read<AppState>().spawnRush();
+  late final int n;
+  try {
+    n = await context.read<AppState>().spawnRushAsync();
+  } on AuthException catch (e) {
+    if (context.mounted) showSnack(context, e.message);
+    return;
+  }
+  if (!context.mounted) return;
   showSnack(
     context,
     n == 0
