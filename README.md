@@ -36,6 +36,15 @@ Sur Android 7 ou plus récent, télécharger `Dar-Zaafrane.apk` et l’ouvrir po
 - **Démo locale** est le mode initial. Les comptes et les commandes restent sur le téléphone. Pour un premier essai en solo, commander chez Beyrouth Mezze où la cuisine et la livraison sont automatiques.
 - **Serveur** partage les commandes avec le navigateur. Lancer le JAR sur l’ordinateur, relier le téléphone en débogage USB ou démarrer un émulateur, puis exécuter `adb reverse tcp:8080 tcp:8080` avec les outils Android Platform Tools. Se déconnecter si nécessaire, puis choisir « Serveur » sur l’écran de connexion. L’APK utilise alors `http://127.0.0.1:8080` sur l’appareil et ADB transfère ce trafic à l’ordinateur.
 
+<details>
+<summary>Écran de connexion de l’APK sur Android 15</summary>
+
+<img src="docs/captures/connexion-android.png" width="320" alt="Écran de connexion sur Android 15 avec les choix Démo locale et Serveur et les quatre comptes de test">
+
+L’[essai d’installation](https://github.com/imranelak1/dar-zaafrane/actions/runs/50467393605) a lancé l’APK de la version 1.0.0 sur un émulateur Pixel 6. Cette capture montre le mode initial.
+
+</details>
+
 ## Comptes de test
 
 Choisir un bouton de rôle à l’écran de connexion ou saisir l’adresse correspondante. Le mot de passe commun est **`demo1234`**. Utiliser uniquement des données fictives.
