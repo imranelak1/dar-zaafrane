@@ -22,7 +22,7 @@ Le rapport décrit la version connectée de [Dar Zaafrane](https://github.com/im
 
 - `annexes/tests.txt` rassemble les résultats des 19 tests Flutter, des 6 tests Spring et du scénario sur quatre sessions. Les deux exécutions de ce scénario sur des bases différentes correspondent au même test.
 - `annexes/analyse.txt` présente le résultat de l’analyse statique.
-- `annexes/mesure_beyrouth_test.dart` est une mesure du simulateur autonome, distincte des 26 tests. Copier ce fichier dans le répertoire `test/` d’une copie du projet Flutter, puis lancer `flutter test test/mesure_beyrouth_test.dart --reporter expanded` à la racine de cette copie. Comparer avec `annexes/mesure_beyrouth.txt`.
+- `annexes/mesure_beyrouth_test.dart` est une mesure du simulateur autonome, distincte des 26 tests. Depuis la racine du dépôt Flutter, lancer `flutter test docs/rapport/annexes/mesure_beyrouth_test.dart --reporter expanded`. Comparer avec `annexes/mesure_beyrouth.txt`.
 - Pour régénérer la carte, lancer `python3 annexes/carte.py /chemin/vers/dar-zaafrane/lib/data/routes.dart` à la racine du rapport. Le script Python ne fait aucun appel réseau. La figure déjà incluse suffit à la compilation.
 
 ## Crédits

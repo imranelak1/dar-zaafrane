@@ -1,6 +1,6 @@
 # Dar Zaafrane · Livraison de repas à Marrakech
 
-[Version à télécharger](https://github.com/imranelak1/dar-zaafrane/releases/latest) · [Rapport PDF](docs/Rapport-technique-Dar-Zaafrane.pdf) · [Sources LaTeX](docs/rapport/main.tex) · [API et configuration](backend/README.md)
+[Version à télécharger](https://github.com/imranelak1/dar-zaafrane/releases/latest) · [Rapport PDF](docs/Dar-Zaafrane-Rapport.pdf) · [Sources LaTeX](docs/rapport/main.tex) · [API et configuration](backend/README.md)
 
 Dar Zaafrane permet de suivre une commande du panier à la livraison. **Flutter** propose quatre espaces pour le client, le restaurateur, le livreur et l’équipe des opérations. **Spring Boot** partage les commandes entre ces espaces, même sur des appareils différents.
 

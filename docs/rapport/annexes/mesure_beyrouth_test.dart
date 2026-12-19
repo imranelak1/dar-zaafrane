@@ -1,6 +1,6 @@
 // Mesure complémentaire du rapport sur Dar Zaafrane (simulation autonome).
-// Pour reproduire l'expérience, copier ce fichier dans test/ du projet,
-// puis lancer flutter test test/mesure_beyrouth_test.dart --reporter expanded.
+// Depuis la racine du dépôt, lancer la commande suivante.
+// flutter test docs/rapport/annexes/mesure_beyrouth_test.dart --reporter expanded
 // Les secondes sont celles des pas de simulation depuis placeOrder().
 // L'estimation en minutes est celle du modèle, à l'échelle accélérée ×15.
 import 'package:dar_zaafrane/data/seed.dart';
@@ -18,6 +18,8 @@ String dh(int cents) => '${decimal(cents / 100, 2)} DH';
 
 void main() {
   test('Beyrouth Mezze → Majorelle, paiement en espèces', () async {
+    // Ce test Flutter se trouve dans les annexes pour accompagner le rapport.
+    // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues({});
     final state = await AppState.load(ticker: false, traffic: false);
     addTearDown(state.dispose);
