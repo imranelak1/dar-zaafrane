@@ -70,3 +70,6 @@ app.*.map.json
 .terraform/
 *.tfvars
 *.tfplan
+
+# Cluster kind local, certificats et état Terraform
+/.staging/

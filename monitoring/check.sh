@@ -50,6 +50,13 @@ def validate():
     orders = query('dar_orders_total{job="dar-zaafrane"}')
     require({s['metric'].get('source') for s in orders} == {'client', 'simulation'},
             'Compteurs de commandes incomplets')
+    if os.getenv('EXPECT_CLIENT_ORDER') == 'true':
+        require(any(s['metric']['source'] == 'client' and float(s['value'][1]) >= 1
+                    for s in orders), 'La commande client n’a pas été comptée')
+        events = fetch(proxy + 'dz-loki/loki/api/v1/query_range',
+                       query='{job="dar-zaafrane"} |= "event=orders_created source=client"',
+                       limit=1, since='15m')
+        require(events['data']['result'], 'Commande client absente des journaux')
     for name in ('dar_websocket_sessions', 'jvm_memory_used_bytes', 'http_server_requests_seconds_bucket'):
         require(query(name + '{job="dar-zaafrane"}'), 'Série absente « ' + name + ' »')
     for panel in panels:

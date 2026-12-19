@@ -12,35 +12,25 @@ Le déploiement démarre deux pods dans l’espace `dar-zaafrane-staging`. Le pr
 
 Le déploiement utilise `Recreate` pour garantir une seule horloge de simulation. Un changement d’image implique une courte interruption. Les sessions WebSocket se reconnectent après le redémarrage.
 
-## Reproduire le staging éphémère
+## Créer le staging local
 
-Prérequis sur le poste ou le runner : Bash, Docker, kind, kubectl avec Kustomize, Terraform 1.6 ou supérieur dans la série 1.x, OpenSSL, jq et curl. Les commandes partent de la racine du dépôt. Choisir un nom de cluster libre.
+Le [script de démarrage](../deploy/staging-local.sh) crée un cluster kind nommé `dar-lab` dans Docker. Sur un poste de développement, le cluster reste disponible après le test. Sur GitHub Actions, [la CI](../scripts/ci/cluster.sh) exécute le même script, provoque un redémarrage contrôlé, restaure la première révision puis détruit le cluster du runner.
+
+Installer Bash, Docker, kind, kubectl avec Kustomize, Terraform 1.x (1.6 minimum), OpenSSL, jq et curl. La CI utilise kind 0.30.0 et Terraform 1.12.2. Depuis la racine du dépôt, lancer les commandes suivantes.
 
 ```bash
-export LAB="$(mktemp -d)"
-export KUBECONFIG="$LAB/kubeconfig"
-kind create cluster --name dar-lab --kubeconfig "$KUBECONFIG" --wait 120s
-
-# Garder l'état du laboratoire séparé de celui d'un cluster durable.
-mkdir "$LAB/infra"
-cp infra/*.tf infra/.terraform.lock.hcl "$LAB/infra/"
-terraform -chdir="$LAB/infra" init -input=false
-terraform -chdir="$LAB/infra" apply -var="kubeconfig=$KUBECONFIG"
-
-export IMAGE="dar-zaafrane:sha-$(git rev-parse HEAD)"
-docker build -t "$IMAGE" .
-kind load docker-image "$IMAGE" --name dar-lab
-export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
-export JWT_SECRET="$(openssl rand -hex 32)"
-export DAR_DEMO=true
-./deploy/test-render.sh
-./deploy/deploy.sh "$IMAGE"
-unset POSTGRES_PASSWORD JWT_SECRET
+./deploy/staging-local.sh
+export KUBECONFIG="$PWD/.staging/kubeconfig"
+./deploy/smoke.sh
 ```
 
-Le script attend PostgreSQL puis le démarrage de Spring. Il vérifie l’interface Flutter, la présence du JavaScript, la santé de l’API, le refus des accès anonymes à `/api/state` et l’isolation des métriques. Ces contrôles utilisent un tunnel éphémère sur la boucle locale et ne créent aucune commande. Pour les rejouer, exécuter `./deploy/smoke.sh`.
+Sans variable `APP_IMAGE`, le script compile l’image à partir du code source. Pour réutiliser une image déjà présente dans Docker, exécuter par exemple `APP_IMAGE=dar-zaafrane:sha-$(git rev-parse HEAD) ./deploy/staging-local.sh` après l’avoir construite sous ce nom. Utiliser un tag distinct à chaque nouvelle version pour déclencher la mise à jour du pod.
 
-Pour supprimer **uniquement ce laboratoire jetable**, utiliser `kind delete cluster --name dar-lab` à la fin des essais. Cette action supprime également les données du laboratoire. Le dossier temporaire contient encore son état Terraform et son fichier de connexion.
+Le script isole le fichier de connexion et l’état Terraform dans `.staging/`, exclu de Git. Il vérifie l’identité du nœud Docker et l’adresse de son API locale avant d’appliquer Terraform. Un second plan doit indiquer zéro modification. Les comptes de démo sont actifs. Les identifiants SQL et la clé de signature sont générés à la première installation, puis conservés dans le cluster avec les données. Ne jamais partager le répertoire `.staging/`.
+
+Le [contrôle HTTP](../deploy/smoke.sh) vérifie l’interface Flutter, son JavaScript, la santé de l’API, le refus des accès anonymes à `/api/state` et l’isolation des métriques. Son tunnel temporaire se ferme à la fin du contrôle.
+
+Pour conserver les données, arrêter uniquement le tunnel avec `Ctrl+C`. La commande `KUBECONFIG="$PWD/.staging/kubeconfig" kind delete cluster --name dar-lab` détruit le laboratoire **et ses données**. Après suppression volontaire, mettre de côté l’ancien dossier `.staging/` avant une nouvelle installation. Si Docker est simplement arrêté, le relancer sans déplacer ce dossier.
 
 ## Accéder à l’application
 

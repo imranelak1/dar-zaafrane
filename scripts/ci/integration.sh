@@ -26,4 +26,22 @@ curl -fsS http://127.0.0.1:8080/api/health | jq -e '.status == "UP"'
 curl -fsS http://127.0.0.1:8080/ | grep -q '<title>Dar Zaafrane</title>'
 flutter test --no-pub --no-dds --machine --dart-define=TEST_API_BASE=http://127.0.0.1:8080 test/connected.dart | tee reports/integration.jsonl
 docker compose up -d --no-build --wait --wait-timeout 180
-./monitoring/check.sh
+EXPECT_CLIENT_ORDER=true ./monitoring/check.sh
+
+# Conserver la référence de la commande de ce scénario. Elle doit survivre
+# au remplacement du conteneur applicatif avec la même base PostgreSQL.
+delivered_order() {
+  local token
+  token=$(curl -fsS --max-time 10 -H 'Content-Type: application/json' \
+    -d '{"email":"client@demo.fr","password":"demo1234"}' \
+    http://127.0.0.1:8080/api/auth/login | jq -er '.token')
+  printf 'Authorization: Bearer %s\n' "$token" |
+    curl -fsS --max-time 10 -H @- http://127.0.0.1:8080/api/state |
+    jq -ce '[.orders[] | select(.status=="livree" and .promoCode=="ZAAFRANE30") |
+      [.id,.createdAt,.subtotalCents,.discountCents,.deliveryFeeCents]] | max_by(.[0])'
+}
+order=$(delivered_order)
+docker compose up -d --no-build --wait --wait-timeout 180 --no-deps --force-recreate app
+restored=$(delivered_order)
+[[ "$restored" == "$order" ]]
+echo "Commande livrée retrouvée après remplacement du conteneur Spring."

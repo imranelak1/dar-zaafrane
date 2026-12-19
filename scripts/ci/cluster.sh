@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 : "${RUNNER_TEMP:?}" "${APP_IMAGE:?}"
 [[ "${GITHUB_ACTIONS:-}" == true ]] || exit 2
-export KUBECONFIG="$RUNNER_TEMP/kind-config"
+export KUBECONFIG="$PWD/.staging/kubeconfig"
 export CHECKPOINT_DISABLE=1
 tools="$RUNNER_TEMP/ci-tools"
 mkdir -p "$tools"
@@ -18,21 +18,19 @@ export PATH="$tools:$PATH"
   echo '517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889  kind' | sha256sum -c -
   chmod +x kind
 )
-terraform -chdir=infra fmt -check -recursive
-terraform -chdir=infra init -input=false -lockfile=readonly
-terraform -chdir=infra validate
-./deploy/test-render.sh
-trap 'kind delete cluster --name dar-ci' EXIT
-kind create cluster --name dar-ci --wait 150s
-kind load docker-image "$APP_IMAGE" --name dar-ci
-terraform -chdir=infra apply -input=false -auto-approve -var="kubeconfig=$KUBECONFIG"
-terraform -chdir=infra plan -input=false -detailed-exitcode -var="kubeconfig=$KUBECONFIG"
-export POSTGRES_PASSWORD JWT_SECRET DAR_DEMO=true
-POSTGRES_PASSWORD=$(openssl rand -hex 24)
-JWT_SECRET=$(openssl rand -hex 32)
-if ! ./deploy/deploy.sh "$APP_IMAGE"; then
-  kubectl -n dar-zaafrane-staging get pod,pvc,svc
-  kubectl -n dar-zaafrane-staging get events --sort-by=.lastTimestamp | tail -25
-  exit 1
-fi
-kubectl -n dar-zaafrane-staging get pods,svc,pvc
+# Le runner est dédié à ce job et ne conserve pas le laboratoire.
+owned_cluster() {
+  if [[ -f .staging/node && "$(cat .staging/node)" == "$(docker inspect --type container -f '{{.Id}}' dar-lab-control-plane)" ]]; then
+    kind delete cluster --name dar-lab
+  fi
+}
+[[ ! -e .staging ]] || exit 2
+trap owned_cluster EXIT
+./deploy/staging-local.sh
+
+# Créer une seconde révision sans changer de binaire et exercer le retour arrière.
+k() { kubectl -n dar-zaafrane-staging "$@"; }
+revision=$(k get deployment app -o 'jsonpath={.metadata.annotations.deployment\.kubernetes\.io/revision}')
+k rollout restart deployment/app
+k rollout status deployment/app --timeout=270s
+./deploy/rollback.sh "$revision"

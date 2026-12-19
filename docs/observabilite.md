@@ -16,6 +16,8 @@ Le script d’initialisation conserve le fichier `.env` existant. Ouvrir Grafana
 
 Le contrôle interroge l’API de Grafana toutes les cinq secondes pendant au plus 150 secondes après le démarrage. Il vérifie le tableau, les requêtes PromQL, les séries métier et la présence de journaux de l’application dans Loki sur les dernières 24 heures. Il utilise le mot de passe fourni par l’environnement ou celui du conteneur Grafana. Les premiers débits demandent au moins deux relevés espacés de dix secondes.
 
+La CI lance aussi `EXPECT_CLIENT_ORDER=true ./monitoring/check.sh` après la livraison à 205 DH, sur une pile neuve. Ce contrôle exige une commande client dans Prometheus et son événement de création dans Loki sur les quinze dernières minutes. La CI remplace ensuite le conteneur de l’application et vérifie que l’API retrouve la commande dans PostgreSQL.
+
 ## Exercice de démonstration
 
 1. Ouvrir [l’application connectée](http://127.0.0.1:8080/) et le tableau Grafana dans deux onglets. Vérifier que « Collecte de l’API » indique « Active ».
