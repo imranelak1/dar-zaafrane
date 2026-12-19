@@ -1,0 +1,18 @@
+\begin{tikzpicture}[schema]
+\path[use as bounding box](0,0)rectangle(168,53);
+\foreach \x/\nom/\fond in {0/Reçue/Brume,44/En préparation/Pale,88/En livraison/Pale,132/Livrée/Sauge}{
+  \fill[\fond] (\x,37) rectangle ++(36,13);
+  \node at(\x+18,43.5){\textbf{\nom}};
+}
+\foreach \x in {36,80,124}{\draw[flux](\x,43.5)--++(8,0);}
+\draw[Maj] (62,37)--(62,31)--(36,31)--(36,26);
+\draw[Maj] (62,31)--(88,31)--(88,26);
+\fill[Brume] (13,14) rectangle (59,26);
+\fill[Brume] (65,14) rectangle (111,26);
+\node at(36,20){Repas prêt};
+\node at(88,20){Livreur sur place};
+\draw[Vert](36,14)--(36,7)--(88,7)--(88,14);
+\draw[retour](88,7)--(124,7)--(124,28)--(106,28)--(106,37);
+\node[etiquette,text=Vert] at(62,7){Deux conditions requises};
+\node[anchor=west,text=Vert,align=left] at(126,17){Retrait\\du repas};
+\end{tikzpicture}

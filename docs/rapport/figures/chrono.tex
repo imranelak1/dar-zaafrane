@@ -1,0 +1,23 @@
+% Durées relevées dans annexes/mesure_beyrouth.txt.
+\begin{tikzpicture}[schema]
+\path[use as bounding box](0,0)rectangle(168,54);
+\begin{scope}[shift={(30,0)},x=1.95mm,y=1mm]
+\foreach \x in {0,9,44,68}{
+  \draw[Filet](\x,10)--(\x,50);
+  \node[font=\sffamily\footnotesize] at(\x,6){\x~s};
+}
+\node[anchor=east]at(-1,42){\textbf{Cuisine}};
+\node[anchor=east]at(-1,26){\textbf{Livreur}};
+\fill[Filet](0,36)rectangle(4,48);
+\fill[Maj](4,36)rectangle(44,48);
+\node[text=white] at(24,42){\textbf{Préparation\quad 40~s}};
+\fill[Gris](4.5,20)rectangle(9,32);
+\fill[Or](9,20)rectangle(44,32);
+\node at(26.5,26){\textbf{Attente du repas\quad 35~s}};
+\fill[Filet](44,20)rectangle(45,32);
+\fill[Vert](45,20)rectangle(66,32);
+\node[text=white] at(55.5,26){\textbf{Trajet\quad 21~s}};
+\fill[Filet](66,20)rectangle(68,32);
+\draw[Gris,line width=.5pt](0,12)--(68,12);
+\end{scope}
+\end{tikzpicture}

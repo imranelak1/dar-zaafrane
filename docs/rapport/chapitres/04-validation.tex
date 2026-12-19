@@ -1,0 +1,120 @@
+\chap{tests}{IV\quad Validation et bilan}{13\quad VÉRIFICATION}{Résultats des tests}
+\intro{Les 26 tests ont réussi. Un scénario réunit les quatre rôles sur le même serveur et vérifie qu’une commande reste cohérente de sa création au dépôt d’un avis.}
+
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}P{54mm}Y r@{}}
+\toprule\thd{Fichier de test}&\thd{Comportements contrôlés}&\thd{Réussite}\\\midrule
+\code{app_state_test.dart}&Comptes, panier, remises, commandes et avis en mode autonome.&\mh{6 / 6}\espace
+\code{dispatch_test.dart}&Catalogue, adresse, affectation, refus et trafic simulé.&\mh{8 / 8}\espace
+\code{demo_scenario_test.dart}&Parcours des quatre rôles dans l’interface Flutter.&\mh{4 / 4}\espace
+\code{demo_modes_test.dart}&Passage du mode local au serveur et effacement du panier et des saisies.&\mh{1 / 1}\espace
+\code{ApiTest.java}&Authentification, accès par rôle, profil, prix, panier et requêtes Web.&\mh{6 / 6}\espace
+\code{connected.dart}&Commande complète sur quatre sessions Flutter reliées au serveur.&\mh{1 / 1}\\\midrule
+\mh{Total}&Aucun échec&\thd{26 / 26}\\\bottomrule
+\end{tabularx}\par}
+
+\inter{Le scénario connecté à 205~DH}
+\textbf{1.\quad Création.} Le livreur passe en ligne. Le client commande deux tajines d’agneau avec la remise \code{ZAAFRANE30}. Le test vérifie le montant de 20\,500~centimes et la visibilité de la commande pour la cuisine et les opérations.
+
+\textbf{2.\quad Autorisations.} L’API refuse que le client accepte sa propre commande. Le restaurateur l’accepte, le livreur prend la course et une tentative de retrait prématuré échoue. Le restaurateur signale ensuite que le repas est prêt.
+
+\textbf{3.\quad Remise.} Après l’arrivée simulée au restaurant, le livreur confirme le retrait puis la livraison à destination. Le test vérifie l’augmentation de ses gains, le statut final côté client et la publication d’un avis cinq étoiles.
+
+\inter{Environnement de vérification}
+Les tests Flutter ont utilisé Flutter 3.50.1 et Dart 3.14.0. Les six tests Spring emploient MockMvc et H2 en mémoire. Le même scénario connecté a réussi sur deux bases distinctes, H2 et PGlite. Ce dernier exécute PostgreSQL en WebAssembly et communique avec Spring via le pilote JDBC PostgreSQL.
+
+\pointe{Portée.}{Ces résultats couvrent le code Flutter et l’API. Ils ne mesurent ni les performances en charge de PostgreSQL~16 sous Docker ni le comportement sur un téléphone physique.}
+\repere{Preuves\quad \source{test/connected.dart}{Scénario connecté}\quad/\quad \source{backend/src/test/java/ma/darzaafrane/ApiTest.java}{Tests du serveur}\quad/\quad \source{docs/rapport/annexes/tests.txt}{Résultats d’exécution}}
+
+\chap{bilan}{IV\quad Validation et bilan}{14\quad DISCUSSION}{Limites, évolutions et conclusion}
+\intro{La version connectée permet à quatre utilisateurs d’intervenir sur une même course. Son principal compromis technique tient au choix de conserver toutes les commandes dans une seule ligne de la base.}
+
+\inter{Ce que garantit le modèle actuel}
+Une transaction peut modifier ensemble le statut de livraison, la disponibilité du livreur et ses gains. Cette propriété simplifie les contrôles lors de la remise. En revanche, deux restaurants indépendants doivent attendre le même verrou pour faire avancer leurs commandes.
+
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}P{37mm}Y Y@{}}
+\toprule\thd{Choix actuel}&\thd{Limite observable}&\thd{Évolution proposée}\\\midrule
+\mh{État partagé en JSON}&Chaque écriture réenregistre le document de la place de marché.&Séparer les commandes, les lignes de reçu et les livreurs en tables reliées.\espace
+\mh{Notification globale}&Chaque session recharge sa vue même si la modification ne la concerne pas.&Notifier les comptes concernés et demander les seules données modifiées.\espace
+\mh{Horloge du serveur}&Deux instances actives feraient avancer la simulation deux fois.&Confier le calcul des déplacements à une seule tâche coordonnée.\espace
+\mh{Adresse par quartier}&Des adresses éloignées dans un quartier conduisent au même point.&Faire confirmer une position précise sur la carte avant la commande.\\\bottomrule
+\end{tabularx}\par}
+
+\inter{Priorités pour une mise en service}
+Il faudrait tester deux confirmations simultanées d’une même remise et vérifier qu’un seul gain est crédité. Un identifiant de requête unique permettrait aussi de retrouver le reçu en cas de coupure après l’achat et d’éviter une deuxième commande au nouvel essai.
+
+Le projet conserve des comptes fictifs à mot de passe partagé. Un déploiement public demanderait une gestion distincte des comptes professionnels, une connexion HTTPS et le retrait des données de démonstration. Les paiements et les positions des livreurs demeurent simulés.
+
+\inter{Conclusion}
+La course de Beyrouth Mezze illustre l’intérêt de distinguer la préparation du repas et l’arrivée du livreur. L’essai du Riad Zaafrane montre que le serveur applique cette distinction aux quatre sessions. Même après attribution de la course, un retrait anticipé est refusé.
+\repere{Points de départ pour prolonger les essais\quad \javafile{MarketSimulation}\quad/\quad \javafile{MarketStore}\quad/\quad \refsrc{test/connected.dart}}
+
+\chap{guide}{Annexe\quad Prise en main}{A\quad GUIDE TECHNIQUE}{Installation et démonstration}
+\intro{L’APK permet de découvrir les quatre rôles sur un téléphone. Pour partager une commande entre plusieurs sessions, lancer le serveur et choisir le mode «~Serveur~» à la connexion.}
+
+\inter{Démarrer le serveur et l’interface Web}
+Télécharger \href{\depot/releases}{\textcolor{Maj}{\textbf{les fichiers de démonstration sur GitHub}}}. Avec Java~17 ou plus récent, ouvrir un terminal dans le répertoire qui contient le fichier \code{Dar-Zaafrane.jar}.
+\begin{bloccode}
+\begin{verbatim}
+java -jar Dar-Zaafrane.jar
+\end{verbatim}
+\end{bloccode}
+Ouvrir \href{http://127.0.0.1:8080/}{\textcolor{Maj}{\texttt{http://127.0.0.1:8080/}}} dans plusieurs onglets et sélectionner un rôle par onglet. Le fichier JAR intègre Flutter Web et Spring Boot. Il crée la base H2 dans le dossier \code{data/} du répertoire de lancement. La carte télécharge son fond depuis le réseau.
+
+\inter{Installer l’APK et le relier à l’ordinateur}
+Sur Android~7 ou ultérieur, \code{Dar-Zaafrane.apk} démarre en mode «~Démo locale~» sans serveur. Pour utiliser l’API de l’ordinateur, activer le débogage USB sur le téléphone de test, le connecter et autoriser l’ordinateur. Avec les outils Android installés, exécuter les commandes suivantes.
+\begin{bloccode}
+\begin{verbatim}
+adb install -r Dar-Zaafrane.apk
+adb reverse tcp:8080 tcp:8080
+\end{verbatim}
+\end{bloccode}
+Dans l’application, se déconnecter si nécessaire et choisir «~Serveur~». La redirection permet à l’APK de joindre l’API locale sur le port 8080. Le changement de mode efface les saisies et le panier.
+
+\inter{Rejouer le scénario à quatre}
+Les comptes initiaux partagent le mot de passe \code{demo1234}. Utiliser une base de démonstration fraîche pour retrouver les prix du scénario.
+
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}P{44mm}Y@{}}
+\toprule\thd{Compte}&\thd{Actions à réaliser dans l’ordre}\\\midrule
+\code{livreur@demo.fr}&Se mettre en ligne avant l’acceptation de la commande.\\
+\code{client@demo.fr}&Commander deux tajines d’agneau au Riad avec \code{ZAAFRANE30}.\\
+\code{resto@demo.fr}&Accepter la commande. Le livreur a vingt secondes pour prendre la course. Signaler ensuite que le repas est prêt.\\
+\code{ops@demo.fr}&Observer le retrait et la remise confirmés par le livreur, puis vérifier la disponibilité de celui-ci.\\\bottomrule
+\end{tabularx}\par}
+\repere{Installation\quad \refsrc{README.md}\qquad Réglages du serveur\quad \refsrc{backend/README.md}\qquad Modes\quad \refsrc{lib/main.dart}}
+
+\chap{fin}{Annexe\quad Reproduction et sources}{B\quad OUTILS ET SOURCES}{Reproduction et références}
+\intro{Le dépôt contient le client Flutter, le serveur Spring Boot, la configuration de PostgreSQL et les sources de ce rapport.}
+
+\inter{Compiler à partir des sources}
+Installer Git, Flutter 3.50.1 avec Dart 3.14, le JDK~17, Maven et le SDK Android. Les commandes suivantes compilent l’APK de démonstration et le fichier JAR avec l’interface Web.
+\begin{bloccode}
+\begin{verbatim}
+git clone https://github.com/imranelak1/dar-zaafrane.git
+cd dar-zaafrane
+flutter pub get
+flutter build apk --release --dart-define=DEMO_MODES=true
+flutter build web --release --no-web-resources-cdn \
+  --dart-define=API_BASE_URL=same-origin
+(cd backend && mvn clean package -Pweb)
+\end{verbatim}
+\end{bloccode}
+L’APK de démonstration utilise une clé de débogage. Pour changer de serveur, ajouter à la compilation Android l’option \code{--dart-define=API_BASE_URL=} suivie de l’URL HTTPS du serveur, sans le suffixe \code{/api}. Le guide \refsrc{backend/README.md} décrit la configuration de PostgreSQL. Le changement de base ne transfère pas les données H2.
+
+\inter{Reproduire les tests}
+À la racine du dépôt, exécuter les deux premières commandes pour les tests isolés. Pour la troisième, démarrer le serveur de test du \refsrc{README.md} sur le port 18088 avec une base vierge. Cette commande crée un achat et un avis.
+\begin{bloccode}
+\begin{verbatim}
+flutter test
+(cd backend && mvn test)
+flutter test test/connected.dart \
+  --dart-define=TEST_API_BASE=http://127.0.0.1:18088
+\end{verbatim}
+\end{bloccode}
+Le dossier \code{docs/rapport/annexes/} contient aussi le programme de mesure de la page~\pageref{mesure}. Deux exécutions autonomes avec une horloge manuelle et sans trafic de fond ont reproduit les mêmes huit événements. Cette expérience est distincte des 26 tests.
+
+\inter{Sources et crédits}
+{\small\raggedright Les neuf captures proviennent de \href{\depot/tree/\revision/docs/captures}{\textcolor{Maj}{\texttt{docs/captures/}}}. Les photographies des menus sont créditées dans \refsrc{assets/dishes/CREDITS.md}. Les tracés utilisent le moteur OSRM et les données des \href{https://www.openstreetmap.org/copyright}{\textcolor{Maj}{contributeurs \mbox{OpenStreetMap}}}.\par}
+\repere{Dépôt\quad \href{\depot}{\textcolor{Maj}{imranelak1/dar-zaafrane}}\qquad Compilation du rapport\quad \refsrc{docs/rapport/LISEZ-MOI.md}}

@@ -1,0 +1,76 @@
+% Format papier, polices locales et palette du projet
+\usepackage[a4paper,top=24mm,bottom=23.5mm,left=21mm,right=21mm,headheight=24pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,graphicx,xcolor,booktabs,tabularx,fancyhdr}
+\setmainfont{SourceSerif4}[Path=polices/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-It]
+\setsansfont{Alexandria}[Path=polices/,Extension=.ttf,UprightFont=*-400,BoldFont=*-600,Scale=.92]
+\newfontface\affiche{Alexandria-800.ttf}[Path=polices/]
+\setmonofont{SourceCodePro-Regular.otf}[Path=polices/,Scale=.90]
+\usepackage[french]{babel}
+\frenchsetup{AutoSpacePunctuation=false}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,babel}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\definecolor{Maj}{HTML}{3445A8}
+\definecolor{Nuit}{HTML}{1E2766}
+\definecolor{Encre}{HTML}{16193A}
+\definecolor{Gris}{HTML}{4D5275}
+\definecolor{Filet}{HTML}{D3D9EE}
+\definecolor{Brume}{HTML}{F2F4FB}
+\definecolor{Pale}{HTML}{E4E8FB}
+\definecolor{Or}{HTML}{F4C430}
+\definecolor{Vert}{HTML}{23684D}
+\definecolor{Sauge}{HTML}{E2F1E9}
+\definecolor{Terre}{HTML}{AC4B2C}
+\graphicspath{{images/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.09}
+\raggedbottom
+\newcommand{\mini}[1]{{\sffamily\fontsize{8.5}{11.6}\selectfont #1}}
+\newcommand{\petit}[1]{{\sffamily\fontsize{9.5}{13.4}\selectfont #1}}
+\newcommand{\fichier}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\code}[1]{\leavevmode{\color{Nuit}\ttfamily\detokenize{#1}}}
+\newcommand{\source}[2]{\href{\depot/blob/\revision/#1}{\textcolor{Maj}{#2}}}
+\newcommand{\refsrc}[1]{\source{#1}{\fichier{#1}}}
+\newcommand{\javafile}[1]{\source{backend/src/main/java/ma/darzaafrane/#1.java}{\fichier{#1.java}}}
+\newcommand{\entete}{Rapport technique}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\mini{\color{Maj}\bfseries DAR ZAAFRANE}}
+\fancyhead[R]{\mini{\color{Gris}\entete}}
+\fancyfoot[L]{\leavevmode\hyperlink{sommaire}{\mini{\color{Gris}Rapport de projet\enspace/\enspace Flutter et Spring Boot}}\hfill
+  \mini{\color{Maj}\bfseries\ifnum\value{page}<10 0\fi\thepage\enspace\color{Gris}/\enspace\pageref*{fin}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Maj}\rule{14mm}{1pt}\color{Filet}\leaders\hrule height 1pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\chap}[4]{%
+  \clearpage\renewcommand{\entete}{#2}%
+  \phantomsection\pdfbookmark[1]{#4}{toc-#1}\label{#1}%
+  {\sffamily\bfseries\color{Maj}\fontsize{9}{12}\selectfont #3\par}
+  \vspace{1mm}{\affiche\color{Encre}\fontsize{23.6}{28.2}\selectfont\raggedright #4\par}\vspace{2.5mm}}
+\newcommand{\intro}[1]{{\color{Nuit}\fontsize{13.4}{17.9}\selectfont\raggedright #1\par}\vspace{2mm}}
+\newcommand{\inter}[1]{\par\addvspace{4mm}{\sffamily\bfseries\fontsize{13.1}{16.4}\selectfont\color{Maj}\raggedright #1\par}\nobreak\vspace{.4mm}\nobreak}
+\newcommand{\titremini}[1]{{\sffamily\bfseries\color{Nuit}#1}}
+\newcommand{\repere}[1]{\par\vfill{\color{Filet}\hrule height .55pt}\vspace{1.4mm}\nobreak
+  {\color{Gris}\sffamily\fontsize{8.4}{11.7}\selectfont\raggedright #1\par}}
+\newcommand{\legende}[2]{\par\vspace{1mm}{\sffamily\color{Gris}\fontsize{8.65}{12.2}\selectfont\raggedright
+    \textbf{\color{Maj}#1}\enspace #2\par}\vspace{1.6mm}}
+\newcommand{\pointe}[2]{\par\addvspace{3.3mm}\begingroup\setlength{\fboxsep}{3.5mm}%
+  \noindent\colorbox{Brume}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+    \raggedright\fontsize{10.7}{14}\selectfont \titremini{#1}\enspace #2
+  \end{minipage}}\endgroup\par}
+\newcommand{\capture}[2]{\begingroup\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.4pt}%
+  \fcolorbox{Filet}{white}{\includegraphics[width=#2]{mk-#1.png}}\endgroup}
+\newcommand{\triptyque}[3]{\par\noindent\capture{#1}{46.5mm}\hfill\capture{#2}{46.5mm}\hfill\capture{#3}{46.5mm}\par}
+\newcommand{\tabledebut}{\sffamily\fontsize{9.65}{13.25}\selectfont\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{4pt}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\thd}[1]{\textcolor{Maj}{\textbf{#1}}}
+\newcommand{\mh}[1]{\textcolor{Nuit}{\textbf{#1}}}
+\newcommand{\espace}{\\\addlinespace[1.8mm]}
+\newenvironment{bloccode}{\par\addvspace{3mm}\begingroup\setlength{\parskip}{0pt}\color{Nuit}\fontsize{10.4}{13.1}\selectfont\begin{minipage}{\linewidth}\color{Maj}\hrule height .8pt\color{Nuit}\vspace{1.7mm}}{\vspace{1.7mm}\color{Filet}\hrule height .8pt\end{minipage}\endgroup\par\smallskip}
+\tikzset{schema/.style={x=1mm,y=1mm,font=\sffamily\fontsize{9.3}{12}\selectfont,
+    every node/.style={align=center,text=Encre},line join=round},
+  flux/.style={-{Stealth[length=2.1mm,width=1.6mm]},draw=Maj,line width=.85pt},
+  retour/.style={flux,draw=Vert},
+  etiquette/.style={font=\sffamily\fontsize{8.3}{10.2}\selectfont,fill=white,inner sep=1.3pt,text=Gris}}

@@ -1,0 +1,72 @@
+% Couverture. La frise est dessinée en vecteurs et reprend l'étoile du zellige.
+\thispagestyle{empty}
+\pdfbookmark[0]{Dar Zaafrane}{couverture}
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=1mm]
+  \fill[Nuit] (0,0) rectangle (210,-297);
+  \fill[Maj] (0,0) rectangle (210,-173);
+  \foreach \x in {0,15,...,210}{
+    \foreach \y in {0,-15,...,-165}{
+      \begin{scope}[shift={(\x,\y)}]
+        \draw[white,opacity=.075,line width=.43pt] (-5.25,-5.25) rectangle (5.25,5.25);
+        \draw[white,opacity=.075,line width=.43pt] (0,7.42)--(7.42,0)--(0,-7.42)--(-7.42,0)--cycle;
+      \end{scope}
+    }
+  }
+  \fill[Or] (21,-17.5) rectangle (31,-19.1);
+  \node[anchor=west,text=white,inner sep=0pt] at (35,-18.5) {\sffamily\bfseries\fontsize{9.6}{12}\selectfont RAPPORT DE PROJET};
+  \node[anchor=east,text=white,inner sep=0pt] at (189,-18.5) {\sffamily\fontsize{9.7}{12}\selectfont DÉVELOPPEMENT MOBILE};
+  \node[anchor=west,text=white,inner sep=0pt] at (19.5,-53) {\affiche\fontsize{53}{60}\selectfont Dar Zaafrane};
+  \node[anchor=west,text=white,inner sep=0pt] at (21,-75.5)
+    {\fontsize{21.7}{26.6}\selectfont Conception d’une application Flutter};
+  \node[anchor=west,text=white,inner sep=0pt] at (21,-86)
+    {\fontsize{21.7}{26.6}\selectfont de livraison de repas à Marrakech};
+  \node[anchor=north,inner sep=0pt] at (105,-111.5) {\includegraphics[width=168mm]{mk-desktop-home.png}};
+  \fill[Or] (21,-216.5) rectangle (189,-218);
+  \node[anchor=west,text=white,inner sep=0pt] at (21,-233.5)
+    {\sffamily\bfseries\fontsize{11}{15}\selectfont Application Flutter et serveur Spring Boot};
+  \node[anchor=west,text=white,inner sep=0pt] at (21,-245) {\sffamily\fontsize{10.1}{14}\selectfont
+    \ifx\auteur\empty\else\auteur\fi\ifx\etablissement\empty\else\quad\etablissement\fi};
+  \draw[white,opacity=.32] (21,-257.5)--(189,-257.5);
+  \node[anchor=west,text=white,inner sep=0pt] at (21,-268)
+     {\sffamily\bfseries\fontsize{9.7}{12}\selectfont\href{\depot}{imranelak1/dar-zaafrane}};
+  \node[anchor=west,text=white,inner sep=0pt] at (21,-277)
+     {\sffamily\fontsize{9.5}{12}\selectfont Version connectée et démonstration Android};
+  \node[anchor=east,text=white,inner sep=0pt] at (189,-277)
+     {\sffamily\fontsize{9.5}{12}\selectfont \datedoc};
+\end{scope}
+\end{tikzpicture}
+\null
+\chap{ouverture}{Vue d’ensemble}{SYNTHÈSE}{Résumé et sommaire}
+\hypertarget{sommaire}{}
+\intro{Une commande peut être prête avant que le livreur arrive. À l’inverse, un livreur peut attendre au comptoir. Dar Zaafrane représente ces deux situations en suivant séparément la cuisine et le déplacement du livreur.}
+Avec Spring Boot, quatre utilisateurs peuvent suivre une même livraison depuis des sessions Flutter distinctes. Lors de l’essai connecté, le client commande deux tajines au Riad Zaafrane pour \textbf{205~DH}, le restaurateur valide le repas et le livreur confirme sa remise. L’équipe des opérations observe la course.
+
+L’application propose aussi une simulation autonome. Pour une commande de \textbf{84~DH} chez Beyrouth Mezze, le livreur arrive à la neuvième seconde et la cuisine termine à la quarante-quatrième. Ces \textbf{35~secondes d’attente} expliquent pourquoi la distance seule ne suffit pas à prévoir la livraison.
+
+\newcommand{\ligneSommaire}[3]{\par\noindent\hyperref[#1]{\makebox[10mm][l]{\color{Maj}\bfseries #2}\textcolor{Encre}{#3}\hfill\textcolor{Maj}{\bfseries\pageref*{#1}}}\par}
+\newcommand{\groupeSommaire}[1]{\par\vspace{2.3mm}\textcolor{Maj}{\bfseries #1}\par\vspace{.25mm}{\color{Filet}\hrule}\vspace{.5mm}}
+\vspace{2mm}
+{\sffamily\fontsize{10.3}{13.2}\selectfont\setlength{\parskip}{2.65pt}
+\groupeSommaire{I\quad Besoins et parcours}
+\ligneSommaire{besoins}{01}{Acteurs et cas d’utilisation}
+\ligneSommaire{client}{02}{Du menu au panier}
+\ligneSommaire{metiers}{03}{Cuisine, livraison et supervision}
+\groupeSommaire{II\quad Conception et réalisation}
+\ligneSommaire{architecture}{04}{Architecture de l’application}
+\ligneSommaire{etat}{05}{Navigation et gestion de l’état}
+\ligneSommaire{modele}{06}{Modèle de données}
+\ligneSommaire{stockage}{07}{Comptes et contrôle des accès}
+\ligneSommaire{backend}{08}{Persistance et synchronisation}
+\ligneSommaire{sequence}{09}{Du paiement au suivi}
+\groupeSommaire{III\quad Simulation de la livraison}
+\ligneSommaire{moteur}{10}{Préparation et affectation}
+\ligneSommaire{carte}{11}{Itinéraires dans Marrakech}
+\ligneSommaire{mesure}{12}{Chronologie d’une course}
+\groupeSommaire{IV\quad Validation et bilan}
+\ligneSommaire{tests}{13}{Résultats des tests}
+\ligneSommaire{bilan}{14}{Limites, évolutions et conclusion}
+\ligneSommaire{guide}{A}{Installation et démonstration}
+\ligneSommaire{fin}{B}{Reproduction et références}
+}
+\repere{Le sommaire ouvre les sections du rapport. Les liens de bas de page mènent au code de la branche \href{\depot/tree/\revision}{\textcolor{Maj}{\texttt{main}}} sur GitHub.}

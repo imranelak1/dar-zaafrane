@@ -55,3 +55,11 @@ app.*.map.json
 /backend/data/
 /data/
 .env
+
+# Fichiers de compilation du rapport
+/docs/rapport/main.aux
+/docs/rapport/main.log
+/docs/rapport/main.out
+/docs/rapport/main.pdf
+/docs/rapport/main.synctex.gz
+/docs/rapport/main.toc

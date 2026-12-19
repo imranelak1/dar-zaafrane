@@ -1,0 +1,16 @@
+% Séquence raccourcie. La réponse à l'acheteur et l'alerte peuvent se croiser.
+\begin{tikzpicture}[schema]
+\path[use as bounding box](0,0)rectangle(168,91);
+\foreach \x/\nom in {17/{Client},65/{Spring Boot},106/{Base SQL},151/{Cuisine}}{
+  \draw[Filet,dashed,line width=.8pt](\x,79)--(\x,1);
+  \fill[Pale](\x-16.8,79)rectangle ++(33.6,12);
+  \node[text=Nuit] at (\x,85){\textbf{\nom}};}
+\draw[flux](17,71)--node[above,etiquette]{\texttt{POST /api/orders}}(65,71);
+\draw[flux](65,60)--node[above,etiquette]{Lecture verrouillée}(106,60);
+\draw[flux](65,49)--node[above,etiquette]{Écriture du reçu}(106,49);
+\draw[retour,dashed](106,38)--node[above,etiquette]{Validation}(65,38);
+\draw[retour](65,27)--node[above,etiquette]{Commande créée}(17,27);
+\draw[retour](65,27)--node[above,etiquette]{Signal \texttt{refresh} par WebSocket}(151,27);
+\draw[flux](151,16)--node[above,etiquette]{\texttt{GET /api/state} avec le jeton du restaurant}(65,16);
+\draw[retour,dashed](65,5)--node[above,etiquette]{Commandes de l’établissement}(151,5);
+\end{tikzpicture}

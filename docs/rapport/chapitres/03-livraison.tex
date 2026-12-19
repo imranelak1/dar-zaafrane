@@ -1,0 +1,60 @@
+\chap{moteur}{III\quad Simulation de la livraison}{10\quad MOTEUR DE SIMULATION}{Préparation et affectation}
+\intro{Dès que le restaurant accepte une commande, deux tâches commencent en parallèle. La cuisine prépare le repas pendant que l’application cherche un livreur disponible.}
+\noindent\makebox[\linewidth][c]{\input{figures/etats}\unskip}\par
+\legende{Figure 7}{Les quatre statuts de la commande. «~Prête~» est une propriété du repas, représentée par le booléen \code{ready}. La commande reste en préparation jusqu’au retrait.}
+
+\inter{Qui prend la course~?}
+\textbf{1.\quad Priorité au livreur de démonstration.} Un livreur en ligne, libre et sans offre en cours dispose de vingt secondes pour accepter une proposition. Une course refusée ne lui est pas proposée à nouveau.
+
+\textbf{2.\quad Affectation automatique.} Si aucun livreur connecté ne prend la course, Spring Boot choisit le livreur simulé disponible dont le trajet jusqu’au restaurant est le plus court. Le mode autonome compare les distances à vol d’oiseau. Si tous sont occupés, le moteur réessaie au pas suivant.
+
+\textbf{3.\quad Retrait et remise.} Le livreur connecté doit confirmer les deux étapes. Pour une course autonome, le moteur effectue ces confirmations après un court temps sur place. La livraison libère le livreur et crédite ses gains.
+
+\inter{Une horloge commune}
+En mode connecté, le serveur calcule seul la progression des courses par pas de 500~ms. En mode autonome, une minuterie Dart prend le relais. Les restaurants automatiques acceptent après quatre secondes. La préparation est accélérée d’un facteur 15. Les dix minutes annoncées chez Beyrouth Mezze correspondent donc à quarante secondes de simulation. Le Riad Zaafrane attend, par défaut, une intervention du restaurateur.
+
+\pointe{Calcul du délai.}{Pendant la préparation, le moteur retient la plus longue des deux durées restantes, celle de la cuisine ou celle du trajet d’approche. Il ajoute ensuite le temps de retrait et le trajet vers le client.}
+\repere{Moteur partagé\quad \javafile{MarketSimulation}\qquad Mode autonome et délais\quad \refsrc{lib/state/app_state.dart}}
+
+\chap{carte}{III\quad Simulation de la livraison}{11\quad CARTOGRAPHIE}{Itinéraires dans Marrakech}
+\intro{Les sept restaurants et les six quartiers forment 42 couples de départ et d’arrivée. Chaque couple possède son propre itinéraire enregistré dans l’application.}
+\noindent\makebox[\linewidth][c]{\input{figures/reseau}\unskip}\par
+\legende{Figure 8}{Tracés du fichier \code{routes.dart}, projetés localement avec le nord en haut. Les points verts représentent les adresses types des quartiers. Calcul initial par OSRM à partir des données © contributeurs OpenStreetMap.}
+
+\inter{Des coordonnées au déplacement}
+Le script Python \code{generate_routes.py} a calculé les trajets avec un profil vélo. L’application inverse le tracé pour rejoindre le restaurant depuis un quartier. Pour chaque déplacement, \code{pointAlong()} parcourt les segments jusqu’à la distance visée et interpole la position entre deux coordonnées. Spring Boot calcule l’avancement à partir des distances exportées en mètres. Flutter le reporte sur le tracé local.
+
+\inter{Ce que représente un point d’arrivée}
+Le texte de l’adresse est associé à un quartier par mots-clés. À défaut de correspondance, un calcul stable attribue toujours la même zone à la même chaîne de caractères. La position indique donc une destination de quartier. Le fond de carte provient d’OpenStreetMap ou de CARTO si une clé est fournie.
+\repere{Sources\quad \source{tool/generate_routes.py}{Génération des itinéraires}\quad/\quad \source{tool/export_market.dart}{Export serveur}\quad/\quad \source{lib/data/routes.dart}{Tracés}\quad/\quad \source{lib/utils/geo.dart}{Interpolation}\quad/\quad \source{lib/widgets/live_map.dart}{Fond de carte}}
+
+\chap{mesure}{III\quad Simulation de la livraison}{12\quad ÉTUDE DE CAS}{Chronologie d’une course}
+\intro{En mode autonome, Malik rejoint la cuisine en 4,5~secondes et y attend 35~secondes pour la commande n°~1042.}
+\noindent\makebox[\linewidth][c]{\input{figures/chrono}\unskip}\par
+\legende{Figure 9}{Temps écoulé dans le simulateur local, en secondes. Le segment sombre représente l’approche. Le gris clair indique successivement la confirmation, le retrait et la remise.}
+
+\begin{minipage}[t]{112mm}\vspace{0pt}
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}rYr@{}}
+\toprule\thd{Temps}&\thd{Événement mesuré}&\thd{Délai affiché}\\\midrule
+0~s&Commande reçue&18~min\\
+4~s&Acceptation par la cuisine&17~min\\
+4,5~s&Affectation de Malik, à moto&16~min\\
+9~s&Arrivée au restaurant&15~min\\
+44~s&Repas prêt&6~min\\
+45~s&Retrait du repas&6~min\\
+66~s&Arrivée à Majorelle&1~min\\
+68~s&Remise à Inès&0~min\\\bottomrule
+\end{tabularx}\par}
+\inter{Lecture du résultat}
+La durée totale de 68~secondes correspond à 17~minutes dans le scénario accéléré. Le délai affiché au départ est une estimation arrondie. Il évolue dès que le moteur connaît le véhicule et la progression du livreur.
+
+\inter{Deux montants distincts}
+Le client règle 9~DH de frais de livraison. Le livreur reçoit 11~DH plus 2,50~DH par kilomètre livré, arrondis au dirham. Pour les 1,743~km de Beyrouth Mezze à Majorelle, le gain crédité est de \textbf{15~DH}. Le trajet d’approche est exclu du calcul.
+\end{minipage}\hfill
+\begin{minipage}[t]{47mm}\vspace{0pt}
+\capture{tracking}{46.6mm}
+\legende{Figure 10}{Exemple de suivi dans le dépôt. La capture illustre une autre course, la n°~1046.}
+\end{minipage}
+
+\repere{Deux relevés identiques sans trafic de fond\quad \source{docs/rapport/annexes/mesure_beyrouth_test.dart}{Programme de mesure}\quad/\quad \source{docs/rapport/annexes/mesure_beyrouth.txt}{Journal des événements}.}

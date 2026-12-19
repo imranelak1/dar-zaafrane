@@ -1,0 +1,70 @@
+\chap{architecture}{II\quad Conception et réalisation}{04\quad STRUCTURE DU LOGICIEL}{Architecture de l’application}
+\intro{Flutter affiche le catalogue et conserve le panier en mémoire. Quand le client passe commande, le serveur vérifie le contenu et enregistre le reçu commun aux autres intervenants.}
+\noindent\makebox[\linewidth][c]{\input{figures/architecture}\unskip}\par
+\legende{Figure 3}{En mode connecté, les quatre espaces utilisent la même API. Une alerte déclenche la relecture des données autorisées pour chaque compte.}
+
+\inter{Répartition des responsabilités}
+Les écrans appellent les méthodes de \code{RemoteActions}. Cette extension de \code{AppState} délègue les actions aux fonctions locales en Dart ou à l’API distante. La classe \code{Cart} gère les ajouts au panier sur l’appareil dans les deux cas.
+
+Spring Boot 3.5.0 cible Java~17. Les contrôleurs gèrent les comptes et vérifient les actions sur les menus et les courses. Le composant \code{MarketStore} assure les écritures en base et \code{MarketSimulation} fait progresser les livraisons.
+
+\inter{Bibliothèques Flutter}
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}P{46mm}P{25mm}Y@{}}
+\toprule\thd{Paquet}&\thd{Version}&\thd{Usage}\\\midrule
+\code{material_ui}&1.13.0&Composants d’interface Material\\
+\code{provider}&6.1.6&Partage et observation de l’état\\
+\code{http}&1.7.0&Requêtes vers l’API REST\\
+\code{web_socket_channel}&3.0.3&Réception des alertes de changement\\
+\code{shared_preferences}&2.5.6&Sauvegarde de la simulation autonome\\
+\code{flutter_map}&8.4.0&Carte, marqueurs et tracés\\\bottomrule
+\end{tabularx}\par}
+\repere{Dépendances\quad \refsrc{pubspec.lock}\quad/\quad \refsrc{backend/pom.xml}\qquad Connexion\quad \refsrc{lib/state/remote_state.dart}}
+
+\chap{etat}{II\quad Conception et réalisation}{05\quad FLUTTER ET PROVIDER}{Navigation et gestion de l’état}
+\intro{Quand un utilisateur se connecte, le rôle détermine l’écran d’accueil. Quand il change simplement d’onglet, seule la navigation locale doit changer.}
+\begin{minipage}[t]{105mm}
+\vspace{0pt}\raggedright
+\titremini{Au démarrage}\par
+La fonction \code{main()} initialise les formats français et installe \code{MultiProvider}. Le panier est neuf. \code{AppState} restaure la simulation locale ou attend la connexion au serveur, selon le mode choisi.
+
+\inter{Choisir un espace}
+Le composant \code{_RoleGate} observe l’utilisateur courant. Sans session, il affiche la connexion. Sinon, un \code{switch} sur le rôle ouvre l’espace client, restaurant, livreur ou opérations. Une déconnexion ramène à l’écran d’entrée.
+
+\inter{Garder la position de lecture}
+Chaque espace gère son onglet actif. Le composant \code{AdaptiveShell} conserve les pages dans un \code{IndexedStack}. Le client peut ainsi ouvrir le panier et revenir à la liste des restaurants sans recréer tous les onglets.
+
+Sur une largeur utile d’au moins 840~pixels logiques, une barre latérale remplace la navigation du bas. Sur ordinateur, le navigateur affiche par défaut un cadre de téléphone de 412~×~892~pixels logiques.
+\end{minipage}\hfill
+\begin{minipage}[t]{54mm}
+\vspace{0pt}\capture{dark-home}{53.4mm}
+\legende{Figure 4}{L’accueil en thème sombre conserve la même navigation.}
+\end{minipage}
+\inter{À quel moment l’interface se reconstruit-elle~?}
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}P{48mm}Y@{}}
+\toprule\thd{Mécanisme}&\thd{Exemple concret}\\\midrule
+\code{setState()}&Changer la quantité choisie sur la fiche d’un plat.\\
+\code{context.read<Cart>()}&Ajouter une ligne à la suite d’un appui, sans s’abonner.\\
+\code{context.watch<AppState>()}&Actualiser la carte quand le livreur se déplace.\\
+\code{context.select<Cart, int>}&Observer uniquement le nombre d’articles du panier.\\\bottomrule
+\end{tabularx}\par}
+\pointe{Notification.}{Après une modification, \code{notifyListeners()} prévient les widgets abonnés. Avec \code{select}, le compteur du panier se reconstruit seulement lorsque le nombre d’articles change.}
+\repere{Point d’entrée\quad \refsrc{lib/main.dart}\qquad Navigation\quad \source{lib/screens/shared/adaptive_shell.dart}{AdaptiveShell}\quad/\quad \source{lib/widgets/phone_frame.dart}{PhoneFrame}\quad/\quad \source{lib/screens/client/client_shell.dart}{ClientShell}}
+
+\chap{modele}{II\quad Conception et réalisation}{06\quad OBJETS MÉTIER}{Modèle de données}
+\intro{Un plat peut changer de prix ou disparaître de la carte. Pour garder un reçu fidèle, la commande mémorise les valeurs validées à l’achat.}
+\noindent\makebox[\linewidth][c]{\input{figures/objets}\unskip}\par
+\legende{Figure 5}{Principaux objets Dart et champs choisis. Une flèche indique une référence ou une inclusion. Le lien en pointillé vers le plat peut ne plus aboutir si le restaurant le retire.}
+
+\inter{Le reçu et le catalogue répondent à deux besoins}
+Chaque ligne \code{OrderItem} contient l’identifiant, le nom, le prix unitaire en centimes et la quantité. Si le houmous passe de 35 à 38~DH le lendemain, le premier reçu indique toujours 35~DH. En revanche, l’action «~Commander à nouveau~» consulte le catalogue actuel. Elle ajoute les plats disponibles au nouveau prix et signale ceux qui manquent.
+
+\inter{Le livreur conserve une seule course active}
+Une commande peut attendre son affectation. Une fois le livreur choisi, la commande mémorise son identifiant et le livreur reçoit celui de la commande. À la remise, le livreur supprime sa référence active. La commande garde l’identité du livreur pour l’historique et le calcul des gains.
+
+\inter{Avis et réductions}
+Le serveur vérifie qu’une commande livrée au client contient le plat qu’il souhaite noter. Un nouvel avis du même client sur le même plat remplace le précédent. Un code promotionnel peut s’appliquer à tous les restaurants ou à un seul. Il fixe une remise et, éventuellement, un minimum d’achat.
+\repere{Définitions\quad \refsrc{lib/models/models.dart}\qquad Historique et réachat\quad \refsrc{lib/screens/client/orders_screen.dart}}
+
+\input{chapitres/02-serveur}

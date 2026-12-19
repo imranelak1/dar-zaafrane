@@ -7,7 +7,7 @@
 android
 
 ## Stack
-Flutter (Dart), Material 3 as the base widget layer, one codebase for Android/iOS/web. Data is a local in-app mock store (seeded restaurants and dishes, local auth, a simulated city: restaurant autopilot, courier dispatch, couriers riding precomputed OSRM routes, background orders) with no external backend. Map tiles: CARTO with a build-time key (`--dart-define=CARTO_KEY`), OpenStreetMap fallback without one. Verified with Flutter web in Chrome at phone viewport, because no Android/iOS simulator is installed on the dev machine.
+Flutter (Dart), Material 3 as the base widget layer, one codebase for Android/iOS/web. The connected application uses a Spring Boot REST API and WebSocket updates. The following design notes describe the original offline mode only (see README.md). Its data source is a local in-app mock store (seeded restaurants and dishes, local auth, a simulated city: restaurant autopilot, courier dispatch, couriers riding precomputed OSRM routes, background orders) with no external backend. Map tiles: CARTO with a build-time key (`--dart-define=CARTO_KEY`), OpenStreetMap fallback without one. Verified with Flutter web in Chrome at phone viewport, because no Android/iOS simulator is installed on the dev machine.
 
 ## Users
 - **Client (customer):** someone hungry at home or at work who picks a restaurant among several on their phone, browses its menu, pays, and watches the courier ride to the restaurant and then to their door.

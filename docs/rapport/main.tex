@@ -1,0 +1,21 @@
+% !TeX program = xelatex
+% Compiler deux fois avec XeLaTeX ou une fois avec Tectonic.
+\documentclass[11pt,a4paper]{article}
+\input{mise-en-page}
+% Ces deux champs sont facultatifs. Laisser vides pour la version du dépôt.
+\newcommand{\auteur}{}
+\newcommand{\etablissement}{}
+\newcommand{\datedoc}{Décembre 2026}
+\newcommand{\depot}{https://github.com/imranelak1/dar-zaafrane}
+\newcommand{\revision}{main}
+\hypersetup{pdftitle={Dar Zaafrane - Conception d'une application Flutter de livraison de repas},
+ pdfsubject={Application Flutter, serveur Spring Boot et simulation à Marrakech},
+ pdfauthor={\auteur},pdfkeywords={Flutter, Spring Boot, PostgreSQL, Dart, Marrakech, livraison}}
+\begin{document}
+\color{Encre}
+\input{chapitres/00-ouverture}
+\input{chapitres/01-usages}
+\input{chapitres/02-conception}
+\input{chapitres/03-livraison}
+\input{chapitres/04-validation}
+\end{document}

@@ -1,159 +1,157 @@
-# Dar Zaafrane : livraison de repas
+# Dar Zaafrane · Livraison de repas à Marrakech
 
-Application Flutter de livraison de repas, sur le modèle des grandes plateformes de livraison : **sept restaurants** du Maghreb et de la Méditerranée, une **flotte de livreurs** qui roulent sur de vrais itinéraires de **Marrakech**, des prix en dirhams, et un **suivi en direct** pour le client, le restaurant, le livreur et l’équipe opérations. Elle couvre les 8 fonctionnalités principales et les 10 user stories du cahier des charges, ainsi que les 3 fonctionnalités optionnelles : paiement en mode test, codes promo et application livreur.
+[Version à télécharger](https://github.com/imranelak1/dar-zaafrane/releases/latest) · [Rapport PDF](docs/Rapport-technique-Dar-Zaafrane.pdf) · [Sources LaTeX](docs/rapport/main.tex) · [API et configuration](backend/README.md)
 
-Projet de cours. Les restaurants, les plats, les prix, les clients, les livreurs et les avis sont **inventés pour la démonstration**. Les photos de plats sont des images libres de droits (voir [Crédits](#crédits)).
+Dar Zaafrane permet de suivre une commande du panier à la livraison. **Flutter** propose quatre espaces pour le client, le restaurateur, le livreur et l’équipe des opérations. **Spring Boot** partage les commandes entre ces espaces, même sur des appareils différents.
+
+Le jeu de démonstration réunit **7 restaurants, 47 plats et 42 itinéraires** dans six quartiers de Marrakech. Les prix sont en dirhams. Les comptes et les établissements sont fictifs. Le paiement et le déplacement des livreurs sont simulés.
 
 <p>
-  <img src="docs/captures/mk-desktop-home.png" width="560" alt="L’application dans un téléphone, sur fond de zellige : l’accueil et ses restaurants">
-</p>
-<p>
-  <img src="docs/captures/mk-home.png" width="160" alt="Accueil : cuisines et restaurants">
-  <img src="docs/captures/mk-restaurant.png" width="160" alt="La carte d’un restaurant">
-  <img src="docs/captures/mk-tracking.png" width="160" alt="Suivi : le livreur arrive au restaurant">
-  <img src="docs/captures/mk-kitchen.png" width="160" alt="Back-office du restaurant">
-  <img src="docs/captures/mk-courier-offer.png" width="160" alt="Livreur : une course proposée">
-</p>
-<p>
-  <img src="docs/captures/mk-ops.png" width="160" alt="Opérations : la flotte en direct">
-  <img src="docs/captures/mk-dark-home.png" width="160" alt="Thème sombre">
-  <img src="docs/captures/mk-dish-reviews.png" width="160" alt="Fiche d’un plat et avis">
+  <img src="docs/captures/mk-home.png" width="22%" alt="Client, recherche de restaurants par cuisine">
+  <img src="docs/captures/mk-kitchen.png" width="22%" alt="Restaurateur, commandes à préparer">
+  <img src="docs/captures/mk-courier-offer.png" width="22%" alt="Livreur, proposition de course et gain estimé">
+  <img src="docs/captures/mk-ops.png" width="22%" alt="Opérations, suivi de la flotte sur la carte de Marrakech">
 </p>
 
-## Lancer l’application
+## Essayer l’application
 
-Prérequis : Flutter 3.50 ou plus récent (`flutter --version`).
+[Télécharger l’APK Android](https://github.com/imranelak1/dar-zaafrane/releases/latest/download/Dar-Zaafrane.apk) · [Télécharger le JAR pour ordinateur](https://github.com/imranelak1/dar-zaafrane/releases/latest/download/Dar-Zaafrane.jar)
 
-```bash
+### Démonstration sur ordinateur
+
+Avec Java 17 ou plus récent, télécharger `Dar-Zaafrane.jar` puis exécuter cette commande dans le dossier de téléchargement.
+
+```sh
+java -jar Dar-Zaafrane.jar
+```
+
+Ouvrir [l’application](http://127.0.0.1:8080/) dans plusieurs onglets pour tester les rôles en parallèle. Le JAR contient l’interface Flutter Web et le serveur. Il crée une base H2 persistante dans le dossier `data/` du répertoire de lancement.
+
+Le [contrôle de disponibilité](http://127.0.0.1:8080/api/health) renvoie `{"status":"UP"}` quand le serveur est prêt. Pour essayer la mise en page tablette, ouvrir [la vue sans cadre](http://127.0.0.1:8080/?cadre=non).
+
+### APK Android
+
+Sur Android 7 ou plus récent, télécharger `Dar-Zaafrane.apk` et l’ouvrir pour lancer l’installation. L’APK universel est compilé en mode `release` et signé avec une clé de débogage pour le projet de cours.
+
+- **Démo locale** est le mode initial. Les comptes et les commandes restent sur le téléphone. Pour un premier essai en solo, commander chez Beyrouth Mezze où la cuisine et la livraison sont automatiques.
+- **Serveur** partage les commandes avec le navigateur. Lancer le JAR sur l’ordinateur, relier le téléphone en débogage USB ou démarrer un émulateur, puis exécuter `adb reverse tcp:8080 tcp:8080` avec les outils Android Platform Tools. Se déconnecter si nécessaire, puis choisir « Serveur » sur l’écran de connexion. L’APK utilise alors `http://127.0.0.1:8080` sur l’appareil et ADB transfère ce trafic à l’ordinateur.
+
+## Comptes de test
+
+Choisir un bouton de rôle à l’écran de connexion ou saisir l’adresse correspondante. Le mot de passe commun est **`demo1234`**. Utiliser uniquement des données fictives.
+
+| Rôle | Adresse | Actions disponibles |
+| --- | --- | --- |
+| Client | `client@demo.fr` | Rechercher et filtrer les plats, commander, suivre une livraison, consulter l’historique et laisser un avis. |
+| Restaurateur | `resto@demo.fr` | Gérer les plats, les promotions et les commandes du Riad Zaafrane. |
+| Livreur | `livreur@demo.fr` | Accepter une course, confirmer le retrait et la livraison, consulter ses gains. |
+| Opérations | `ops@demo.fr` | Voir la flotte et déclencher une vague de commandes simulées. |
+
+### Reproduire une livraison à quatre rôles
+
+Utiliser un onglet par rôle sur le même serveur, avec le jeu de données initial. Garder le **pilote automatique** du Riad Zaafrane désactivé.
+
+1. **Livreur** — sélectionner « Passer en ligne » avant que le restaurant accepte la commande.
+2. **Client** — au Riad Zaafrane, commander deux tajines d’agneau aux pruneaux et saisir `ZAAFRANE30`. Le total est de **205 DH** pour deux plats à 110 DH, 15 DH de livraison et 30 DH de réduction. Choisir le paiement en espèces et relever le numéro de commande.
+3. **Restaurateur** — repérer ce numéro et sélectionner « Accepter la commande ». Le livreur dispose alors de **20 secondes** pour choisir « Accepter la course ». Une fois le délai écoulé, un livreur simulé peut prendre le relais.
+4. **Restaurateur** — sélectionner « Commande prête ». À son arrivée au restaurant, le livreur confirme « Commande récupérée », puis « Commande livrée » chez le client.
+5. **Opérations** — suivre le trajet sur la carte. Après la remise, vérifier les gains dans l’espace livreur et noter le plat dans l’espace client.
+
+## Lancer depuis les sources
+
+| Composant | Prérequis |
+| --- | --- |
+| Application | Git, Flutter 3.50 avec Dart 3.14 ou une version compatible avec [pubspec.yaml](pubspec.yaml), Chrome pour le Web. |
+| Serveur | JDK 17 ou plus récent, Maven. Docker Compose est facultatif pour une base PostgreSQL locale. |
+| Compilation Android | JDK 17, SDK Android 36 et licences acceptées. Vérifier l’environnement avec `flutter doctor`. |
+
+```sh
+git clone https://github.com/imranelak1/dar-zaafrane.git
+cd dar-zaafrane
 flutter pub get
-flutter run -d chrome      # ou un émulateur Android / un simulateur iOS
-flutter test               # 18 tests, dont le test de démonstration
 ```
 
-Une connexion internet est nécessaire pour les tuiles de la carte. Tout le reste fonctionne hors ligne, y compris les itinéraires.
+Dans le **premier terminal**, démarrer l’API avec H2 depuis la racine du dépôt. Si le JAR de démonstration occupe déjà le port 8080, l’arrêter d’abord.
 
-**Dans un navigateur d’ordinateur**, l’application s’affiche dans un téléphone au centre de l’écran. Sur un vrai téléphone ou dans une fenêtre étroite, elle occupe tout l’écran. Pour voir la mise en page tablette (rail de navigation, carte et panneau côte à côte, commandes en colonnes), ajoutez `?cadre=non` à l’adresse, par exemple `http://localhost:8765/?cadre=non`.
-
-### Carte nette (CARTO)
-
-Le fond de carte **CARTO** (« Voyager » le jour, « Dark Matter » la nuit) est net sur les écrans haute densité grâce à ses tuiles @2x. Depuis le 25 septembre 2026, CARTO exige une **clé gratuite** (usage non commercial, dont l’enseignement : jusqu’à 5 millions de tuiles par mois) :
-
-1. Demander une clé sur <https://carto.com/basemaps/apikey> (un e-mail suffit, pas de compte CARTO).
-2. La passer à la compilation :
-
-```bash
-flutter run -d chrome --dart-define=CARTO_KEY=votre_cle
-flutter build web --release --dart-define=CARTO_KEY=votre_cle
+```sh
+cd backend
+mvn spring-boot:run
 ```
 
-Sans clé, l’application utilise les tuiles OpenStreetMap standard, un peu moins nettes, pour que la carte ne soit jamais vide. Pour un usage local, CARTO conseille une clé restreinte à `localhost`.
+Dans un **second terminal**, lancer Flutter Web depuis la racine du dépôt.
 
-## Comptes de démonstration
-
-L’écran de connexion propose un bouton par rôle : un appui suffit pour se connecter.
-
-| Rôle | E-mail | Mot de passe | Ce qu’il voit |
-|---|---|---|---|
-| Client | `client@demo.fr` | `demo1234` | Inès, au 18 avenue Yacoub El Mansour (Majorelle) |
-| Restaurateur | `resto@demo.fr` | `demo1234` | Le back-office du **Riad Zaafrane** |
-| Livreur | `livreur@demo.fr` | `demo1234` | Youssef, livreur en scooter |
-| Opérations | `ops@demo.fr` | `demo1234` | La ville en direct : toute la flotte |
-
-Profil → **Réinitialiser la démo** remet restaurants, plats, commandes, livreurs, avis et codes promo dans leur état d’origine, par exemple avant une soutenance.
-
-## Comment la ville est simulée
-
-Il n’y a pas de serveur : tout est simulé sur l’appareil, en **temps accéléré ×15**. Une course dure environ deux minutes, affichées comme un vrai délai (par exemple « 11 min »).
-
-- **Restaurants.** Six restaurants sont en *pilote automatique* : ils acceptent une commande après quelques secondes et la préparent seuls. Le **Riad Zaafrane** est celui du compte restaurateur : on y accepte et on y annonce « prête » à la main (un interrupteur permet de passer en pilote automatique).
-- **Ville.** Les restaurants et les adresses sont dans de vraies rues de Marrakech (les numéros sont inventés). On livre six quartiers : Majorelle, Médina, Guéliz, Hivernage, Daoudiate et Kasbah. Les prix sont en dirhams : un tajine coûte autour de 85 DH, la livraison de 0 à 15 DH.
-- **Livreurs.** Six livreurs simulés, à vélo, en scooter ou à moto, attendent dans les six quartiers. Quand une commande est acceptée, la course est d’abord **proposée au livreur de démo** s’il est en ligne et devant l’écran (20 secondes pour accepter), sinon elle part au livreur libre **le plus proche**. Le livreur va au restaurant, attend que la commande soit prête, la récupère, puis roule jusqu’au client. Il touche 11 DH par course, plus 2,50 DH par kilomètre.
-- **Itinéraires.** 42 trajets réels dans Marrakech (7 restaurants × 6 quartiers), y compris dans les derbs de la médina, ont été calculés une fois avec OSRM / OpenStreetMap (`tool/generate_routes.py`). L’application n’appelle aucun service de routage.
-- **Trafic.** D’autres clients commandent en continu (jusqu’à 4 commandes simulées en même temps) pour que la carte des opérations vive. Le bouton ⚡ « Lancer une vague de commandes » en ajoute quatre d’un coup.
-
-## Scénario de démonstration (environ 6 minutes)
-
-1. **Inscription et connexion** : « Créer un compte » (nom, e-mail, mot de passe d’au moins 8 caractères), puis se déconnecter depuis Profil et se reconnecter. *(US 1, US 2)*
-2. **Accueil client** : se connecter en **Client**. Les cuisines (Marocain, Libanais, Turc…) filtrent les restaurants ; les puces trient par note ou par rapidité, ou gardent la « Livraison offerte ». Chaque carte montre la note, le délai et les frais. *(US 3)*
-3. **Recherche** : la barre de recherche trouve un restaurant (« kalimera »), un plat ou un ingrédient (« pois chiches »), avec filtres par catégorie, note minimale et « Végétarien ». *(US 4)*
-4. **Un restaurant** : ouvrir **Beyrouth Mezze**. La carte est groupée par catégorie, avec photos, prix, ingrédients et notes ; toucher un plat ouvre sa fiche et ses avis. *(US 3)*
-5. **Panier** : ajouter des plats. Ajouter un plat d’un autre restaurant propose de commencer un nouveau panier : une commande vient d’un seul restaurant. Le minimum de commande est vérifié ; le code `BIENVENUE10` fonctionne partout, `MEZZE15` seulement chez Beyrouth Mezze, `ZAAFRANE30` (30 DH dès 200 DH) seulement au Riad. *(US 5)*
-6. **Paiement test** : « Remplir » insère la carte `4242 4242 4242 4242` ; la carte `4000 0000 0000 0002` est refusée, pour montrer le cas d’erreur. Le paiement en espèces est aussi possible.
-7. **Suivi en temps réel** : la commande est acceptée, un livreur est affecté (nom, véhicule, note) et se rend au restaurant (trajet en pointillés), puis roule vers le client. Le délai et l’heure d’arrivée se mettent à jour. Un bandeau au-dessus de la navigation garde la commande à portée de pouce. *(US 6)*
-8. **Avis** : une fois la commande livrée, « Noter mes plats ». Seuls les plats reçus peuvent être notés, un avis par plat et par client. *(US 7)*
-9. **Profil et historique** : modifier ses informations ; l’onglet Commandes liste les commandes par restaurant, avec « Recommander ». *(US 8)*
-10. **Restaurant** : se connecter en **Restaurateur**. « Accepter la commande » sur la n° 1041, puis « Commande prête » sur la n° 1040 : le livreur qui attendait au comptoir part aussitôt. Chaque fiche dit où en est le livreur (« Salma I. (vélo) arrive dans 11 min »). Onglets Carte et Promos : gestion des plats et des codes du restaurant. *(US 9, US 10)*
-11. **Livreur** : se connecter en **Livreur**, « Passer en ligne ». Une course est proposée en quelques secondes avec le restaurant, l’adresse, les distances et le gain : l’accepter, confirmer le retrait au restaurant, puis la livraison. L’onglet Gains récapitule les courses.
-12. **Opérations** : se connecter en **Opérations**. La carte montre tous les livreurs, colorés selon leur étape (disponible, vers le restaurant, en livraison) ; toucher un livreur affiche sa course. ⚡ lance une vague de commandes : les livreurs partent en même temps.
-
-## Test de démonstration
-
-`test/demo_scenario_test.dart` joue ce scénario de bout en bout dans la vraie interface, rôle par rôle, avec un temps simulé déterministe (aucun réseau, aucune attente réelle) :
-
-```bash
-flutter test test/demo_scenario_test.dart
+```sh
+flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8080
 ```
 
-1. **Client** : filtre « Libanais », commande chez Beyrouth Mezze, refus de mélanger deux restaurants, paiement en espèces, suivi jusqu’à la livraison (le délai baisse quand le livreur approche), avis 5 étoiles.
-2. **Restaurateur** : accepte la n° 1041, annonce la n° 1040 prête, le livreur part ; active le pilote automatique.
-3. **Livreur** : passe en ligne, reçoit et accepte une offre, confirme le retrait puis la livraison, et son gain est crédité.
-4. **Opérations** : lance une vague de commandes ; au moins quatre livreurs roulent en même temps.
+La variable `API_BASE_URL` désigne la racine du serveur, sans suffixe `/api`. Sur l’émulateur Android standard en débogage, utiliser `http://10.0.2.2:8080` pour joindre le serveur de l’ordinateur. Le transfert ADB décrit dans la [section Android](#apk-android) fonctionne également en développement.
 
-Les autres tests (`test/dispatch_test.dart`, `test/app_state_test.dart`) vérifient la logique : répartition des courses, restaurants manuels et automatiques, offres refusées, trafic de fond, panier mono-restaurant, codes promo, comptes et avis.
+### Choisir le stockage
 
-## Correspondance avec le cahier des charges
+| Mode | Où sont les données ? | Comment le lancer ? |
+| --- | --- | --- |
+| Serveur avec H2 | Fichier local du serveur, partagé entre les sessions. | Démarrage par défaut de Spring Boot. |
+| Serveur avec PostgreSQL | Volume de la base PostgreSQL 16. | Utiliser [Docker Compose et les variables JDBC](backend/README.md#utiliser-postgresql). |
+| Autonome | `shared_preferences` sur chaque appareil ou navigateur. | `flutter run -d chrome --dart-define=API_BASE_URL=` |
 
-| Fonctionnalité | Où |
-|---|---|
-| Inscription / connexion | `lib/screens/auth/` |
-| Menu (prix, ingrédients, photos, notes) | `lib/screens/client/home_screen.dart`, `restaurant_screen.dart`, `dish_detail_screen.dart` |
-| Recherche par catégorie, nom, note | `lib/screens/client/search_screen.dart` |
-| Panier et commande | `cart_screen.dart`, `checkout_screen.dart` |
-| Suivi sur carte en temps réel | `tracking_screen.dart`, `lib/widgets/live_map.dart` |
-| Commentaires et notes | `review_screen.dart` |
-| Profil et historique | `lib/screens/shared/profile_screen.dart`, `orders_screen.dart` |
-| Back-office (plats, statuts) | `lib/screens/restaurant/` |
-| *Optionnel* : paiement test, codes promo, livreur | `checkout_screen.dart`, `promos_screen.dart`, `lib/screens/courier/` |
-| *En plus* : opérations (flotte en direct) | `lib/screens/ops/ops_shell.dart` |
+Ces trois jeux de données restent indépendants. En [mode autonome](MODE-HORS-LIGNE.md), changer de compte sur le même appareil pour jouer plusieurs rôles. **Profil → Réinitialiser la démo** restaure les données locales. Le fond de carte nécessite une connexion Internet dans tous les modes.
+
+### Reconstruire les livrables
+
+Depuis la racine, créer l’interface Web puis l’inclure dans le JAR avec le profil Maven `web`. Avec `same-origin`, Flutter se connecte au serveur qui fournit la page.
+
+```sh
+flutter build web --release --no-web-resources-cdn --dart-define=API_BASE_URL=same-origin
+(cd backend && mvn clean package -Pweb)
+java -jar backend/target/dar-zaafrane-1.0.0.jar
+```
+
+Pour produire l’APK avec le sélecteur « Démo locale » / « Serveur », exécuter la commande suivante. Le résultat se trouve dans `build/app/outputs/flutter-apk/app-release.apk`.
+
+```sh
+flutter build apk --release --dart-define=DEMO_MODES=true
+```
+
+Pour joindre un autre serveur, ajouter `--dart-define=API_BASE_URL=https://example.org` en remplaçant le domaine par celui du serveur. Pour une version autonome uniquement, remplacer `--dart-define=DEMO_MODES=true` par `--dart-define=API_BASE_URL=`.
+
+### Vérifier l’APK sur GitHub
+
+La [compilation Android](.github/workflows/android.yml) lance les tests Flutter, produit un APK et vérifie la signature ainsi que les bibliothèques ARM 32 bits, ARM 64 bits et x86-64. Le fichier `Dar-Zaafrane.apk.sha256` permet de contrôler le téléchargement avec `shasum -a 256 -c Dar-Zaafrane.apk.sha256`.
+
+Dans GitHub Actions, lancer [le test d’installation](.github/workflows/android-install.yml) en indiquant le numéro de l’exécution de compilation disponible dans son URL après `/actions/runs/`. Ce test reprend le même APK, l’installe sur un émulateur Android 15 et enregistre une capture de l’écran de connexion. Les fichiers temporaires de compilation restent accessibles quatorze jours. Les livrables publiés restent dans [Releases](https://github.com/imranelak1/dar-zaafrane/releases).
 
 ## Architecture
 
-```
-lib/
-  main.dart                  point d’entrée, thème, aiguillage selon le rôle connecté
-  models/models.dart         utilisateurs, restaurants, plats, avis, commandes, livreurs, codes promo
-  data/seed.dart             comptes, carte du Riad, commandes de départ
-  data/seed_marketplace.dart restaurants voisins, leurs cartes, la flotte, les clients simulés
-  data/routes.dart           42 itinéraires précalculés (généré par tool/generate_routes.py)
-  state/app_state.dart       état global et simulation (pilote automatique, répartition, trajets, trafic)
-  state/cart.dart            panier mono-restaurant et code promo
-  utils/geo.dart             position le long d’un trajet, distance restante
-  theme/                     thème Material 3 « Majorelle » et jetons de marque
-  widgets/                   zellige, cartes en direct, carte de restaurant, étapes de commande…
-  screens/                   écrans par rôle : auth, client, restaurant, courier, ops, shared
-test/                        logique métier, simulation et test de démonstration
-tool/generate_routes.py      précalcul des itinéraires (lancé une seule fois)
+- **Interface Flutter** — [les écrans](lib/screens/) se répartissent par rôle. `provider` diffuse les changements de [l’état de l’application](lib/state/app_state.dart) et du [panier](lib/state/cart.dart). Le thème suit le mode clair ou sombre du système.
+- **Accès au serveur** — [le client Dart](lib/state/remote_state.dart) envoie les actions en HTTP avec un jeton JWT gardé en mémoire. Le WebSocket `/ws` signale une modification par `refresh`. Chaque session relit alors `GET /api/state` avec ses droits. Une lecture toutes les cinq secondes rattrape les événements manqués.
+- **Authentification et règles métier** — [Spring Security et les contrôleurs](backend/src/main/java/ma/darzaafrane/) vérifient les sessions, les rôles et les droits sur chaque commande. Le serveur hache les mots de passe avec BCrypt et recalcule les prix, remises et frais à partir de son catalogue.
+- **Persistance et simulation** — la table `dz_accounts` contient les comptes. Une transaction verrouille la ligne JSON de `market_state` pendant une modification de la flotte ou des commandes. Une seule instance Spring Boot fait avancer la simulation. Ce modèle convient à la démonstration et sérialise les écritures.
+
+## Vérification
+
+Depuis la racine, lancer l’analyse statique, les tests Flutter de logique et d’interface puis les tests Spring avec MockMvc et H2 en mémoire.
+
+```sh
+dart analyze lib test tool
+flutter test
+(cd backend && mvn test)
 ```
 
-- **Gestion d’état** : `provider`. `AppState` est la seule source de vérité. Quand le restaurant accepte une commande ou qu’un livreur la récupère, tous les rôles le voient immédiatement.
-- **Simulation** : une minuterie fait avancer la ville toutes les 500 ms (`AppState.simulate` dans les tests). Pour passer en production, il faudrait un backend (Firebase ou Supabase), la position GPS des livreurs et un vrai service de répartition.
-- **Persistance** : `shared_preferences` (JSON). Les données survivent au redémarrage.
-- **Sécurité** : les mots de passe sont hachés (SHA-256), ce qui suffit pour une démo locale. Un vrai service hacherait côté serveur, avec bcrypt ou argon2.
-- **Accessibilité** : contraste AA, cibles tactiles de 48 dp, libellés pour les lecteurs d’écran, thème sombre, et respect du réglage « réduire les animations ».
+Le [test connecté](test/connected.dart) ouvre quatre sessions Flutter sur une même API. Il vérifie les autorisations, le calcul du total de 205 DH, le refus d’un retrait prématuré, la remise, les gains du livreur et la publication d’un avis. Il se lance séparément sur **une base de test neuve**. Dans un premier terminal, démarrer un serveur temporaire en mémoire.
 
-## Identité visuelle
+```sh
+cd backend
+PORT=18088 SPRING_DATASOURCE_URL='jdbc:h2:mem:demo;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE' mvn spring-boot:run
+```
 
-Le bleu du jardin Majorelle encadre chaque écran, carrelé ton sur ton d’étoiles de zellige à huit branches (khatam). Sous chaque en-tête court une frise de zellige, comme le soubassement d’un riad. Chaque restaurant a son médaillon étoilé à ses initiales, sur les cartes, dans les listes et sur la carte de la ville. Les étapes de commande, les notes et les puces reprennent la même étoile. Le citron est réservé à ce qui appartient à l’utilisateur à l’instant : sélection, panier, étape en cours, et son livreur sur la carte. Détails dans [`DESIGN.md`](DESIGN.md).
+Dans un second terminal à la racine du projet, attendre que [le serveur de test](http://127.0.0.1:18088/api/health) soit prêt, puis lancer le scénario. Arrêter ensuite le serveur temporaire avec `Ctrl+C`.
 
-## Limites connues
+```sh
+flutter test --dart-define=TEST_API_BASE=http://127.0.0.1:18088 test/connected.dart
+```
 
-- Aucun backend : chaque appareil a ses propres données. La démonstration multi-rôles se fait sur un seul appareil en changeant de compte.
-- L’adresse de livraison n’est pas géocodée : elle est rattachée à l’un des six quartiers de démonstration (Majorelle, Médina, Guéliz, Hivernage, Daoudiate, Kasbah) d’après ses mots-clés (« Guéliz », « derb Dabachi », « rue El Araich »…).
-- Le paiement est simulé : aucune donnée bancaire n’est envoyée nulle part.
-- Le fond CARTO demande une clé (voir plus haut) ; sans clé, la carte utilise OpenStreetMap.
+## Périmètre et crédits
 
-## Crédits
+Cette configuration partage des comptes de démonstration connus. Garder le serveur sur un réseau de test. L’application associe chaque adresse à un quartier par mots-clés et anime les trajets précalculés avec OSRM. Elle ne lit aucune position GPS et ne déclenche aucun débit bancaire.
 
-- **Photos** : Unsplash et Pexels, sous leurs licences respectives. Le détail par photo est dans [`assets/dishes/CREDITS.md`](assets/dishes/CREDITS.md). Quelques photos sont des approximations : le zaalouk est représenté par un caviar d’aubergine persan, les cornes de gazelle par des croissants aux amandes, la pastilla par une pastilla sucrée ; l’ayran, le lablabi, la méchouia et les sfenj sont des plats proches, signalés dans le fichier de crédits.
-- **Police** : Alexandria (Google Fonts, licence OFL).
-- **Carte** : © contributeurs OpenStreetMap, © CARTO (avec clé). Itinéraires vélo calculés une fois avec OSRM.
+[Photos et licences](assets/dishes/CREDITS.md) · [Identité visuelle](DESIGN.md) · Police Alexandria (OFL) · Cartographie © [contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright) et © CARTO avec `--dart-define=CARTO_KEY=votre_cle`.

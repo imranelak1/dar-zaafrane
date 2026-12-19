@@ -1,0 +1,23 @@
+% Les flèches partent de l'objet qui conserve la référence.
+\begin{tikzpicture}[schema]
+\path[use as bounding box](0,0)rectangle(168,84);
+\newcommand{\objet}[5]{
+  \fill[#3] (#1,#2) rectangle ++(48,30);
+  \node[anchor=west,text=Nuit] at (#1+2,#2+24){\textbf{#4}};
+  \draw[Maj!33] (#1+3,#2+19) -- (#1+45,#2+19);
+  \node[anchor=west,align=left,font=\ttfamily\fontsize{9.5}{12}\selectfont] at (#1+2,#2+9.5){#5};}
+\objet{0}{54}{Brume}{AppUser}{id, name, role\\email, address}
+\objet{60}{54}{Pale}{Order}{id, userId, status\\restaurantId, ready}
+\objet{120}{54}{Sauge}{Courier}{id, orderId, phase\\area, progress}
+\objet{0}{0}{Brume}{Restaurant}{id, name, open\\autoPilot, prepMinutes}
+\objet{60}{0}{Brume}{Dish}{id, restaurantId\\name, priceCents}
+\objet{120}{0}{Pale}{OrderItem}{dishId, quantity\\name, unitPriceCents}
+\draw[flux](60,69)--(48,69);
+\draw[flux,Stealth-Stealth](108,69)--(120,69);
+\draw[flux](60,15)--(48,15);
+\draw[flux,dashed](120,15)--(108,15);
+\draw[flux](72,54)--(72,42)--(24,42)--(24,30);
+\node[etiquette] at (48,42){un restaurant};
+\draw[flux](96,54)--(96,42)--(144,42)--(144,30);
+\node[etiquette] at (120,42){une ou plusieurs lignes};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+Flutter 3.50.1 et Dart 3.14.0
+-----------------------------
+flutter test --reporter expanded
+Suite autonome et sélecteur de mode
+00:03 +19: All tests passed!
+
+Spring Boot 3.5.0, MockMvc et H2 en mémoire
+-------------------------------------------
+cd backend && mvn clean package -Pweb
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.343 s -- in ma.darzaafrane.ApiTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Scénario connecté à quatre rôles
+--------------------------------
+Le même scénario est exécuté sur deux bases indépendantes.
+Il compte une fois dans les 26 tests.
+
+PostgreSQL via JDBC et PGlite 0.6.3
+00:00 +0: Commande intersessions, contrôle des rôles, retrait et remise
+00:56 +1: All tests passed!
+
+H2 en mémoire
+00:00 +0: Commande intersessions, contrôle des rôles, retrait et remise
+00:56 +1: All tests passed!

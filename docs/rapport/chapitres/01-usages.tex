@@ -1,0 +1,49 @@
+\chap{besoins}{I\quad Besoins et parcours}{01\quad CADRAGE}{Acteurs et cas d’utilisation}
+\intro{Comment permettre à chaque intervenant d’agir sur sa partie de la livraison et de savoir à quel moment il doit intervenir~?}
+
+Dar Zaafrane réunit sept restaurants fictifs et 47 références, boissons comprises. Les prix sont en dirhams marocains (DH). Six quartiers de Marrakech servent de destinations aux livreurs. Une course peut ainsi débuter à Guéliz, passer par la Médina pour le retrait du repas et se terminer à Majorelle.
+
+\noindent\makebox[\linewidth][c]{\input{figures/usages}\unskip}\par
+\legende{Diagramme UML}{Cas d’utilisation principaux par rôle. Les actions communes de connexion, de modification du profil et de déconnexion sont omises pour faciliter la lecture.}
+
+\inter{Deux façons de faire la démonstration}
+En mode connecté, le restaurateur gère le Riad Zaafrane. Les six autres restaurants préparent automatiquement leurs commandes. Six livreurs simulés assurent le service quand le livreur de démonstration est indisponible. Chaque utilisateur peut ainsi tester son rôle même s’il est seul.
+
+En mode autonome, une seule personne peut enchaîner les rôles sur un appareil. Les données de cette simulation restent locales et le serveur ne reçoit aucune des commandes créées dans ce mode.
+\repere{Périmètre\quad \refsrc{README.md}\qquad Données initiales\quad \refsrc{lib/data/seed.dart}\quad/\quad \refsrc{lib/data/seed_marketplace.dart}}
+
+\chap{client}{I\quad Besoins et parcours}{02\quad ESPACE CLIENT}{Du menu au panier}
+\intro{Inès choisit la cuisine libanaise, ouvre la carte de Beyrouth Mezze et commande un houmous et une portion de six falafels.}
+
+\triptyque{home}{restaurant}{dish-reviews}
+\legende{Figure 1}{Accueil, menu de Beyrouth Mezze et fiche d’un tajine du Riad Zaafrane.}
+
+\inter{Un panier, un restaurant}
+Le client peut rechercher un plat par nom ou par ingrédient. S’il ajoute ensuite un plat d’une autre enseigne, l’interface lui propose de conserver le panier ou de le remplacer. Ce choix garantit un lieu de retrait unique pour le livreur.
+
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule\thd{Panier de Beyrouth Mezze}&\thd{Sans remise}&\thd{Avec MEZZE15}\\\midrule
+Houmous et falafels (35 + 40~DH)&75,00~DH&75,00~DH\\
+Remise sur les plats&0,00~DH&$-$11,25~DH\\
+Livraison vers Majorelle&9,00~DH&9,00~DH\\\midrule
+\mh{Montant à régler}&\mh{84,00~DH}&\mh{72,75~DH}\\\bottomrule
+\end{tabularx}\par}
+
+Le minimum de 60~DH est atteint. La réduction de 15~\% porte sur les plats. Pour la course étudiée, Inès choisit de payer \textbf{84~DH} en espèces à la livraison.
+\repere{Règles de calcul\quad \refsrc{lib/state/cart.dart}\qquad Parcours testé\quad \refsrc{test/demo_scenario_test.dart}}
+
+\chap{metiers}{I\quad Besoins et parcours}{03\quad ESPACES PROFESSIONNELS}{Cuisine, livraison et supervision}
+\intro{La cuisine décide quand remettre le repas. Le livreur confirme qu’il en a pris possession. L’équipe des opérations observe les deux étapes à l’échelle de la ville.}
+
+\triptyque{kitchen}{courier-offer}{ops}
+\legende{Figure 2}{Trois situations indépendantes dans les écrans d’origine. À gauche, deux commandes au Riad. Au centre, une offre de course au Jardin d’Atlas. À droite, la flotte de Marrakech.}
+
+\inter{Deux commandes pour comprendre le rôle de la cuisine}
+Sur la capture de gauche, la commande n°~1041 attend une acceptation. Pour la n°~1040, Nadia est déjà au comptoir. Tant que la cuisine ne confirme pas que le repas est prêt, le livreur reste sur place. Le restaurateur peut aussi modifier la carte, suspendre un plat ou désactiver un code promotionnel.
+
+\inter{Une offre individuelle et une vue d’ensemble}
+Le livreur voit les deux trajets, le mode de paiement et son gain avant de décider. L’offre du milieu affiche encore douze secondes sur les vingt accordées. Un refus rend la course disponible pour une nouvelle affectation.
+
+L’équipe des opérations peut sélectionner un livreur sur la carte ou générer jusqu’à quatre commandes supplémentaires. Le nombre de commandes actives peut dépasser celui des livreurs, car certaines commandes attendent encore une affectation.
+\repere{Interfaces\quad \source{lib/screens/restaurant/orders_board.dart}{Tableau de cuisine}\quad/\quad \source{lib/screens/courier/courier_shell.dart}{Espace livreur}\quad/\quad \source{lib/screens/ops/ops_shell.dart}{Carte des opérations}\quad/\quad \href{\depot/tree/\revision/docs/captures}{\textcolor{Maj}{Captures du dépôt}}}

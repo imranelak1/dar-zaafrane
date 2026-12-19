@@ -1,0 +1,21 @@
+00:00 +0: Beyrouth Mezze → Majorelle, paiement en espèces
+1 Houmous + 1 Falafels (6) chez Beyrouth Mezze
+Sous-total : 75,00 DH
+Livraison : 9,00 DH
+Sans remise : 84,00 DH
+Avec MEZZE15 : 72,75 DH (remise de 11,25 DH)
+Commande n° 1042 sans remise pour Inès Bennani
+Adresse : 18 avenue Yacoub El Mansour, Majorelle
+Distance restaurant → quartier : 1,743 km
+Pas de 500 ms, minuterie et trafic de fond désactivés.
+Temps écoulé | Estimation restante | Événement
+       0,0 s |              18 min | Commande reçue
+       4,0 s |              17 min | Commande acceptée
+       4,5 s |              16 min | Affectation de Malik Ouazzani (Moto)
+       9,0 s |              15 min | Arrivée au restaurant
+      44,0 s |               6 min | Commande prête
+      45,0 s |               6 min | Retrait de la commande
+      66,0 s |               1 min | Arrivée chez la cliente
+      68,0 s |               0 min | Commande livrée
+Gain crédité pour cette course : 15,00 DH
+00:00 +1: All tests passed!

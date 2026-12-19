@@ -1,0 +1,28 @@
+% Diagramme UML de cas d’utilisation. Les droits sont contrôlés par Spring Boot.
+\begin{tikzpicture}[schema]
+\path[use as bounding box](0,0)rectangle(168,104);
+\filldraw[fill=Brume,draw=Filet,rounded corners=1.5mm](27,1)rectangle(141,103);
+\node[text=Maj]at(84,97){\textbf{Dar Zaafrane}};
+\foreach \x/\y/\nom in {11/71/Client,157/71/Restaurateur,11/26/Livreur,157/26/Opérations}{
+  \begin{scope}[shift={(\x,\y)}]
+    \draw[Maj,line width=1.1pt,line cap=round] (0,7) circle(2.6) (0,4.4)--(0,-2) (-5,2.3)--(5,2.3) (-4.5,-7)--(0,-2)--(4.5,-7);
+    \node[font=\sffamily\bfseries\fontsize{8.7}{11}\selectfont,text=Nuit]at(0,-11.5){\nom};
+  \end{scope}
+}
+\foreach \x/\y/\nom/\start/\end/\c/\teinte in {
+57/83/{Commander un repas}/17/72/34/Maj,
+57/69/{Suivre la livraison}/17/72/34/Maj,
+57/55/{Noter un plat livré}/17/72/34/Maj,
+111/83/{Gérer la carte}/151/72/134/Vert,
+111/69/{Accepter la commande}/151/72/134/Vert,
+111/55/{Déclarer le repas prêt}/151/72/134/Vert,
+57/39/{Accepter une course}/17/27/34/Maj,
+57/25/{Confirmer le retrait}/17/27/34/Maj,
+57/11/{Livrer la commande}/17/27/34/Maj,
+111/35/{Surveiller la flotte}/151/27/134/Vert,
+111/16/{Simuler un pic d’activité}/151/27/134/Vert}{
+  \draw[\teinte,line width=.65pt](\start,\end)--(\c,\y);
+  \draw[draw=\teinte,fill=white,line width=.65pt](\x,\y)ellipse(23 and 5.8);
+  \node[font=\sffamily\fontsize{8.7}{11}\selectfont] at(\x,\y){\nom};
+}
+\end{tikzpicture}

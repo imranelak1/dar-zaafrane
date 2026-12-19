@@ -1,0 +1,73 @@
+\chap{stockage}{II\quad Conception et réalisation}{07\quad AUTHENTIFICATION}{Comptes et contrôle des accès}
+\intro{Un client connaît le numéro de sa commande. S’il tente de l’accepter lui-même, le serveur vérifie son rôle et refuse cette opération réservée au restaurant.}
+
+\inter{Inscription et connexion}
+L’inscription par \code{POST /api/auth/register} crée un compte client. Le serveur normalise l’adresse électronique, vérifie son unicité et impose au mot de passe un minimum de huit caractères et un maximum de 72~octets. La table \code{dz_accounts} conserve une empreinte produite par BCrypt.
+
+Après vérification des identifiants, \code{POST /api/auth/login} renvoie le profil et un jeton signé au format JWT, valable douze heures. Flutter garde le jeton en mémoire et l’envoie dans l’en-tête \code{Authorization} des requêtes. Après un redémarrage de l’application, l’utilisateur doit se reconnecter.
+
+\inter{Que peut voir et modifier chaque compte~?}
+Pour chaque appel à \code{GET /api/state}, le serveur filtre les commandes selon le compte. Il vérifie aussi les droits d’écriture, par exemple sur \code{POST /api/orders/1042/accept}.
+
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}P{30mm}Y Y@{}}
+\toprule\thd{Compte}&\thd{Commandes visibles}&\thd{Exemples d’actions}\\\midrule
+\mh{Client}&Ses propres achats.&Commander, puis évaluer un plat après livraison.\espace
+\mh{Restaurateur}&Commandes rattachées à son établissement.&Accepter avec \code{accept} et déclarer le repas prêt avec \code{ready}.\espace
+\mh{Livreur}&Courses qui lui sont proposées ou attribuées.&Choisir \code{claim} ou \code{decline}, puis confirmer \code{pickup} et \code{deliver}.\espace
+\mh{Opérations}&Toutes les commandes et l’ensemble de la flotte.&Déclencher un pic de demandes via \code{POST /api/rush}.\\\bottomrule
+\end{tabularx}\par}
+
+Seul le restaurateur peut ajouter, modifier ou supprimer les plats et promotions de son établissement via \code{/api/dishes} et \code{/api/promos}.
+
+\inter{Changement de mot de passe}
+Le changement de mot de passe incrémente le champ \code{auth_version} du compte et renouvelle le jeton. Spring Security refuse ensuite les jetons portant l’ancienne version.
+
+\pointe{Comptes de démonstration.}{Le mot de passe commun aux quatre comptes est public. L’API écoute par défaut sur l’adresse locale \code{127.0.0.1}. La démonstration doit utiliser des données fictives.}
+\repere{Sources\quad \javafile{Accounts}\quad/\quad \javafile{SecurityConfig}\quad/\quad \javafile{MarketController}}
+
+\chap{backend}{II\quad Conception et réalisation}{08\quad BACKEND SPRING BOOT}{Persistance et synchronisation}
+\intro{Comment éviter qu’une course soit livrée deux fois si deux demandes de confirmation parviennent au serveur presque au même instant~?}
+
+\inter{Une transaction pour la course et le gain}
+La table \code{market_state} regroupe le catalogue, les promotions, les avis, les commandes et les livreurs dans un document JSON. Le serveur initialise cette ligne depuis \code{market.json}. Pour modifier la place de marché, il commence par verrouiller la ligne dans une transaction.
+
+\begin{bloccode}
+\begin{verbatim}
+SELECT payload FROM market_state WHERE id=1 FOR UPDATE
+\end{verbatim}
+\end{bloccode}
+\legende{Extrait 1}{Requête construite par \code{MarketStore.read(true)} pour lire la dernière version avant écriture.}
+
+La première confirmation vérifie la présence du livreur chez le client, clôt la commande, crédite les gains et libère le livreur. La demande suivante attend la fin de cette transaction. À sa lecture, le livreur n’a plus de course active. Le serveur refuse donc la seconde remise sans créditer de nouveau la course.
+
+\inter{Trois lieux de conservation des données}
+{\tabledebut
+\begin{tabularx}{\linewidth}{@{}P{36mm}Y P{49mm}@{}}
+\toprule\thd{Support}&\thd{Configuration}&\thd{Portée des données}\\\midrule
+\mh{H2 sur disque}&Le serveur crée un fichier dans le répertoire \code{data/} au démarrage.&Toutes les sessions reliées à ce serveur.\espace
+\mh{PostgreSQL}&Le fichier \code{compose.yaml} configure PostgreSQL~16 avec un volume persistant.&Les clients du serveur configuré pour cette base.\espace
+\mh{Préférences locales}&La simulation autonome écrit le document \code{dar_zaafrane_v3} via \code{SharedPreferences}.&L’installation locale. Aucun transfert vers le serveur.\\\bottomrule
+\end{tabularx}\par}
+
+\inter{Mettre les écrans à jour}
+Après validation d’une modification, le canal WebSocket \code{/ws} annonce uniquement \code{refresh}. Chaque session relit alors son propre état par l’API REST. Toutes les cinq secondes, Flutter vérifie aussi l’état et tente de rétablir le canal s’il a été fermé.
+
+\pointe{En cas de coupure.}{Flutter réessaie les lectures. Les écritures restent à l’initiative de l’utilisateur. Après un délai d’attente dépassé, vérifier l’historique avant de renvoyer la commande.}
+\repere{Transactions et alertes\quad \javafile{MarketStore}\quad/\quad \javafile{Events}\qquad Configuration\quad \refsrc{backend/compose.yaml}}
+
+\chap{sequence}{II\quad Conception et réalisation}{09\quad TRANSACTION CLIENT}{Du paiement au suivi}
+\intro{Pour deux tajines à 110~DH pièce, le serveur ajoute 15~DH de livraison et déduit 30~DH avec le code \code{ZAAFRANE30}. Le reçu du Riad Zaafrane s’élève à \textbf{205~DH}.}
+
+\noindent\makebox[\linewidth][c]{\input{figures/sequence}\unskip}\par
+\legende{Figure 6}{Séquence simplifiée d’une commande acceptée par l’API. La réponse au client et le signal envoyé aux autres sessions peuvent arriver dans un ordre différent.}
+
+\inter{Ce que transmet Flutter}
+Le formulaire vérifie l’adresse et le mode de paiement. Pour la carte de test, le contrôle de Luhn s’effectue sur l’appareil. Seuls les quatre derniers chiffres figurent dans la requête. Aucun débit bancaire n’a lieu. Dans le scénario à 205~DH, le client choisit les espèces.
+
+\inter{Ce que décide le serveur}
+La méthode \code{placeOrderAsync()} transmet les identifiants des plats et les quantités. Le serveur relit les prix du catalogue, contrôle la disponibilité, l’ouverture du restaurant et le minimum d’achat. Il refuse un panier qui mélange deux enseignes. Il vérifie aussi la validité du code promotionnel pour ce restaurant et ce montant.
+
+\inter{Ouverture du suivi}
+Une fois la création confirmée, Flutter vide le panier et affiche la commande par son numéro. La cuisine la reçoit dans son tableau. Si le serveur refuse le panier, l’interface affiche le motif et conserve les articles pour permettre une correction.
+\repere{Parcours\quad \source{lib/screens/client/checkout_screen.dart}{Formulaire de paiement}\quad/\quad \refsrc{lib/state/remote_state.dart}\quad/\quad \javafile{MarketController}\quad/\quad \source{test/connected.dart}{Scénario connecté}}
