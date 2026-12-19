@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Suivi des sprints · Dar Zaafrane</title>
+<style>
+@font-face{font-family:Alexandria;src:url(../../assets/fonts/Alexandria-700.ttf);font-weight:700;font-display:swap}
+:root{font:16px/1.5 system-ui,sans-serif;color:#16193a;background:#f4f6fb;--blue:#3445a8;--pale:#e3e7fa;--muted:#4d5275;--line:#dde1ee;--gold:#f4c430;--green:#2f6b45;--red:#a42d25}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+header{background:#1e2766;color:#fff}
+.wrap{width:min(1180px,92%);margin:auto}
+.topline,.controls,.row,.actions,.progressline{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.topline,.row,.progressline{justify-content:space-between}
+.topline{padding:19px 0}
+.brand,h1,h2,.number{font-family:Alexandria,system-ui,sans-serif;font-weight:700}
+.brand{display:flex;align-items:center;gap:16px;letter-spacing:-.03em}
+.star{width:23px;height:23px;position:relative;margin-left:5px}
+.star,.star::after{background:var(--gold)}
+.star::after{content:"";position:absolute;inset:0;transform:rotate(45deg)}
+.actions{gap:8px}
+a{color:var(--blue);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,input,select,textarea,.sheet{border:1px solid #b6bdcf;background:white;border-radius:8px}
+button,input,select{min-height:42px}
+input,select,textarea{padding:8px 11px;min-width:0;width:100%;font-size:15px}
+textarea{resize:vertical}
+button{padding:9px 16px;cursor:pointer;font-weight:650;font-size:14px;transition:transform .13s,background .13s}
+button:hover{background:#e3e7fa}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #91520a;outline-offset:3px}
+header :focus-visible{outline-color:#fff}
+button.primary{background:var(--gold);border-color:var(--gold);color:#16193a}
+button.primary:hover{background:#ffdc73}
+#add{background:transparent;border-color:#a1adeb;color:white}
+#add:hover{background:var(--blue)}
+main{padding:32px 0 60px}
+h1{font-size:clamp(26px,3.5vw,38px);letter-spacing:-.047em}
+h2{font-size:23px;letter-spacing:-.035em}
+small,.muted,.sub,.note{color:var(--muted);font-size:14px}
+.number{font-size:24px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.progressline{margin:24px 0 10px;align-items:baseline}
+progress{width:100%;height:9px;border:none;border-radius:9px;overflow:hidden;appearance:none;display:block;background:#dce1f2}
+progress::-webkit-progress-bar{background:#dce1f2}
+progress::-webkit-progress-value{background:var(--green)}
+progress::-moz-progress-bar{background:var(--green)}
+.controls{margin:28px 0 14px;align-items:end}
+label{display:grid;gap:5px;font-size:13px;font-weight:650}
+label>*{font-weight:400}
+.controls label{flex:1 1 118px}
+.controls label:first-child{flex:3 1 250px}
+.controls button{color:var(--blue)}
+.sheet{border-color:var(--line);overflow:hidden}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;overflow-wrap:anywhere}
+th{background:#edf0fa;color:#3c4369;font-weight:650}
+td,th{padding:13px 16px;vertical-align:middle}
+td{border-top:1px solid var(--line)}
+td:first-child{width:42%}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr:focus-within{background:#f4f6ff}
+tbody button{display:block;border:0;padding:0;min-height:0;background:none;text-align:left;font-weight:650;font-size:15px;line-height:1.4}
+tbody button:hover{background:none;color:var(--blue);text-decoration:underline}
+.sub{display:block;margin-top:4px;font-size:13px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.badge{border-radius:6px;padding:5px 9px;display:inline-block;background:#eef0f5;color:#4c5370;font-weight:650;font-size:13px;white-space:nowrap}
+.badge[data-state="1"]{color:#273a99;background:var(--pale)}
+.badge[data-state="2"]{color:#695000;background:#fdf1c7}
+.badge[data-state="3"]{color:#185232;background:#d4ebdc}
+.badge[data-state="4"]{color:var(--red);background:#ffe3dd}
+.note{margin-top:16px;max-width:80ch}
+#changes{color:#825014;font-weight:600}
+#empty{padding:30px;text-align:center}
+dialog{width:min(704px,95vw);color:inherit;border:0;border-radius:15px;padding:0;max-height:92dvh;scrollbar-gutter:stable}
+dialog::backdrop{background:#11163c99}
+form{padding:23px;display:grid;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.actions.bottom{justify-content:end}
+#save{color:white;background:var(--blue);border-color:var(--blue)}
+#save:hover{background:#1e2766}
+#issue{color:var(--red)}
+#issue:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ td,th{padding:12px 9px}
+ .controls label:first-child{flex:1 1 100%}
+ .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .topline{padding:16px 0}
+ main{padding:22px 0 40px}
+ .progressline{margin-top:14px;gap:1px}
+ .controls{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+ .controls label:first-child{grid-column:1/-1}
+ .controls select,.controls input,form select,form input,textarea{font-size:16px}
+ table,tbody{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:1fr auto auto auto;gap:9px 14px;padding:15px;border-top:1px solid var(--line);align-items:center}
+ tbody tr:first-child{border:0}
+ td,td:first-child{display:block;width:auto;border:none;padding:0}
+ td:first-child{grid-column:1/-1}
+ td:nth-child(4){grid-row:3;grid-column:1/-1;font-size:13px;color:var(--muted)}
+ td:nth-child(4)::before{content:"Responsable · "}
+ td:nth-child(5)::after{content:" pts"}
+ td:nth-child(6){grid-row:2;grid-column:4}
+ .grid{grid-template-columns:1fr}
+ form{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header{background:white;color:#16193a}.actions,.controls,.note{display:none}.wrap{width:100%}tr{break-inside:avoid}td,th{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topline">
+    <div class="brand"><span class="star" aria-hidden="true"></span>Dar Zaafrane</div>
+    <div class="actions">
+      <button type="button" id="add">Nouvelle fiche</button>
+      <button type="button" id="export" class="primary">Exporter le CSV</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Suivi des sprints</h1>
+  <div class="row">
+    <p class="muted">Ouvrez une fiche pour consulter ses tâches ou modifier son état.</p>
+    <span id="changes" role="status"></span>
+  </div>
+  <div class="progressline" aria-live="polite">
+    <div><span class="number" id="points"></span> points livrés</div>
+    <span class="muted" id="counts"></span>
+  </div>
+  <progress aria-label="Proportion des points livrés dans la sélection" id="bar" value="0" max="100"></progress>
+  <div class="controls" role="search">
+    <label>Rechercher<input id="search" type="search" placeholder="Titre, rôle, tâche ou identifiant"></label>
+    <label>Sprint<select id="sprint"></select></label>
+    <label>État<select id="status"></select></label>
+    <label>Priorité<select id="priority"></select></label>
+    <button type="button" id="reset">Réinitialiser</button>
+  </div>
+  <div class="sheet">
+    <table aria-label="Fiches du backlog">
+      <thead><tr><th>Fiche et rôle</th><th>Sprint</th><th>Priorité</th><th>Responsable</th><th class="num">Points</th><th>État</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden>Aucune fiche ne correspond à ces filtres.</p>
+  </div>
+  <p class="note">Les modifications restent dans cet onglet. Avant de fermer, exportez le CSV complet et remplacez <code>backlog.csv</code> dans le dépôt. Les filtres n’affectent pas l’export.</p>
+  <p class="note"><a href="README.md">Guide du tableau</a> · <a href="specifications.md">Spécifications</a> · <a href="sprints.md">Calendrier des sprints</a></p>
+  <noscript>Activez JavaScript ou ouvrez <a href="backlog.csv">backlog.csv</a> dans un tableur.</noscript>
+</main>
+<dialog id="editor" aria-labelledby="dialogTitle">
+  <form id="record" autocomplete="off">
+    <div class="row"><h2 id="dialogTitle">Fiche</h2><button id="close" type="button">Fermer</button></div>
+    <div class="grid">
+      <label>Identifiant<input name="id" required pattern="[A-Z]{2,8}-[0-9]{2,4}" placeholder="US-14"></label>
+      <label>Rôle<input name="role" required></label>
+    </div>
+    <label>Titre<input name="titre" required></label>
+    <div class="grid four">
+      <label>Sprint<input name="sprint" required pattern="S[1-9][0-9]*" placeholder="S9"></label>
+      <label>Priorité<select name="priorite"></select></label>
+      <label>Points<select name="points"></select></label>
+      <label>État<select name="statut"></select></label>
+    </div>
+    <label>Responsable<input name="responsable" placeholder="À attribuer"></label>
+    <div class="grid">
+      <label>Je souhaite<textarea name="besoin" required rows="2"></textarea></label>
+      <label>Afin de<textarea name="objectif" required rows="2"></textarea></label>
+    </div>
+    <label>Tâches<textarea name="taches" required rows="3" placeholder="Une tâche par ligne"></textarea></label>
+    <label>Critère d’acceptation<textarea name="acceptation" required rows="3"></textarea></label>
+    <label>Référence dans le dépôt ou lien HTTPS<input name="reference" placeholder="test/connected.dart"></label>
+    <a id="refLink" target="_blank" rel="noopener noreferrer" hidden>Consulter la référence ↗</a>
+    <span id="issue" role="alert"></span>
+    <div class="actions bottom"><button id="save">Appliquer</button></div>
+  </form>
+</dialog>
+<script type="application/json" id="catalogue">
+{"states": ["À faire", "En cours", "À valider", "Livré", "Bloqué"], "sizes": ["1", "2", "3", "5", "8", "13"], "priorities": ["P1", "P2", "P3"], "columns": ["id", "sprint", "priorite", "points", "statut", "responsable", "titre", "role", "besoin", "objectif", "taches", "acceptation", "reference"], "rows": [
+{"id": "PLAN-01", "sprint": "S1", "priorite": "P1", "points": "3", "statut": "À valider", "responsable": "", "titre": "Définir le parcours commun", "role": "Équipe produit", "besoin": "décrire les droits et les étapes du traitement", "objectif": "permettre à quatre personnes de rejouer la même commande", "taches": "Définir les quatre rôles • Décrire le calcul à 205 DH • Formaliser les refus", "acceptation": "Chaque action critique est reliée à une vérification dans les spécifications. L’équipe relit les règles.", "reference": "docs/planification/specifications.md"},
+{"id": "PLAN-02", "sprint": "S1", "priorite": "P1", "points": "5", "statut": "À valider", "responsable": "", "titre": "Relier les maquettes aux besoins", "role": "Équipe produit", "besoin": "examiner les écrans clés par rôle", "objectif": "repérer une étape manquante avant la recette", "taches": "Assembler les parcours • Identifier les fiches • Vérifier le partage Figma", "acceptation": "Un membre de l’équipe ouvre les maquettes et suit le parcours sans droit supplémentaire.", "reference": "docs/maquettes/README.md"},
+{"id": "TECH-01", "sprint": "S2", "priorite": "P1", "points": "5", "statut": "Livré", "responsable": "", "titre": "Initialiser les données de démonstration", "role": "Équipe de test", "besoin": "retrouver un catalogue prévisible", "objectif": "rejouer les mêmes scénarios", "taches": "Importer les restaurants et plats • Générer les 42 trajets • Contrôler les identifiants", "acceptation": "Une installation neuve contient 7 restaurants et 47 plats. Les 6 quartiers possèdent un itinéraire par restaurant.", "reference": "test/dispatch_test.dart"},
+{"id": "US-03", "sprint": "S2", "priorite": "P1", "points": "3", "statut": "Livré", "responsable": "", "titre": "Consulter le menu et une fiche", "role": "Client", "besoin": "voir les plats, ingrédients et prix", "objectif": "choisir mon repas avant de l’ajouter", "taches": "Afficher les catégories • Ouvrir la fiche • Indiquer la disponibilité", "acceptation": "La fiche détaille les ingrédients et le prix. Un plat indisponible ne peut pas être ajouté.", "reference": "lib/screens/client/dish_detail_screen.dart"},
+{"id": "US-04", "sprint": "S3", "priorite": "P1", "points": "8", "statut": "Livré", "responsable": "", "titre": "Passer commande", "role": "Client", "besoin": "ajuster mes quantités puis appliquer une remise", "objectif": "connaître le montant final avant de confirmer", "taches": "Limiter le panier à un restaurant • Valider l’adresse • Appliquer les frais et la promotion • Enregistrer la commande", "acceptation": "Deux tajines au Riad avec ZAAFRANE30 coûtent 205 DH. Un panier mélangeant deux restaurants est refusé.", "reference": "test/connected.dart"},
+{"id": "US-05", "sprint": "S3", "priorite": "P1", "points": "5", "statut": "Livré", "responsable": "", "titre": "Suivre la livraison", "role": "Client", "besoin": "suivre mon livreur sur la carte", "objectif": "savoir quand récupérer mon repas", "taches": "Associer l’adresse au quartier • Tracer le trajet • Actualiser la position et le délai", "acceptation": "Les statuts vont de la réception à la livraison. Le marqueur mobile disparaît après la remise.", "reference": "lib/widgets/live_map.dart"},
+{"id": "US-01", "sprint": "S4", "priorite": "P1", "points": "5", "statut": "Livré", "responsable": "", "titre": "Accéder à mon espace", "role": "Utilisateur", "besoin": "me connecter avec mon compte", "objectif": "retrouver les actions autorisées pour mon rôle", "taches": "Valider le formulaire • Créer un compte client • Diriger les quatre rôles", "acceptation": "Une adresse déjà inscrite est refusée. Le mauvais mot de passe est rejeté et la bonne connexion ouvre le rôle attendu.", "reference": "test/app_state_test.dart"},
+{"id": "US-07", "sprint": "S4", "priorite": "P1", "points": "5", "statut": "Livré", "responsable": "", "titre": "Tenir la carte à jour", "role": "Restaurateur", "besoin": "gérer les plats de mon établissement", "objectif": "présenter un menu à jour", "taches": "Créer et modifier les plats • Suspendre une disponibilité • Retirer une fiche", "acceptation": "La carte reflète la disponibilité. Un restaurateur ne peut pas écrire dans la carte d’une autre enseigne.", "reference": "lib/screens/restaurant/dishes_admin.dart"},
+{"id": "US-09", "sprint": "S4", "priorite": "P1", "points": "5", "statut": "Livré", "responsable": "", "titre": "Préparer les commandes", "role": "Restaurateur", "besoin": "accepter une commande puis indiquer sa disponibilité", "objectif": "coordonner la remise au livreur", "taches": "Afficher la file • Accepter la commande • Déclarer le repas prêt", "acceptation": "En mode manuel la cuisine doit intervenir avant le retrait. Le client ne peut pas accepter à sa place.", "reference": "test/demo_scenario_test.dart"},
+{"id": "US-10", "sprint": "S4", "priorite": "P1", "points": "8", "statut": "Livré", "responsable": "", "titre": "Livrer une commande", "role": "Livreur", "besoin": "accepter une offre, retirer le repas et confirmer sa remise", "objectif": "voir mon gain une fois la course terminée", "taches": "Gérer la disponibilité • Traiter les refus • Vérifier l’arrivée • Créditer le gain", "acceptation": "Un retrait anticipé échoue. Une livraison valide libère le livreur et crédite son gain une fois.", "reference": "test/connected.dart"},
+{"id": "US-02", "sprint": "S5", "priorite": "P2", "points": "3", "statut": "Livré", "responsable": "", "titre": "Chercher et filtrer", "role": "Client", "besoin": "combiner un ingrédient, une catégorie et une note", "objectif": "trouver rapidement un plat adapté", "taches": "Normaliser les accents • Combiner les filtres • Trier par prix et par note", "acceptation": "Le filtre végétarien retire les autres plats. Le tri par prix croissant respecte le montant affiché.", "reference": "lib/screens/client/search_screen.dart"},
+{"id": "US-06", "sprint": "S5", "priorite": "P2", "points": "3", "statut": "Livré", "responsable": "", "titre": "Retrouver et noter un plat", "role": "Client", "besoin": "consulter mes commandes livrées et publier un avis", "objectif": "partager mon expérience", "taches": "Afficher l’historique • Exiger une livraison • Mettre à jour la moyenne", "acceptation": "Un avis de 1 à 5 sur un plat livré remplace le précédent avis du client sur ce plat.", "reference": "test/app_state_test.dart"},
+{"id": "US-08", "sprint": "S5", "priorite": "P2", "points": "3", "statut": "Livré", "responsable": "", "titre": "Gérer les promotions", "role": "Restaurateur", "besoin": "définir une réduction et un minimum d’achat", "objectif": "proposer une offre maîtrisée", "taches": "Créer un code • Fixer la valeur et le seuil • Activer puis retirer le code", "acceptation": "Les codes inactifs et les paniers sous le seuil sont refusés. La suppression de la réduction restaure le total initial.", "reference": "lib/screens/restaurant/promos_screen.dart"},
+{"id": "US-11", "sprint": "S5", "priorite": "P2", "points": "5", "statut": "Livré", "responsable": "", "titre": "Observer la flotte", "role": "Opérations", "besoin": "repérer les courses actives et déclencher une vague", "objectif": "observer la capacité de livraison", "taches": "Compter les livreurs • Afficher la carte • Générer une vague", "acceptation": "La vague ajoute des commandes pour les cuisines ouvertes en pilote automatique. Compteurs et marqueurs suivent la flotte.", "reference": "test/demo_scenario_test.dart"},
+{"id": "US-12", "sprint": "S6", "priorite": "P2", "points": "5", "statut": "Livré", "responsable": "", "titre": "Adapter le profil et l’interface", "role": "Utilisateur", "besoin": "modifier mon profil et naviguer sur téléphone ou tablette", "objectif": "conserver mes préférences de lecture", "taches": "Valider le profil • Adapter la navigation à 840 px logiques • Appliquer le thème système", "acceptation": "Le profil mis à jour est relu. Le rail de navigation remplace la barre sur une tablette et le thème suit le système.", "reference": "lib/screens/shared/adaptive_shell.dart"},
+{"id": "TECH-02", "sprint": "S6", "priorite": "P1", "points": "3", "statut": "Livré", "responsable": "", "titre": "Fournir une installation reproductible", "role": "Évaluateur", "besoin": "télécharger l’APK et lancer la démonstration", "objectif": "reproduire la recette sans compiler", "taches": "Documenter les comptes • Compiler et signer l’APK • Vérifier le lancement", "acceptation": "Le paquet de démonstration s’installe et atteint l’écran de connexion sur Android 15.", "reference": "https://github.com/imranelak1/dar-zaafrane/actions/runs/50467393605"},
+{"id": "TECH-03", "sprint": "S7", "priorite": "P1", "points": "8", "statut": "Livré", "responsable": "", "titre": "Partager le marché entre sessions", "role": "Équipe de développement", "besoin": "contrôler les opérations avec une API et une base commune", "objectif": "empêcher les incohérences entre les quatre espaces", "taches": "Émettre et vérifier les jetons • Contrôler les rôles • Recalculer les prix • Verrouiller les écritures", "acceptation": "Les tests de profil et de rôles réussissent. Le montant provient du catalogue et l’ancien jeton est révoqué au changement de mot de passe.", "reference": "backend/src/test/java/ma/darzaafrane/ApiTest.java"},
+{"id": "TECH-04", "sprint": "S7", "priorite": "P1", "points": "5", "statut": "Livré", "responsable": "", "titre": "Synchroniser les écrans", "role": "Équipe de test", "besoin": "relier quatre sessions au même serveur", "objectif": "vérifier le cycle complet avec de vrais appels HTTP", "taches": "Relire l’état après notification • Tester la reprise • Isoler les deux modes", "acceptation": "Le scénario à quatre rôles réussit sur une base dédiée. Le panier et les saisies sont effacés au changement de mode.", "reference": "docs/rapport/annexes/tests.txt"},
+{"id": "OPS-01", "sprint": "S8", "priorite": "P1", "points": "5", "statut": "En cours", "responsable": "", "titre": "Tester chaque révision", "role": "Contributeur", "besoin": "lancer les analyses et les tests dès le push et la pull request", "objectif": "corriger une régression avant la fusion", "taches": "Compiler les deux couches • Tester l’intégration • Joindre les résultats de tests et de couverture", "acceptation": "Deux exécutions sur push et pull request publient les rapports. Une erreur de test bloque la suite.", "reference": ".github/workflows/ci.yml"},
+{"id": "OPS-02", "sprint": "S8", "priorite": "P1", "points": "5", "statut": "En cours", "responsable": "", "titre": "Construire et distribuer l’image", "role": "Responsable de livraison", "besoin": "publier une image identifiable et démarrer ses dépendances", "objectif": "rejouer la même version en local et en staging", "taches": "Construire le JAR avec le Web • Démarrer Compose et PostgreSQL • Publier sur GHCR", "acceptation": "Après redémarrage du conteneur le service répond et les commandes persistent. Le registre expose le digest associé à la révision.", "reference": ".github/workflows/ci.yml"},
+{"id": "OPS-03", "sprint": "S8", "priorite": "P1", "points": "3", "statut": "En cours", "responsable": "", "titre": "Décrire l’infrastructure", "role": "Équipe plateforme", "besoin": "provisionner les ressources du projet par Terraform", "objectif": "revoir les changements avant application", "taches": "Définir les ressources • Contrôler le format • Relire le plan", "acceptation": "Terraform valide la configuration. Un second plan après application sur un cluster de test ne contient aucune modification inattendue.", "reference": "infra/main.tf"},
+{"id": "OPS-04", "sprint": "S8", "priorite": "P1", "points": "5", "statut": "En cours", "responsable": "", "titre": "Déployer en staging", "role": "Responsable de livraison", "besoin": "déployer une image validée sur Kubernetes", "objectif": "vérifier le service avant diffusion", "taches": "Préparer la base • Appliquer les manifestes • Contrôler la santé et le retour arrière", "acceptation": "La livraison automatisée démarre une seule instance applicative. Une requête atteint la page et le service de santé. Le retour arrière est documenté.", "reference": "deploy/k8s/kustomization.yaml"},
+{"id": "OPS-05", "sprint": "S8", "priorite": "P2", "points": "5", "statut": "En cours", "responsable": "", "titre": "Observer le service", "role": "Équipe exploitation", "besoin": "corréler les métriques avec les journaux", "objectif": "diagnostiquer une hausse des erreurs", "taches": "Exposer les métriques • Collecter les journaux • Provisionner Grafana", "acceptation": "Après une commande, le compteur évolue et les journaux du service sont consultables dans Grafana.", "reference": "docs/observabilite.md"},
+{"id": "OPS-06", "sprint": "S8", "priorite": "P1", "points": "2", "statut": "À valider", "responsable": "", "titre": "Contrôler les fusions", "role": "Équipe de développement", "besoin": "faire relire chaque changement vers main", "objectif": "corriger les erreurs avant publication", "taches": "Convenir des noms • Remplir le modèle de PR • Exiger une approbation", "acceptation": "Une autre personne approuve la dernière révision. Les contrôles bloquent une PR non conforme.", "reference": "CONTRIBUTING.md"},
+{"id": "US-13", "sprint": "S9", "priorite": "P2", "points": "5", "statut": "À faire", "responsable": "", "titre": "Tracer une série de commandes", "role": "Opérations", "besoin": "visualiser les commandes par tranche horaire dans Flutter", "objectif": "identifier les heures de pointe", "taches": "Définir les tranches • Intégrer fl_chart • Prévoir les périodes vides", "acceptation": "La somme des tranches correspond au nombre de commandes sur la journée. La vue vide reste lisible.", "reference": ""}
+]}
+</script><!-- fin catalogue -->
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {rows, states, sizes, priorities, columns} = JSON.parse($('catalogue').textContent);
+const form = $('record'), editor = $('editor'), field = name => form.elements.namedItem(name);
+const options = (select, values, title) => {
+  select.replaceChildren();
+  if (title) select.add(new Option(title,''));
+  for (const value of values) select.add(new Option(value,value));
+};
+options($('status'), states, 'Tous les états');
+options($('priority'), priorities, 'Toutes');
+options(field('statut'), states);
+options(field('priorite'), priorities);
+options(field('points'), sizes);
+const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const statusRank = ['Bloqué','En cours','À valider','À faire','Livré'];
+const sprintNo = item => Number(item.sprint.substring(1));
+function sprints() {
+  const previous = $('sprint').value;
+  const all = Array.from(new Set(rows.map(item => item.sprint))).sort((a,b) => Number(a.slice(1)) - Number(b.slice(1)));
+  options($('sprint'), all, 'Tous');
+  if (all.includes(previous)) $('sprint').value = previous;
+}
+function selectRows(rows, query, sprint, status, priority) {
+  const search = normalize(query.trim());
+  return rows.filter(item =>
+    (!sprint || item.sprint === sprint) &&
+    (!status || item.statut === status) &&
+    (!priority || item.priorite === priority) &&
+    normalize(Object.values(item).join(' ')).includes(search)
+  ).sort((a,b) => statusRank.indexOf(a.statut) - statusRank.indexOf(b.statut)
+    || a.priorite.localeCompare(b.priorite) || sprintNo(a) - sprintNo(b));
+}
+const total = list => list.reduce((n,item) => n+Number(item.points),0);
+function draw() {
+  const items = selectRows(rows, $('search').value, $('sprint').value, $('status').value, $('priority').value);
+  const delivered = items.filter(item => item.statut === 'Livré');
+  $('points').textContent = total(delivered)+' / '+total(items);
+  $('counts').textContent = items.length+' sur '+rows.length+' fiches · '+delivered.length+' livrée'+(delivered.length===1?'':'s');
+  $('bar').max = total(items) || 1;
+  $('bar').value = total(delivered);
+  $('rows').replaceChildren();
+  for (const item of items) {
+    const tr = $('rows').insertRow();
+    const title = tr.insertCell();
+    const open = document.createElement('button');
+    open.textContent = item.titre;
+    open.setAttribute('aria-label','Modifier '+item.id+' · '+item.titre);
+    const role = document.createElement('span');
+    role.className = 'sub';
+    role.textContent = item.id+' · '+item.role;
+    title.append(open,role);
+    tr.insertCell().textContent = item.sprint;
+    tr.insertCell().textContent = item.priorite;
+    tr.insertCell().textContent = item.responsable || 'À attribuer';
+    const points = tr.insertCell();
+    points.className = 'num';
+    points.textContent = item.points;
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.dataset.state = states.indexOf(item.statut);
+    badge.textContent = item.statut;
+    tr.insertCell().append(badge);
+    tr.onclick = () => edit(item);
+  }
+  $('empty').hidden = items.length > 0;
+}
+let selected = null, dirty = false;
+function updateLink() {
+  const value = field('reference').value.trim();
+  const local = /^[A-Za-z0-9_./-]+$/.test(value) && !value.startsWith('/') && !value.split('/').includes('..');
+  const link = $('refLink');
+  link.hidden = !(local || /^https:\/\/[A-Za-z0-9.-]+(?:\/|$)/.test(value));
+  if (!link.hidden) link.href = local ? '../../'+value : value;
+  else link.removeAttribute('href');
+}
+function edit(item) {
+  selected = item;
+  const data = item || {sprint:$('sprint').value||'S'+Math.max(...rows.map(sprintNo)),priorite:'P2',points:'3',statut:'À faire'};
+  $('dialogTitle').textContent = item ? item.id+' · '+item.sprint : 'Nouvelle fiche';
+  $('issue').textContent = '';
+  for (const key of columns) field(key).value = data[key] || '';
+  field('id').readOnly = Boolean(item);
+  field('taches').value = field('taches').value.split(' • ').join('\n');
+  updateLink();
+  editor.showModal();
+  editor.scrollTop = 0;
+}
+field('reference').oninput = updateLink;
+$('add').onclick = () => edit(null);
+$('close').onclick = () => editor.close();
+form.onsubmit = event => {
+  event.preventDefault();
+  const issue = message => { $('issue').textContent = message; };
+  const data = {};
+  for (const key of columns) {
+    const e = field(key);
+    data[key] = e.value.trim().replace(/\r?\n+/g, key==='taches' ? ' • ' : ' ');
+    if (e.required && !data[key]) return issue('Complétez les champs obligatoires.');
+    if (/^[=+@-]/.test(data[key])) return issue('Retirez le symbole initial du champ '+key+' pour l’export CSV.');
+  }
+  if (!selected && rows.some(item => item.id===data.id)) return issue('Cet identifiant existe déjà.');
+  if (data.statut==='Livré' && !data.reference) return issue('Ajoutez une référence avant de livrer la fiche.');
+  updateLink();
+  if (data.reference && $('refLink').hidden) return issue('Saisissez un chemin relatif dans le dépôt ou une adresse HTTPS.');
+  if (selected) Object.assign(selected,data);
+  else rows.push(data);
+  dirty = true;
+  editor.close();
+  sprints();
+  draw();
+  $('changes').textContent = data.id+' · Modifications à exporter';
+};
+$('search').oninput = draw;
+for (const key of ['sprint','status','priority']) $(key).onchange = draw;
+$('reset').onclick = () => {
+  for (const key of ['search','sprint','status','priority']) $(key).value = '';
+  draw();
+};
+window.addEventListener('beforeunload', event => {
+  if (dirty) { event.preventDefault(); event.returnValue = ''; }
+});
+function exportCsv(columns, rows) {
+  const csvValue = value => /[",\r\n]/.test(value) ? '"'+value.replace(/"/g,'""')+'"' : value;
+  return [columns.join(','), ...rows.map(row => columns.map(key => csvValue(row[key])).join(','))].join('\n')+'\n';
+}
+$('export').onclick = () => {
+  const csv = exportCsv(columns, rows);
+  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'backlog.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),5000);
+  dirty = false;
+  $('changes').textContent = 'Export demandé · '+rows.length+' fiches';
+};
+sprints();
+draw();
+</script>
+</body>
+</html>
