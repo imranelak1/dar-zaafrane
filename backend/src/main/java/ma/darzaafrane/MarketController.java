@@ -2,6 +2,10 @@ package ma.darzaafrane;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.*;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 import java.time.Instant;
@@ -11,10 +15,15 @@ import static ma.darzaafrane.MarketStore.*;
 @RestController
 @RequestMapping("/api")
 public class MarketController {
+    private static final Logger log = LoggerFactory.getLogger(MarketController.class);
+    private final Counter clientOrders;
+    private final Counter simulatedOrders;
     private final MarketStore store;
     private final Accounts accounts;
 
-    MarketController(MarketStore store, Accounts accounts) {
+    MarketController(MarketStore store, Accounts accounts, MeterRegistry metrics) {
+        this.clientOrders = metrics.counter("dar.orders", "source", "client");
+        this.simulatedOrders = metrics.counter("dar.orders", "source", "simulation");
         this.store=store;
         this.accounts=accounts;
     }
@@ -79,7 +88,11 @@ public class MarketController {
     @PostMapping("/orders")
     public ObjectNode order(Principal principal,@RequestBody ObjectNode request) {
         ObjectNode u=user(principal,"client");
-        return store.update(m -> create(m,u,request,false));
+        ObjectNode order = store.update(m -> create(m,u,request,false));
+        // Le compteur ne change qu’après validation de la transaction SQL.
+        clientOrders.increment();
+        log.info("event=orders_created source=client count=1");
+        return order;
     }
 
     private static ObjectNode create(ObjectNode m,ObjectNode u,ObjectNode request,boolean background) {
@@ -281,7 +294,7 @@ public class MarketController {
     @PostMapping("/rush")
     public ObjectNode rush(Principal p) {
         user(p,"operations");
-        return store.update(m -> {
+        ObjectNode result = store.update(m -> {
             int n=0;
             for (JsonNode r:m.path("restaurants")) {
                 if (n==4) break;
@@ -303,5 +316,9 @@ public class MarketController {
             }
             return obj().put("count",n);
         });
+        int count = result.path("count").asInt();
+        simulatedOrders.increment(count);
+        log.info("event=orders_created source=simulation count={}", count);
+        return result;
     }
 }

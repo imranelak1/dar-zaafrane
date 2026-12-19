@@ -2,6 +2,7 @@ package ma.darzaafrane;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -25,6 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class ApiTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
+    @Autowired MeterRegistry meters;
 
     private JsonNode json(ResultActions result) throws Exception {
         byte[] bytes = result.andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray();
@@ -122,6 +124,31 @@ class ApiTest {
                 .andExpect(jsonPath("$.subtotalCents").value(7500))
                 .andExpect(jsonPath("$.deliveryFeeCents").value(900))
                 .andExpect(jsonPath("$.discountCents").value(1125));
+    }
+
+    @Test
+    void countersDistinguishCommittedOrdersFromRejectedAndSimulatedOnes() throws Exception {
+        var client = meters.get("dar.orders").tag("source", "client").counter();
+        var simulation = meters.get("dar.orders").tag("source", "simulation").counter();
+        double before = client.count();
+        double generated = simulation.count();
+        String token = login("client");
+        mvc.perform(post("/api/orders").header("Authorization", token)
+                .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+        assertEquals(before, client.count());
+        mvc.perform(post("/api/orders").header("Authorization", token)
+                .contentType(MediaType.APPLICATION_JSON).content("""
+                    {"address":"Majorelle Marrakech","area":0,"payment":"especes",
+                     "lines":[{"dishId":"tajine-agneau","quantity":2}]}
+                    """)).andExpect(status().isOk());
+        assertEquals(before + 1, client.count());
+        assertEquals(generated, simulation.count());
+        int count = json(mvc.perform(post("/api/rush").header("Authorization", login("ops"))))
+                .get("count").asInt();
+        assertEquals(4, count);
+        assertEquals(generated + count, simulation.count());
+        assertEquals(before + 1, client.count());
     }
 
     @Test

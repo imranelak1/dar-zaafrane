@@ -15,8 +15,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -70,7 +72,7 @@ class SecurityConfig {
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http, ObjectMapper mapper, Accounts accounts,
-                                    @Value("${dar.cors.origins}") String[] origins) throws Exception {
+                                    Environment environment, @Value("${dar.cors.origins}") String[] origins) throws Exception {
         var cors = new CorsConfiguration();
         cors.setAllowedOriginPatterns(List.of(origins));
         cors.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
@@ -91,6 +93,15 @@ class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/health", "/ws").permitAll()
                 .requestMatchers("/api/**").authenticated()
+                // Le port de gestion doit rester distinct, même en cas de configuration erronée.
+                .requestMatchers(HttpMethod.GET, "/actuator/prometheus", "/actuator/health")
+                .access((subject, context) -> {
+                    int localPort = context.getRequest().getLocalPort();
+                    int management = environment.getProperty("local.management.port", Integer.class, -1);
+                    int application = environment.getProperty("local.server.port", Integer.class, -1);
+                    return new AuthorizationDecision(localPort == management && localPort != application);
+                })
+                .requestMatchers("/actuator", "/actuator/**").denyAll()
                 .requestMatchers(HttpMethod.GET, "/**").permitAll()
                 .requestMatchers(HttpMethod.HEAD, "/**").permitAll()
                 .anyRequest().denyAll())
