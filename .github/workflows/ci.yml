@@ -1,0 +1,154 @@
+name: CI et livraison
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  APP_IMAGE: dar-zaafrane:sha-${{ github.sha }}
+
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Analyser le projet et valider le backlog
+        run: |
+          mkdir -p reports
+          flutter pub get --enforce-lockfile
+          dart analyze | tee reports/analyse.txt
+          python3 docs/planification/plan.py --check
+      - name: Tests Flutter et couverture LCOV
+        run: flutter test --no-pub --no-dds --coverage --machine | tee reports/flutter.jsonl
+        shell: bash
+      - name: Compiler Flutter Web
+        run: flutter build web --release --no-pub --no-wasm-dry-run --no-web-resources-cdn --dart-define=API_BASE_URL=same-origin
+      - name: Compiler le serveur, contrôler la qualité et tester avec JaCoCo
+        if: ${{ !cancelled() }}
+        working-directory: backend
+        run: mvn -s ci-settings.xml -B -ntp verify -Pweb
+      - name: Construire le conteneur à partir du JAR testé
+        run: |
+          docker build --build-arg APP_STAGE=verified --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$APP_IMAGE" .
+          test "$(docker image inspect "$APP_IMAGE" --format '{{.Config.User}}')" = '10001:10001'
+      - name: Tester la commande à quatre rôles sur PostgreSQL et la supervision
+        run: ./scripts/ci/integration.sh
+      - name: Extraire JaCoCo après une interruption de Maven
+        if: ${{ failure() && hashFiles('backend/target/jacoco.exec') != '' }}
+        working-directory: backend
+        run: mvn -s ci-settings.xml -B -ntp jacoco:report
+      - name: Générer le récapitulatif et les rapports JUnit
+        if: always()
+        run: python3 scripts/ci/report.py
+      - name: Conserver les résultats des tests, de la couverture et de la qualité
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapports-${{ github.run_id }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            reports/
+            coverage/lcov.info
+            backend/target/surefire-reports/TEST-*.xml
+            backend/target/site/jacoco/
+            backend/target/checkstyle-result.xml
+      - name: Vérifier Terraform et déployer sur Kubernetes de test
+        run: ./scripts/ci/cluster.sh
+      - name: Archiver l’image validée
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/devops-staging')
+        run: docker save "$APP_IMAGE" | gzip -1 > image.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/devops-staging')
+        with:
+          name: image-validee
+          path: image.tar.gz
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  publication:
+    needs: validation
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/devops-staging')
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      image: ${{ steps.push.outputs.image }}
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: image-validee
+      - name: Publier cette image sur GHCR
+        id: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          docker load -i image.tar.gz
+          registry="ghcr.io/${GITHUB_REPOSITORY,,}"
+          ref="$registry:sha-$GITHUB_SHA"
+          docker tag "$APP_IMAGE" "$ref"
+          docker push "$ref" | tee "$RUNNER_TEMP/push.log"
+          hash=$(sed -nE 's/.*digest: (sha256:[0-9a-f]{64}).*/\1/p' "$RUNNER_TEMP/push.log" | tail -1)
+          [[ "$hash" =~ ^sha256:[0-9a-f]{64}$ ]]
+          digest="$registry@$hash"
+          [[ "$digest" == "$registry@sha256:"* ]]
+          echo "image=$digest" >> "$GITHUB_OUTPUT"
+          echo "Image publiée — \`$digest\`" >> "$GITHUB_STEP_SUMMARY"
+
+  staging:
+    needs: publication
+    if: github.ref == 'refs/heads/main' && vars.STAGING_ENABLED == 'true'
+    environment: staging
+    concurrency:
+      group: dar-zaafrane-staging
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Déployer sur le cluster de l’équipe et vérifier les sondes
+        env:
+          IMAGE: ${{ needs.publication.outputs.image }}
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          GHCR_USERNAME: ${{ secrets.GHCR_USERNAME }}
+          GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+          DAR_DEMO: ${{ vars.DAR_DEMO || 'false' }}
+        shell: bash
+        run: |
+          umask 077
+          export KUBECONFIG="$RUNNER_TEMP/staging.conf"
+          trap 'rm -f "$KUBECONFIG"' EXIT
+          echo "${KUBECONFIG_B64:?Définir KUBECONFIG_B64 dans staging}" | base64 -d > "$KUBECONFIG"
+          unset KUBECONFIG_B64
+          ./deploy/deploy.sh "$IMAGE"

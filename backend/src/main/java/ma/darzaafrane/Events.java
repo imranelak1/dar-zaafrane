@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
@@ -21,7 +22,8 @@ public class Events extends TextWebSocketHandler {
     private final ApplicationEventPublisher publisher;
     private final Map<String, WebSocketSession> sessions = new ConcurrentHashMap<>();
 
-    public Events(ApplicationEventPublisher publisher) {
+    public Events(ApplicationEventPublisher publisher, MeterRegistry metrics) {
+        metrics.gauge("dar.websocket.sessions", sessions, Map::size);
         this.publisher = publisher;
     }
 

@@ -13,6 +13,15 @@ Le jeu de démonstration réunit **7 restaurants, 47 plats et 42 itinéraires** 
   <img src="docs/captures/mk-ops.png" width="22%" alt="Opérations, suivi de la flotte sur la carte de Marrakech">
 </p>
 
+## Repères pour l’équipe
+
+| Besoin | Documents et outils |
+| --- | --- |
+| Comprendre le projet | [Spécifications fonctionnelles et techniques](docs/planification/specifications.md) · [Architecture](#architecture) |
+| Parcourir les écrans | [12 maquettes dans Figma](https://www.figma.com/design/raqZ6dz43PjUx1ULJIp4Es?node-id=2-2) · [Aperçu et liens vers les user stories](docs/maquettes/README.md) |
+| Suivre les sprints | [Tableau interactif à ouvrir localement](docs/planification/tableau.html) · [Backlog, tâches et estimations](docs/planification/backlog.csv) · [Bilan par sprint](docs/planification/sprints.md) · [Mise à jour du tableau](docs/planification/README.md) |
+| Contribuer et livrer | [Branches, commits et revue avant fusion](CONTRIBUTING.md) · [CI et livraison](#ci-et-livraison) · [Kubernetes et Terraform](docs/deploiement.md) · [Supervision](docs/observabilite.md) |
+
 ## Essayer l’application
 
 [Télécharger l’APK Android](https://github.com/imranelak1/dar-zaafrane/releases/latest/download/Dar-Zaafrane.apk) · [Télécharger le JAR pour ordinateur](https://github.com/imranelak1/dar-zaafrane/releases/latest/download/Dar-Zaafrane.jar)
@@ -28,6 +37,20 @@ java -jar Dar-Zaafrane.jar
 Ouvrir [l’application](http://127.0.0.1:8080/) dans plusieurs onglets pour tester les rôles en parallèle. Le JAR contient l’interface Flutter Web et le serveur. Il crée une base H2 persistante dans le dossier `data/` du répertoire de lancement.
 
 Le [contrôle de disponibilité](http://127.0.0.1:8080/api/health) renvoie `{"status":"UP"}` quand le serveur est prêt. Pour essayer la mise en page tablette, ouvrir [la vue sans cadre](http://127.0.0.1:8080/?cadre=non).
+
+### Application complète avec Docker Compose
+
+Depuis la racine du dépôt, utiliser Docker avec Compose v2, Bash, OpenSSL et Python 3. Tant que la contribution DevOps est en revue, sélectionner la branche `feat/devops-staging`. Si le JAR occupe le port 8080, l’arrêter ou exécuter `export APP_PORT=18080` avant le démarrage.
+
+```sh
+./scripts/init-env.sh
+docker compose up -d --build --wait
+./monitoring/check.sh
+```
+
+Le [Dockerfile](Dockerfile) compile Flutter Web et Spring Boot dans une même image. [Compose](compose.yaml) démarre aussi PostgreSQL, Prometheus, Alloy, Loki et Grafana. Ouvrir [Dar Zaafrane](http://127.0.0.1:8080/) ou [le port alternatif](http://127.0.0.1:18080/), puis [suivre une commande](docs/observabilite.md) dans [Grafana](http://127.0.0.1:3000/d/dar-zaafrane) avec `admin` et la valeur de `GF_SECURITY_ADMIN_PASSWORD` dans `.env`.
+
+Pour arrêter les services en conservant les volumes, lancer `docker compose down`. Garder le fichier local `.env` avec ces volumes et ne jamais le publier.
 
 ### APK Android
 
@@ -100,7 +123,7 @@ La variable `API_BASE_URL` désigne la racine du serveur, sans suffixe `/api`. S
 | Mode | Où sont les données ? | Comment le lancer ? |
 | --- | --- | --- |
 | Serveur avec H2 | Fichier local du serveur, partagé entre les sessions. | Démarrage par défaut de Spring Boot. |
-| Serveur avec PostgreSQL | Volume de la base PostgreSQL 16. | Utiliser [Docker Compose et les variables JDBC](backend/README.md#utiliser-postgresql). |
+| Serveur avec PostgreSQL | Volume de la base PostgreSQL 16. | Lancer [la pile complète](#application-complète-avec-docker-compose) ou [la base seule avec JDBC](backend/README.md#utiliser-postgresql). |
 | Autonome | `shared_preferences` sur chaque appareil ou navigateur. | `flutter run -d chrome --dart-define=API_BASE_URL=` |
 
 Ces trois jeux de données restent indépendants. En [mode autonome](MODE-HORS-LIGNE.md), changer de compte sur le même appareil pour jouer plusieurs rôles. **Profil → Réinitialiser la démo** restaure les données locales. Le fond de carte nécessite une connexion Internet dans tous les modes.
@@ -141,9 +164,9 @@ Dans GitHub Actions, lancer [le test d’installation](.github/workflows/android
 Depuis la racine, lancer l’analyse statique, les tests Flutter de logique et d’interface puis les tests Spring avec MockMvc et H2 en mémoire.
 
 ```sh
-dart analyze lib test tool
-flutter test
-(cd backend && mvn test)
+dart analyze
+flutter test --coverage
+(cd backend && mvn verify)
 ```
 
 Le [test connecté](test/connected.dart) ouvre quatre sessions Flutter sur une même API. Il vérifie les autorisations, le calcul du total de 205 DH, le refus d’un retrait prématuré, la remise, les gains du livreur et la publication d’un avis. Il se lance séparément sur **une base de test neuve**. Dans un premier terminal, démarrer un serveur temporaire en mémoire.
@@ -158,6 +181,30 @@ Dans un second terminal à la racine du projet, attendre que [le serveur de test
 ```sh
 flutter test --dart-define=TEST_API_BASE=http://127.0.0.1:18088 test/connected.dart
 ```
+
+## CI et livraison
+
+À chaque push et pour chaque pull request vers `main`, [GitHub Actions](.github/workflows/ci.yml) vérifie le backlog, analyse le code avec Dart et Checkstyle, compile les deux applications et lance les tests. Le scénario à quatre rôles utilise PostgreSQL. La CI contrôle ensuite la supervision et déploie sur un cluster Kubernetes temporaire créé avec kind.
+
+Dans le résumé de l’exécution, télécharger `rapports-<numéro d’exécution>` sous **Artifacts**. L’archive conserve pendant 30 jours le bilan `reports/rapport.md`, les résultats JUnit, la couverture Flutter (LCOV), la couverture Java (JaCoCo) et les rapports d’analyse.
+
+Après validation sur `main` ou `feat/devops-staging`, le pipeline publie l’image testée sur GitHub Container Registry (GHCR) et indique son empreinte dans le résumé. Les exécutions de pull request ne publient aucune image.
+
+<details>
+<summary>Relancer avec Compose l’image publiée pour la révision 51dda5e</summary>
+
+Cet [exemple de publication](https://github.com/imranelak1/dar-zaafrane/actions/runs/50538499334) cible Linux x86-64. Si le paquet est privé, s’authentifier auprès de `ghcr.io` avec le droit `read:packages`. Depuis la racine, dans un terminal dédié, exécuter les commandes suivantes.
+
+```sh
+./scripts/init-env.sh
+export APP_IMAGE=ghcr.io/imranelak1/dar-zaafrane@sha256:566c7af21dc01a7e4bfaadace95fe51efe54f01446e2ef80d08b954021889bde
+docker compose pull app
+docker compose up -d --no-build --wait
+```
+
+</details>
+
+Pour tester Kubernetes sans cluster partagé, suivre les [prérequis de déploiement](docs/deploiement.md) puis lancer `./deploy/staging-local.sh`. Le déploiement automatique sur un environnement durable reste désactivé jusqu’à la configuration des accès et de `STAGING_ENABLED=true` sur le dépôt. Seule la branche `main` peut alors le déclencher.
 
 ## Périmètre et crédits
 

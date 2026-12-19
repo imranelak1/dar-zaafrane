@@ -10,13 +10,14 @@ class _Remote {
   String? token;
   int generation = 0;
   int lastRead = 0;
+  int lastAppliedRead = 0;
   Timer? retry;
   WebSocketChannel? channel;
   bool refreshing = false;
 
   void disconnect() {
     generation++;
-    lastRead++;
+    lastAppliedRead = ++lastRead;
     token = null;
     retry?.cancel();
     channel?.sink.close();
@@ -139,7 +140,9 @@ extension RemoteActions on AppState {
     final server = _remote!;
     final sequence = ++server.lastRead;
     final data = await _send('state');
-    if (sequence != server.lastRead) return;
+    // Un signal WebSocket peut lancer une autre lecture pendant celle qui
+    // confirme une écriture. Seul un état déjà appliqué peut la rendre obsolète.
+    if (sequence <= server.lastAppliedRead) return;
     List<T> read<T>(String key, T Function(_Json) deserialize) =>
         (data[key] as List).cast<_Json>().map(deserialize).toList();
     final user = AppUser.fromJson({
@@ -155,6 +158,7 @@ extension RemoteActions on AppState {
     _couriers = read('couriers', Courier.fromJson);
     _orders = read('orders', Order.fromJson);
     _nextOrderId = data['nextOrderId'];
+    server.lastAppliedRead = sequence;
     _updated();
   }
 
