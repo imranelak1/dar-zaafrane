@@ -18,9 +18,9 @@ Le tableau mesure les éléments disponibles aujourd’hui pour chaque lot. Une 
 | **S5** | 4 | 14 / 14 | 0 | 0 | 0 | 4 | 0 |
 | **S6** | 2 | 8 / 8 | 0 | 0 | 0 | 2 | 0 |
 | **S7** | 2 | 13 / 13 | 0 | 0 | 0 | 2 | 0 |
-| **S8** | 6 | 0 / 25 | 0 | 5 | 1 | 0 | 0 |
+| **S8** | 6 | 8 / 25 | 0 | 0 | 4 | 2 | 0 |
 | **S9** | 1 | 0 / 5 | 1 | 0 | 0 | 0 | 0 |
-| **Ensemble** | 25 | 79 / 117 | 1 | 5 | 3 | 16 | 0 |
+| **Ensemble** | 25 | 87 / 117 | 1 | 0 | 6 | 18 | 0 |
 <!-- fin suivi -->
 
 ## Objectif et preuve attendue par sprint
@@ -36,6 +36,12 @@ Le tableau mesure les éléments disponibles aujourd’hui pour chaque lot. Une 
 | S7 | Extension du 19 déc. 2026 | Partager les commandes entre appareils | Rejouer la [commande à quatre rôles](../../test/connected.dart). Les [résultats joints au rapport](../rapport/annexes/tests.txt) couvrent la version 1.0.0. |
 | S8 | Lot DevOps en validation | Construire, tester, publier et déployer une version traçable | Conserver les liens de CI et de revue, l’empreinte de l’image et le contrôle de santé. Exercer le retour arrière sur une cible jetable. Vérifier le graphe et les journaux après une commande. |
 | S9 | Prochaine itération proposée | Compléter les statistiques côté Flutter | Accepter US-13 lorsque les tranches horaires concordent avec le total journalier, y compris les jours sans livraison. |
+
+## Journal de validation du sprint 8
+
+- Le [premier pipeline complet](https://github.com/imranelak1/dar-zaafrane/actions/runs/50538499334) sur `51dda5e` a exécuté 19 tests Flutter, 8 tests Spring et le parcours réseau sur PostgreSQL. Il a vérifié la collecte de métriques et de journaux, appliqué Terraform, contrôlé que le second plan était vide et déployé l’application sur kind. L’[exemple du README](../../README.md#ci-et-livraison) permet de retrouver l’image publiée par son empreinte.
+- L’[exécution suivante sur la PR](https://github.com/imranelak1/dar-zaafrane/actions/runs/50540666139) a révélé que la confirmation d’un avis pouvait arriver pendant une autre lecture déclenchée par WebSocket. Deux [tests de régression](../../test/remote_state_test.dart) couvrent désormais les deux ordres de réponse.
+- La [pull request](https://github.com/imranelak1/dar-zaafrane/pull/1) regroupe la recette à jour. Vérifier les exécutions du dernier commit, la persistance de la commande après remplacement du conteneur et le retour arrière. La revue indépendante et la mise à disposition d’un cluster partagé restent ouvertes.
 
 ## Déroulement d’une itération
 
