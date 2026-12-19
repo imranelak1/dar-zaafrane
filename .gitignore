@@ -50,3 +50,8 @@ app.*.map.json
 # Captures de vérification et cache locaux des outils de design
 /.impeccable/review/
 /.impeccable/hook.cache.json
+
+/backend/target/
+/backend/data/
+/data/
+.env

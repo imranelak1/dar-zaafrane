@@ -1,0 +1,2741 @@
+{
+  "restaurants": [
+    {
+      "id": "riad",
+      "name": "Riad Zaafrane",
+      "monogram": "RZ",
+      "cuisine": "marocain",
+      "tagline": "Tajines, couscous et pastilla faits maison",
+      "cover": "assets/dishes/tajine_agneau.jpg",
+      "address": "14 rue Dar El Bacha, Mouassine, Médina",
+      "prepMinutes": 15,
+      "deliveryFeeCents": 1500,
+      "minOrderCents": 8000,
+      "priceLevel": 2,
+      "autoPilot": false,
+      "open": true
+    },
+    {
+      "id": "beyrouth",
+      "name": "Beyrouth Mezze",
+      "monogram": "BM",
+      "cuisine": "libanais",
+      "tagline": "Mezze, chawarma et manakish au four",
+      "cover": "assets/dishes/chawarma.jpg",
+      "address": "21 rue de la Liberté, Guéliz",
+      "prepMinutes": 10,
+      "deliveryFeeCents": 900,
+      "minOrderCents": 6000,
+      "priceLevel": 2,
+      "autoPilot": true,
+      "open": true
+    },
+    {
+      "id": "anatolia",
+      "name": "Anatolia Grill",
+      "monogram": "AG",
+      "cuisine": "turc",
+      "tagline": "Grillades au charbon, pide et lahmacun",
+      "cover": "assets/dishes/adana_kebab.jpg",
+      "address": "8 avenue Echouhada, Hivernage",
+      "prepMinutes": 12,
+      "deliveryFeeCents": 1200,
+      "minOrderCents": 7000,
+      "priceLevel": 2,
+      "autoPilot": true,
+      "open": true
+    },
+    {
+      "id": "sfax",
+      "name": "Sfax Street Food",
+      "monogram": "SF",
+      "cuisine": "tunisien",
+      "tagline": "Lablabi, méchouia et makroud comme à Sfax",
+      "cover": "assets/dishes/lablabi.jpg",
+      "address": "5 rue Tensift, Semlalia",
+      "prepMinutes": 8,
+      "deliveryFeeCents": 0,
+      "minOrderCents": 4000,
+      "priceLevel": 1,
+      "autoPilot": true,
+      "open": true
+    },
+    {
+      "id": "andalous",
+      "name": "Pâtisserie Al Andalous",
+      "monogram": "AA",
+      "cuisine": "douceurs",
+      "tagline": "Pâtisseries orientales et thé à la menthe",
+      "cover": "assets/dishes/chebakia.jpg",
+      "address": "33 rue Bab Agnaou, Médina",
+      "prepMinutes": 6,
+      "deliveryFeeCents": 900,
+      "minOrderCents": 4000,
+      "priceLevel": 1,
+      "autoPilot": true,
+      "open": true
+    },
+    {
+      "id": "kalimera",
+      "name": "Kalimera",
+      "monogram": "K",
+      "cuisine": "grec",
+      "tagline": "Souvlaki, mezzés et douceurs au miel",
+      "cover": "assets/dishes/souvlaki.jpg",
+      "address": "112 avenue Hassan II, Guéliz",
+      "prepMinutes": 10,
+      "deliveryFeeCents": 1500,
+      "minOrderCents": 8000,
+      "priceLevel": 2,
+      "autoPilot": true,
+      "open": true
+    },
+    {
+      "id": "atlas",
+      "name": "Jardin d’Atlas",
+      "monogram": "JA",
+      "cuisine": "vegetarien",
+      "tagline": "Bowls et plats végétariens de la Méditerranée",
+      "cover": "assets/dishes/bowl_mediterraneen.jpg",
+      "address": "7 rue Yves Saint Laurent, Majorelle",
+      "prepMinutes": 8,
+      "deliveryFeeCents": 1200,
+      "minOrderCents": 6000,
+      "priceLevel": 2,
+      "autoPilot": true,
+      "open": true
+    }
+  ],
+  "dishes": [
+    {
+      "id": "harira",
+      "restaurantId": "riad",
+      "name": "Harira",
+      "category": "entree",
+      "description": "La soupe des soirs de fête : tomates, lentilles et pois chiches, relevée de coriandre fraîche et servie avec une datte.",
+      "ingredients": [
+        "Tomate",
+        "Lentilles",
+        "Pois chiches",
+        "Céleri",
+        "Coriandre",
+        "Gingembre"
+      ],
+      "priceCents": 2500,
+      "image": "assets/dishes/harira.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "salade-marocaine",
+      "restaurantId": "riad",
+      "name": "Salade marocaine",
+      "category": "entree",
+      "description": "Tomates, concombre et oignon rouge taillés fin, citron, cumin et persil plat.",
+      "ingredients": [
+        "Tomate",
+        "Concombre",
+        "Oignon rouge",
+        "Persil",
+        "Citron",
+        "Cumin"
+      ],
+      "priceCents": 3000,
+      "image": "assets/dishes/salade_marocaine.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "zaalouk",
+      "restaurantId": "riad",
+      "name": "Zaalouk",
+      "category": "entree",
+      "description": "Caviar d’aubergines fumées à la tomate, ail et paprika doux, servi avec du pain khobz.",
+      "ingredients": [
+        "Aubergine",
+        "Tomate",
+        "Ail",
+        "Paprika",
+        "Huile d’olive",
+        "Pain khobz"
+      ],
+      "priceCents": 3000,
+      "image": "assets/dishes/zaalouk.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "briouates",
+      "restaurantId": "riad",
+      "name": "Briouates au fromage",
+      "category": "entree",
+      "description": "Quatre triangles croustillants de feuille de brick, farcis au fromage frais et à la menthe.",
+      "ingredients": [
+        "Feuille de brick",
+        "Fromage frais",
+        "Menthe",
+        "Œuf"
+      ],
+      "priceCents": 4000,
+      "image": "assets/dishes/briouates.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "tajine-agneau",
+      "restaurantId": "riad",
+      "name": "Tajine d’agneau aux pruneaux",
+      "category": "plat",
+      "description": "Épaule d’agneau mijotée trois heures, pruneaux confits au miel, amandes grillées et graines de sésame.",
+      "ingredients": [
+        "Agneau",
+        "Pruneaux",
+        "Amandes",
+        "Miel",
+        "Cannelle",
+        "Sésame"
+      ],
+      "priceCents": 11000,
+      "image": "assets/dishes/tajine_agneau.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": false
+    },
+    {
+      "id": "tajine-poulet",
+      "restaurantId": "riad",
+      "name": "Tajine de poulet au citron confit",
+      "category": "plat",
+      "description": "Poulet fermier, citron confit maison, olives violettes et sauce safranée.",
+      "ingredients": [
+        "Poulet",
+        "Citron confit",
+        "Olives",
+        "Safran",
+        "Oignon",
+        "Gingembre"
+      ],
+      "priceCents": 8500,
+      "image": "assets/dishes/tajine_poulet.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": false
+    },
+    {
+      "id": "couscous-royal",
+      "restaurantId": "riad",
+      "name": "Couscous royal",
+      "category": "plat",
+      "description": "Semoule roulée à la main, merguez, poulet et brochette d’agneau, bouillon aux sept légumes.",
+      "ingredients": [
+        "Semoule",
+        "Merguez",
+        "Poulet",
+        "Agneau",
+        "Carotte",
+        "Courgette",
+        "Pois chiches"
+      ],
+      "priceCents": 12000,
+      "image": "assets/dishes/couscous_royal.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": true
+    },
+    {
+      "id": "couscous-legumes",
+      "restaurantId": "riad",
+      "name": "Couscous aux sept légumes",
+      "category": "plat",
+      "description": "La version végétarienne : légumes de saison, tfaya d’oignons aux raisins secs.",
+      "ingredients": [
+        "Semoule",
+        "Carotte",
+        "Navet",
+        "Courgette",
+        "Potiron",
+        "Pois chiches",
+        "Raisins secs"
+      ],
+      "priceCents": 7500,
+      "image": "assets/dishes/couscous_legumes.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "pastilla",
+      "restaurantId": "riad",
+      "name": "Pastilla au poulet",
+      "category": "plat",
+      "description": "Feuilletée, sucrée-salée : poulet effiloché, amandes, œufs et cannelle, saupoudrée de sucre glace.",
+      "ingredients": [
+        "Feuille de brick",
+        "Poulet",
+        "Amandes",
+        "Œuf",
+        "Cannelle",
+        "Sucre glace"
+      ],
+      "priceCents": 9000,
+      "image": "assets/dishes/pastilla.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": false
+    },
+    {
+      "id": "tajine-kefta",
+      "restaurantId": "riad",
+      "name": "Tajine kefta aux œufs",
+      "category": "plat",
+      "description": "Boulettes de bœuf au cumin dans une sauce tomate, œufs cuits au four dans le tajine.",
+      "ingredients": [
+        "Bœuf haché",
+        "Tomate",
+        "Œufs",
+        "Cumin",
+        "Coriandre",
+        "Piment"
+      ],
+      "priceCents": 7000,
+      "image": "assets/dishes/tajine_kefta.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": true
+    },
+    {
+      "id": "cornes-gazelle",
+      "restaurantId": "riad",
+      "name": "Cornes de gazelle",
+      "category": "dessert",
+      "description": "Quatre croissants de pâte fine fourrés à la pâte d’amande et à la fleur d’oranger.",
+      "ingredients": [
+        "Amandes",
+        "Fleur d’oranger",
+        "Farine",
+        "Beurre"
+      ],
+      "priceCents": 3500,
+      "image": "assets/dishes/cornes_gazelle.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "chebakia",
+      "restaurantId": "andalous",
+      "name": "Chebakia",
+      "category": "dessert",
+      "description": "Fleurs de pâte au sésame, frites puis trempées dans le miel parfumé à l’anis.",
+      "ingredients": [
+        "Farine",
+        "Sésame",
+        "Miel",
+        "Anis",
+        "Safran"
+      ],
+      "priceCents": 3000,
+      "image": "assets/dishes/chebakia.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "msemen",
+      "restaurantId": "andalous",
+      "name": "Msemen au miel",
+      "category": "dessert",
+      "description": "Crêpes feuilletées dorées à la poêle, beurre fondu et miel de thym.",
+      "ingredients": [
+        "Farine",
+        "Semoule fine",
+        "Beurre",
+        "Miel"
+      ],
+      "priceCents": 2000,
+      "image": "assets/dishes/msemen.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "oranges-cannelle",
+      "restaurantId": "riad",
+      "name": "Oranges à la cannelle",
+      "category": "dessert",
+      "description": "Rondelles d’oranges, cannelle et eau de fleur d’oranger. Frais et léger.",
+      "ingredients": [
+        "Orange",
+        "Cannelle",
+        "Fleur d’oranger",
+        "Menthe"
+      ],
+      "priceCents": 2500,
+      "image": "assets/dishes/oranges_cannelle.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "the-menthe",
+      "restaurantId": "riad",
+      "name": "Thé à la menthe",
+      "category": "boisson",
+      "description": "Thé vert gunpowder et menthe fraîche, servi sucré. 50 cl.",
+      "ingredients": [
+        "Thé vert",
+        "Menthe fraîche",
+        "Sucre"
+      ],
+      "priceCents": 2000,
+      "image": "assets/dishes/the_menthe.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "jus-orange",
+      "restaurantId": "riad",
+      "name": "Jus d’orange pressé",
+      "category": "boisson",
+      "description": "Pressé à la commande. 33 cl.",
+      "ingredients": [
+        "Orange"
+      ],
+      "priceCents": 2000,
+      "image": "assets/dishes/jus_orange.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "jus-avocat",
+      "restaurantId": "riad",
+      "name": "Jus d’avocat",
+      "category": "boisson",
+      "description": "Avocat, lait et une touche de miel, mixés minute. 33 cl.",
+      "ingredients": [
+        "Avocat",
+        "Lait",
+        "Miel"
+      ],
+      "priceCents": 3000,
+      "image": "assets/dishes/jus_avocat.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "beyrouth-houmous",
+      "restaurantId": "beyrouth",
+      "name": "Houmous",
+      "category": "entree",
+      "description": "Pois chiches écrasés au tahini, citron et huile d’olive, servi avec du pain pita.",
+      "ingredients": [
+        "Pois chiches",
+        "Tahini",
+        "Citron",
+        "Ail",
+        "Huile d’olive",
+        "Pain pita"
+      ],
+      "priceCents": 3500,
+      "image": "assets/dishes/houmous.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "beyrouth-taboule",
+      "restaurantId": "beyrouth",
+      "name": "Taboulé libanais",
+      "category": "entree",
+      "description": "Beaucoup de persil, un peu de boulgour : tomate, menthe, citron et huile d’olive.",
+      "ingredients": [
+        "Persil",
+        "Boulgour",
+        "Tomate",
+        "Menthe",
+        "Citron"
+      ],
+      "priceCents": 3500,
+      "image": "assets/dishes/taboule.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "beyrouth-falafel",
+      "restaurantId": "beyrouth",
+      "name": "Falafels (6)",
+      "category": "entree",
+      "description": "Croquettes de pois chiches et de fèves aux herbes, sauce tahini.",
+      "ingredients": [
+        "Pois chiches",
+        "Fèves",
+        "Coriandre",
+        "Cumin",
+        "Tahini"
+      ],
+      "priceCents": 4000,
+      "image": "assets/dishes/falafel.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "beyrouth-fattouche",
+      "restaurantId": "beyrouth",
+      "name": "Fattouche",
+      "category": "entree",
+      "description": "Salade croquante, pain pita grillé, radis, sumac et mélasse de grenade.",
+      "ingredients": [
+        "Laitue",
+        "Tomate",
+        "Radis",
+        "Pain pita",
+        "Sumac",
+        "Grenade"
+      ],
+      "priceCents": 4000,
+      "image": "assets/dishes/fattouche.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "beyrouth-chawarma",
+      "restaurantId": "beyrouth",
+      "name": "Assiette chawarma poulet",
+      "category": "plat",
+      "description": "Poulet mariné aux sept épices, toum à l’ail, pickles et riz vermicelle.",
+      "ingredients": [
+        "Poulet",
+        "Sept épices",
+        "Ail",
+        "Pickles",
+        "Riz"
+      ],
+      "priceCents": 7500,
+      "image": "assets/dishes/chawarma.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": false
+    },
+    {
+      "id": "beyrouth-manakish",
+      "restaurantId": "beyrouth",
+      "name": "Manakish zaatar",
+      "category": "plat",
+      "description": "Galette cuite au four, zaatar et huile d’olive, tomate et menthe fraîche.",
+      "ingredients": [
+        "Farine",
+        "Zaatar",
+        "Sésame",
+        "Huile d’olive",
+        "Tomate",
+        "Menthe"
+      ],
+      "priceCents": 4500,
+      "image": "assets/dishes/manakish.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "anatolia-mercimek",
+      "restaurantId": "anatolia",
+      "name": "Soupe de lentilles corail",
+      "category": "entree",
+      "description": "Mercimek çorbası : lentilles corail, cumin, citron et piment d’Alep.",
+      "ingredients": [
+        "Lentilles corail",
+        "Oignon",
+        "Cumin",
+        "Citron",
+        "Piment d’Alep"
+      ],
+      "priceCents": 3000,
+      "image": "assets/dishes/mercimek.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "anatolia-lahmacun",
+      "restaurantId": "anatolia",
+      "name": "Lahmacun",
+      "category": "plat",
+      "description": "Galette fine au bœuf haché, tomate, persil et oignon, à rouler avec du citron.",
+      "ingredients": [
+        "Farine",
+        "Bœuf haché",
+        "Tomate",
+        "Persil",
+        "Oignon",
+        "Citron"
+      ],
+      "priceCents": 4000,
+      "image": "assets/dishes/lahmacun.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": false
+    },
+    {
+      "id": "anatolia-pide",
+      "restaurantId": "anatolia",
+      "name": "Pide fromage et sucuk",
+      "category": "plat",
+      "description": "Pain en barque cuit au four, fromage kaşar fondu et saucisse épicée sucuk.",
+      "ingredients": [
+        "Farine",
+        "Fromage kaşar",
+        "Sucuk",
+        "Œuf",
+        "Poivron"
+      ],
+      "priceCents": 6500,
+      "image": "assets/dishes/pide.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": true
+    },
+    {
+      "id": "anatolia-adana-kebab",
+      "restaurantId": "anatolia",
+      "name": "Adana kebab",
+      "category": "plat",
+      "description": "Brochette d’agneau haché au piment, grillée au charbon, boulgour et salade de berger.",
+      "ingredients": [
+        "Agneau",
+        "Piment",
+        "Boulgour",
+        "Tomate",
+        "Oignon",
+        "Persil"
+      ],
+      "priceCents": 9000,
+      "image": "assets/dishes/adana_kebab.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": true
+    },
+    {
+      "id": "anatolia-baklava",
+      "restaurantId": "anatolia",
+      "name": "Baklava à la pistache",
+      "category": "dessert",
+      "description": "Pâte filo, pistaches et sirop léger. Quatre pièces.",
+      "ingredients": [
+        "Pâte filo",
+        "Pistaches",
+        "Beurre",
+        "Sirop"
+      ],
+      "priceCents": 3500,
+      "image": "assets/dishes/baklava.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "anatolia-ayran",
+      "restaurantId": "anatolia",
+      "name": "Ayran",
+      "category": "boisson",
+      "description": "Yaourt battu, eau et une pincée de sel. 30 cl.",
+      "ingredients": [
+        "Yaourt",
+        "Eau",
+        "Sel"
+      ],
+      "priceCents": 1500,
+      "image": "assets/dishes/ayran.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "sfax-mechouia",
+      "restaurantId": "sfax",
+      "name": "Salade méchouia",
+      "category": "entree",
+      "description": "Poivrons rouges grillés au feu, ail, carvi et huile d’olive. Servie tiède.",
+      "ingredients": [
+        "Poivron rouge",
+        "Ail",
+        "Carvi",
+        "Huile d’olive",
+        "Piment"
+      ],
+      "priceCents": 3000,
+      "image": "assets/dishes/mechouia.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": true
+    },
+    {
+      "id": "sfax-lablabi",
+      "restaurantId": "sfax",
+      "name": "Lablabi",
+      "category": "plat",
+      "description": "Pois chiches mijotés au cumin et à l’ail, harissa et citron servis à part.",
+      "ingredients": [
+        "Pois chiches",
+        "Cumin",
+        "Ail",
+        "Harissa",
+        "Citron"
+      ],
+      "priceCents": 3500,
+      "image": "assets/dishes/lablabi.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": true
+    },
+    {
+      "id": "sfax-makroud",
+      "restaurantId": "sfax",
+      "name": "Makroud aux dattes (3)",
+      "category": "dessert",
+      "description": "Losanges de semoule fourrés aux dattes, frits puis trempés dans le miel.",
+      "ingredients": [
+        "Semoule",
+        "Dattes",
+        "Miel",
+        "Fleur d’oranger"
+      ],
+      "priceCents": 2000,
+      "image": "assets/dishes/makroud.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "andalous-sfenj",
+      "restaurantId": "andalous",
+      "name": "Sfenj sucrés (3)",
+      "category": "dessert",
+      "description": "Beignets en anneau, croustillants dehors et moelleux dedans.",
+      "ingredients": [
+        "Farine",
+        "Levure",
+        "Sucre"
+      ],
+      "priceCents": 1500,
+      "image": "assets/dishes/sfenj.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "andalous-ghriba",
+      "restaurantId": "andalous",
+      "name": "Ghriba aux amandes (4)",
+      "category": "dessert",
+      "description": "Biscuits craquelés à l’amande et au citron, fondants à cœur.",
+      "ingredients": [
+        "Amandes",
+        "Sucre glace",
+        "Œuf",
+        "Citron"
+      ],
+      "priceCents": 2500,
+      "image": "assets/dishes/ghriba.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "andalous-basbousa",
+      "restaurantId": "andalous",
+      "name": "Basboussa (2 parts)",
+      "category": "dessert",
+      "description": "Gâteau de semoule à la noix de coco, imbibé de sirop à la fleur d’oranger.",
+      "ingredients": [
+        "Semoule",
+        "Noix de coco",
+        "Yaourt",
+        "Sirop"
+      ],
+      "priceCents": 2500,
+      "image": "assets/dishes/basbousa.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "andalous-the-theiere",
+      "restaurantId": "andalous",
+      "name": "Thé à la menthe (théière)",
+      "category": "boisson",
+      "description": "Théière de 60 cl, menthe fraîche et thé vert gunpowder, à partager.",
+      "ingredients": [
+        "Thé vert",
+        "Menthe fraîche",
+        "Sucre"
+      ],
+      "priceCents": 3000,
+      "image": "assets/dishes/the_menthe.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "kalimera-tzatziki",
+      "restaurantId": "kalimera",
+      "name": "Tzatziki",
+      "category": "entree",
+      "description": "Yaourt grec, concombre râpé, ail et aneth, filet d’huile d’olive.",
+      "ingredients": [
+        "Yaourt grec",
+        "Concombre",
+        "Ail",
+        "Aneth",
+        "Huile d’olive"
+      ],
+      "priceCents": 3500,
+      "image": "assets/dishes/tzatziki.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "kalimera-spanakopita",
+      "restaurantId": "kalimera",
+      "name": "Spanakopita",
+      "category": "entree",
+      "description": "Feuilleté aux épinards et à la feta, aneth et oignon nouveau.",
+      "ingredients": [
+        "Pâte filo",
+        "Épinards",
+        "Feta",
+        "Aneth",
+        "Oignon nouveau"
+      ],
+      "priceCents": 4500,
+      "image": "assets/dishes/spanakopita.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "kalimera-salade-grecque",
+      "restaurantId": "kalimera",
+      "name": "Salade grecque",
+      "category": "entree",
+      "description": "Tomate, concombre, oignon rouge, olives de Kalamata et bloc de feta à l’origan.",
+      "ingredients": [
+        "Tomate",
+        "Concombre",
+        "Oignon rouge",
+        "Olives",
+        "Feta",
+        "Origan"
+      ],
+      "priceCents": 5500,
+      "image": "assets/dishes/salade_grecque.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "kalimera-souvlaki",
+      "restaurantId": "kalimera",
+      "name": "Souvlaki de poulet",
+      "category": "plat",
+      "description": "Brochettes marinées au citron et à l’origan, pita, tzatziki et frites.",
+      "ingredients": [
+        "Poulet",
+        "Citron",
+        "Origan",
+        "Pain pita",
+        "Tzatziki"
+      ],
+      "priceCents": 8000,
+      "image": "assets/dishes/souvlaki.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": false
+    },
+    {
+      "id": "kalimera-moussaka",
+      "restaurantId": "kalimera",
+      "name": "Moussaka",
+      "category": "plat",
+      "description": "Aubergines, bœuf à la cannelle et béchamel gratinée, comme à Athènes.",
+      "ingredients": [
+        "Aubergine",
+        "Bœuf",
+        "Tomate",
+        "Cannelle",
+        "Béchamel"
+      ],
+      "priceCents": 9000,
+      "image": "assets/dishes/moussaka.jpg",
+      "available": true,
+      "vegetarian": false,
+      "spicy": false
+    },
+    {
+      "id": "kalimera-loukoumades",
+      "restaurantId": "kalimera",
+      "name": "Loukoumades",
+      "category": "dessert",
+      "description": "Beignets au miel de thym, cannelle et noix concassées.",
+      "ingredients": [
+        "Farine",
+        "Miel de thym",
+        "Cannelle",
+        "Noix"
+      ],
+      "priceCents": 3500,
+      "image": "assets/dishes/loukoumades.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "atlas-soupe-lentilles",
+      "restaurantId": "atlas",
+      "name": "Soupe de lentilles au cumin",
+      "category": "entree",
+      "description": "Lentilles vertes, carotte et céleri, cumin et citron. Servie avec du pain.",
+      "ingredients": [
+        "Lentilles",
+        "Carotte",
+        "Céleri",
+        "Cumin",
+        "Citron"
+      ],
+      "priceCents": 3000,
+      "image": "assets/dishes/soupe_lentilles.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "atlas-salade-pois-chiches",
+      "restaurantId": "atlas",
+      "name": "Salade de pois chiches",
+      "category": "entree",
+      "description": "Pois chiches, concombre, oignon rouge, persil, citron et sumac.",
+      "ingredients": [
+        "Pois chiches",
+        "Concombre",
+        "Oignon rouge",
+        "Persil",
+        "Sumac"
+      ],
+      "priceCents": 4000,
+      "image": "assets/dishes/salade_pois_chiches.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "atlas-shakshuka",
+      "restaurantId": "atlas",
+      "name": "Chakchouka",
+      "category": "plat",
+      "description": "Œufs pochés dans une sauce tomate et poivrons au cumin, pain grillé.",
+      "ingredients": [
+        "Œufs",
+        "Tomate",
+        "Poivron",
+        "Cumin",
+        "Pain"
+      ],
+      "priceCents": 5500,
+      "image": "assets/dishes/shakshuka.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": true
+    },
+    {
+      "id": "atlas-bowl-mediterraneen",
+      "restaurantId": "atlas",
+      "name": "Bowl méditerranéen",
+      "category": "plat",
+      "description": "Boulgour, houmous, falafels, légumes rôtis, chou rouge et sauce tahini.",
+      "ingredients": [
+        "Boulgour",
+        "Houmous",
+        "Falafels",
+        "Courgette",
+        "Chou rouge",
+        "Tahini"
+      ],
+      "priceCents": 7500,
+      "image": "assets/dishes/bowl_mediterraneen.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    },
+    {
+      "id": "atlas-limonade-menthe",
+      "restaurantId": "atlas",
+      "name": "Limonade menthe-gingembre",
+      "category": "boisson",
+      "description": "Citron pressé, menthe fraîche et gingembre, peu sucrée. 33 cl.",
+      "ingredients": [
+        "Citron",
+        "Menthe",
+        "Gingembre"
+      ],
+      "priceCents": 2500,
+      "image": "assets/dishes/limonade_menthe.jpg",
+      "available": true,
+      "vegetarian": true,
+      "spicy": false
+    }
+  ],
+  "reviews": [
+    {
+      "id": "seed-0",
+      "dishId": "tajine-agneau",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "La viande se défait à la fourchette, les pruneaux sont parfaits.",
+      "date": "2026-12-17T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-1",
+      "dishId": "tajine-agneau",
+      "userId": "seed-Omar",
+      "userName": "Omar",
+      "rating": 5,
+      "comment": "Généreux et bien chaud à l’arrivée.",
+      "date": "2026-12-13T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-2",
+      "dishId": "tajine-agneau",
+      "userId": "seed-Nadia",
+      "userName": "Nadia",
+      "rating": 4,
+      "comment": "Très bon, un peu sucré à mon goût.",
+      "date": "2026-12-07T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-3",
+      "dishId": "couscous-royal",
+      "userId": "seed-Reda",
+      "userName": "Reda",
+      "rating": 5,
+      "comment": "La semoule est légère, le bouillon a du goût. On recommande.",
+      "date": "2026-12-16T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-4",
+      "dishId": "couscous-royal",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 4,
+      "comment": "Merguez excellentes, portion énorme.",
+      "date": "2026-12-10T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-5",
+      "dishId": "pastilla",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 5,
+      "comment": "Croustillante même après la livraison. Bravo.",
+      "date": "2026-12-18T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-6",
+      "dishId": "pastilla",
+      "userId": "seed-Ghita",
+      "userName": "Ghita",
+      "rating": 5,
+      "comment": "Le sucré-salé est très bien dosé.",
+      "date": "2026-12-04T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-7",
+      "dishId": "tajine-poulet",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 4,
+      "comment": "Le citron confit fait toute la différence.",
+      "date": "2026-12-14T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-8",
+      "dishId": "tajine-poulet",
+      "userId": "seed-Amel",
+      "userName": "Amel",
+      "rating": 5,
+      "comment": "Comme chez ma grand-mère.",
+      "date": "2026-11-29T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-9",
+      "dishId": "tajine-kefta",
+      "userId": "seed-Ilyas",
+      "userName": "Ilyas",
+      "rating": 4,
+      "comment": "Bien relevé, les œufs sont coulants.",
+      "date": "2026-12-15T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-10",
+      "dishId": "couscous-legumes",
+      "userId": "seed-Zineb",
+      "userName": "Zineb",
+      "rating": 4,
+      "comment": "Parfait pour les végétariens, la tfaya est top.",
+      "date": "2026-12-11T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-11",
+      "dishId": "harira",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 5,
+      "comment": "Réconfortante, épaisse comme il faut.",
+      "date": "2026-12-17T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-12",
+      "dishId": "harira",
+      "userId": "seed-Imane",
+      "userName": "Imane",
+      "rating": 4,
+      "comment": "Bonne soupe, j’aurais aimé un peu plus de coriandre.",
+      "date": "2026-12-08T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-13",
+      "dishId": "salade-marocaine",
+      "userId": "seed-Anas",
+      "userName": "Anas",
+      "rating": 4,
+      "comment": "Fraîche et bien assaisonnée.",
+      "date": "2026-12-12T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-14",
+      "dishId": "zaalouk",
+      "userId": "seed-Sara",
+      "userName": "Sara",
+      "rating": 5,
+      "comment": "Le goût fumé est incroyable.",
+      "date": "2026-12-16T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-15",
+      "dishId": "briouates",
+      "userId": "seed-Reda",
+      "userName": "Reda",
+      "rating": 4,
+      "comment": "Croustillantes, la menthe apporte de la fraîcheur.",
+      "date": "2026-12-09T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-16",
+      "dishId": "cornes-gazelle",
+      "userId": "seed-Nadia",
+      "userName": "Nadia",
+      "rating": 5,
+      "comment": "Fondantes, pas trop sucrées.",
+      "date": "2026-12-15T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-17",
+      "dishId": "chebakia",
+      "userId": "seed-Omar",
+      "userName": "Omar",
+      "rating": 4,
+      "comment": "Très bonnes avec le thé.",
+      "date": "2026-12-06T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-18",
+      "dishId": "msemen",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "Le miel de thym, quel bonheur.",
+      "date": "2026-12-13T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-19",
+      "dishId": "oranges-cannelle",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 4,
+      "comment": "Simple et frais après un tajine.",
+      "date": "2026-12-10T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-20",
+      "dishId": "the-menthe",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 5,
+      "comment": "Bien mentholé, comme il faut.",
+      "date": "2026-12-18T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-21",
+      "dishId": "the-menthe",
+      "userId": "seed-Ghita",
+      "userName": "Ghita",
+      "rating": 4,
+      "comment": "Un peu trop sucré pour moi.",
+      "date": "2026-12-05T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-22",
+      "dishId": "jus-orange",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 4,
+      "comment": "Vraiment pressé, ça se sent.",
+      "date": "2026-12-14T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-23",
+      "dishId": "jus-avocat",
+      "userId": "seed-Amel",
+      "userName": "Amel",
+      "rating": 5,
+      "comment": "Onctueux, une découverte.",
+      "date": "2026-12-17T08:08:35.780812",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-0",
+      "dishId": "beyrouth-houmous",
+      "userId": "seed-Nadia",
+      "userName": "Nadia",
+      "rating": 5,
+      "comment": "On sent que tout est fait maison.",
+      "date": "2026-12-04T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-1",
+      "dishId": "beyrouth-houmous",
+      "userId": "seed-Ilyas",
+      "userName": "Ilyas",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-01T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-2",
+      "dishId": "beyrouth-houmous",
+      "userId": "seed-Adam",
+      "userName": "Adam",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-11-28T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-3",
+      "dishId": "beyrouth-houmous",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-11-25T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-4",
+      "dishId": "beyrouth-taboule",
+      "userId": "seed-Adam",
+      "userName": "Adam",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-12-14T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-5",
+      "dishId": "beyrouth-taboule",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-12-11T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-6",
+      "dishId": "beyrouth-falafel",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-12-05T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-7",
+      "dishId": "beyrouth-falafel",
+      "userId": "seed-Mehdi",
+      "userName": "Mehdi",
+      "rating": 5,
+      "comment": "On sent que tout est fait maison.",
+      "date": "2026-12-02T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-8",
+      "dishId": "beyrouth-falafel",
+      "userId": "seed-Reda",
+      "userName": "Reda",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-11-29T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-9",
+      "dishId": "beyrouth-fattouche",
+      "userId": "seed-Omar",
+      "userName": "Omar",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-11T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-10",
+      "dishId": "beyrouth-fattouche",
+      "userId": "seed-Amel",
+      "userName": "Amel",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-12-08T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-11",
+      "dishId": "beyrouth-fattouche",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-12-05T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-12",
+      "dishId": "beyrouth-fattouche",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 5,
+      "comment": "On sent que tout est fait maison.",
+      "date": "2026-12-02T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-13",
+      "dishId": "beyrouth-fattouche",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-11-29T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-14",
+      "dishId": "beyrouth-chawarma",
+      "userId": "seed-Amel",
+      "userName": "Amel",
+      "rating": 5,
+      "comment": "Copieux et arrivé encore bien chaud.",
+      "date": "2026-12-10T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-15",
+      "dishId": "beyrouth-chawarma",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-07T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-16",
+      "dishId": "beyrouth-manakish",
+      "userId": "seed-Nadia",
+      "userName": "Nadia",
+      "rating": 5,
+      "comment": "Généreux, on a fini l’assiette à deux.",
+      "date": "2026-12-16T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-17",
+      "dishId": "beyrouth-manakish",
+      "userId": "seed-Ilyas",
+      "userName": "Ilyas",
+      "rating": 4,
+      "comment": "Très bon, un peu trop salé pour moi.",
+      "date": "2026-12-13T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-18",
+      "dishId": "beyrouth-manakish",
+      "userId": "seed-Adam",
+      "userName": "Adam",
+      "rating": 5,
+      "comment": "Copieux et arrivé encore bien chaud.",
+      "date": "2026-12-10T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-19",
+      "dishId": "beyrouth-manakish",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-07T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-20",
+      "dishId": "anatolia-mercimek",
+      "userId": "seed-Amel",
+      "userName": "Amel",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-11-28T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-21",
+      "dishId": "anatolia-mercimek",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-11-25T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-22",
+      "dishId": "anatolia-lahmacun",
+      "userId": "seed-Adam",
+      "userName": "Adam",
+      "rating": 5,
+      "comment": "Généreux, on a fini l’assiette à deux.",
+      "date": "2026-11-26T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-23",
+      "dishId": "anatolia-lahmacun",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 4,
+      "comment": "Très bon, un peu trop salé pour moi.",
+      "date": "2026-12-17T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-24",
+      "dishId": "anatolia-lahmacun",
+      "userId": "seed-Imane",
+      "userName": "Imane",
+      "rating": 5,
+      "comment": "Copieux et arrivé encore bien chaud.",
+      "date": "2026-12-14T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-25",
+      "dishId": "anatolia-lahmacun",
+      "userId": "seed-Omar",
+      "userName": "Omar",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-11T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-26",
+      "dishId": "anatolia-pide",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 4,
+      "comment": "Très bon, un peu trop salé pour moi.",
+      "date": "2026-12-07T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-27",
+      "dishId": "anatolia-pide",
+      "userId": "seed-Imane",
+      "userName": "Imane",
+      "rating": 5,
+      "comment": "Copieux et arrivé encore bien chaud.",
+      "date": "2026-12-04T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-28",
+      "dishId": "anatolia-pide",
+      "userId": "seed-Omar",
+      "userName": "Omar",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-01T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-29",
+      "dishId": "anatolia-pide",
+      "userId": "seed-Amel",
+      "userName": "Amel",
+      "rating": 5,
+      "comment": "Généreux, on a fini l’assiette à deux.",
+      "date": "2026-11-28T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-30",
+      "dishId": "anatolia-pide",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 4,
+      "comment": "Très bon, un peu trop salé pour moi.",
+      "date": "2026-11-25T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-31",
+      "dishId": "anatolia-adana-kebab",
+      "userId": "seed-Ghita",
+      "userName": "Ghita",
+      "rating": 5,
+      "comment": "Copieux et arrivé encore bien chaud.",
+      "date": "2026-12-06T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-32",
+      "dishId": "anatolia-adana-kebab",
+      "userId": "seed-Anas",
+      "userName": "Anas",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-33",
+      "dishId": "anatolia-baklava",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-15T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-34",
+      "dishId": "anatolia-baklava",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 5,
+      "comment": "Pas trop sucré, juste ce qu’il faut.",
+      "date": "2026-12-12T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-35",
+      "dishId": "anatolia-baklava",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 4,
+      "comment": "Parfait avec un thé.",
+      "date": "2026-12-09T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-36",
+      "dishId": "anatolia-baklava",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "Fondant, on en reprendra.",
+      "date": "2026-12-06T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-37",
+      "dishId": "anatolia-baklava",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-38",
+      "dishId": "anatolia-ayran",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "Bien frais à l’arrivée.",
+      "date": "2026-12-12T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-39",
+      "dishId": "anatolia-ayran",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 4,
+      "comment": "Rafraîchissant.",
+      "date": "2026-12-09T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-40",
+      "dishId": "anatolia-ayran",
+      "userId": "seed-Mehdi",
+      "userName": "Mehdi",
+      "rating": 5,
+      "comment": "Bien frais à l’arrivée.",
+      "date": "2026-12-06T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-41",
+      "dishId": "anatolia-ayran",
+      "userId": "seed-Reda",
+      "userName": "Reda",
+      "rating": 4,
+      "comment": "Rafraîchissant.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-42",
+      "dishId": "sfax-mechouia",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-43",
+      "dishId": "sfax-mechouia",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-11-30T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-44",
+      "dishId": "sfax-mechouia",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-11-27T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-45",
+      "dishId": "sfax-mechouia",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "On sent que tout est fait maison.",
+      "date": "2026-12-18T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-46",
+      "dishId": "sfax-mechouia",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-15T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-47",
+      "dishId": "sfax-lablabi",
+      "userId": "seed-Sara",
+      "userName": "Sara",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-13T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-48",
+      "dishId": "sfax-lablabi",
+      "userId": "seed-Ghita",
+      "userName": "Ghita",
+      "rating": 5,
+      "comment": "Généreux, on a fini l’assiette à deux.",
+      "date": "2026-12-10T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-49",
+      "dishId": "sfax-lablabi",
+      "userId": "seed-Anas",
+      "userName": "Anas",
+      "rating": 4,
+      "comment": "Très bon, un peu trop salé pour moi.",
+      "date": "2026-12-07T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-50",
+      "dishId": "sfax-makroud",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-51",
+      "dishId": "sfax-makroud",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 5,
+      "comment": "Pas trop sucré, juste ce qu’il faut.",
+      "date": "2026-11-30T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-52",
+      "dishId": "sfax-makroud",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 4,
+      "comment": "Parfait avec un thé.",
+      "date": "2026-11-27T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-53",
+      "dishId": "sfax-makroud",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "Fondant, on en reprendra.",
+      "date": "2026-12-18T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-54",
+      "dishId": "sfax-makroud",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-15T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-55",
+      "dishId": "andalous-sfenj",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-15T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-56",
+      "dishId": "andalous-sfenj",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 5,
+      "comment": "Pas trop sucré, juste ce qu’il faut.",
+      "date": "2026-12-12T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-57",
+      "dishId": "andalous-sfenj",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 4,
+      "comment": "Parfait avec un thé.",
+      "date": "2026-12-09T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-58",
+      "dishId": "andalous-sfenj",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "Fondant, on en reprendra.",
+      "date": "2026-12-06T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-59",
+      "dishId": "andalous-sfenj",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-60",
+      "dishId": "andalous-ghriba",
+      "userId": "seed-Zineb",
+      "userName": "Zineb",
+      "rating": 5,
+      "comment": "Fondant, on en reprendra.",
+      "date": "2026-12-08T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-61",
+      "dishId": "andalous-ghriba",
+      "userId": "seed-Sara",
+      "userName": "Sara",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-05T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-62",
+      "dishId": "andalous-ghriba",
+      "userId": "seed-Ghita",
+      "userName": "Ghita",
+      "rating": 5,
+      "comment": "Pas trop sucré, juste ce qu’il faut.",
+      "date": "2026-12-02T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-63",
+      "dishId": "andalous-ghriba",
+      "userId": "seed-Anas",
+      "userName": "Anas",
+      "rating": 4,
+      "comment": "Parfait avec un thé.",
+      "date": "2026-11-29T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-64",
+      "dishId": "andalous-basbousa",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 4,
+      "comment": "Parfait avec un thé.",
+      "date": "2026-12-13T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-65",
+      "dishId": "andalous-basbousa",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "Fondant, on en reprendra.",
+      "date": "2026-12-10T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-66",
+      "dishId": "andalous-basbousa",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-07T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-67",
+      "dishId": "andalous-the-theiere",
+      "userId": "seed-Anas",
+      "userName": "Anas",
+      "rating": 4,
+      "comment": "Rafraîchissant.",
+      "date": "2026-12-17T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-68",
+      "dishId": "andalous-the-theiere",
+      "userId": "seed-Nadia",
+      "userName": "Nadia",
+      "rating": 5,
+      "comment": "Bien frais à l’arrivée.",
+      "date": "2026-12-14T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-69",
+      "dishId": "andalous-the-theiere",
+      "userId": "seed-Ilyas",
+      "userName": "Ilyas",
+      "rating": 4,
+      "comment": "Rafraîchissant.",
+      "date": "2026-12-11T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-70",
+      "dishId": "kalimera-tzatziki",
+      "userId": "seed-Nadia",
+      "userName": "Nadia",
+      "rating": 5,
+      "comment": "On sent que tout est fait maison.",
+      "date": "2026-12-16T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-71",
+      "dishId": "kalimera-tzatziki",
+      "userId": "seed-Ilyas",
+      "userName": "Ilyas",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-13T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-72",
+      "dishId": "kalimera-tzatziki",
+      "userId": "seed-Adam",
+      "userName": "Adam",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-12-10T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-73",
+      "dishId": "kalimera-tzatziki",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-12-07T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-74",
+      "dishId": "kalimera-spanakopita",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-12-05T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-75",
+      "dishId": "kalimera-spanakopita",
+      "userId": "seed-Mehdi",
+      "userName": "Mehdi",
+      "rating": 5,
+      "comment": "On sent que tout est fait maison.",
+      "date": "2026-12-02T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-76",
+      "dishId": "kalimera-spanakopita",
+      "userId": "seed-Reda",
+      "userName": "Reda",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-11-29T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-77",
+      "dishId": "kalimera-salade-grecque",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-15T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-78",
+      "dishId": "kalimera-salade-grecque",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-12-12T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-79",
+      "dishId": "kalimera-salade-grecque",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-12-09T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-80",
+      "dishId": "kalimera-salade-grecque",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "On sent que tout est fait maison.",
+      "date": "2026-12-06T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-81",
+      "dishId": "kalimera-salade-grecque",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-82",
+      "dishId": "kalimera-souvlaki",
+      "userId": "seed-Leïla",
+      "userName": "Leïla",
+      "rating": 5,
+      "comment": "Copieux et arrivé encore bien chaud.",
+      "date": "2026-12-14T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-83",
+      "dishId": "kalimera-souvlaki",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-11T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-84",
+      "dishId": "kalimera-moussaka",
+      "userId": "seed-Zineb",
+      "userName": "Zineb",
+      "rating": 5,
+      "comment": "Copieux et arrivé encore bien chaud.",
+      "date": "2026-12-02T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-85",
+      "dishId": "kalimera-moussaka",
+      "userId": "seed-Sara",
+      "userName": "Sara",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-11-29T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-86",
+      "dishId": "kalimera-loukoumades",
+      "userId": "seed-Yanis",
+      "userName": "Yanis",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-12-07T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-87",
+      "dishId": "kalimera-loukoumades",
+      "userId": "seed-Kenza",
+      "userName": "Kenza",
+      "rating": 5,
+      "comment": "Pas trop sucré, juste ce qu’il faut.",
+      "date": "2026-12-04T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-88",
+      "dishId": "kalimera-loukoumades",
+      "userId": "seed-Hamza",
+      "userName": "Hamza",
+      "rating": 4,
+      "comment": "Parfait avec un thé.",
+      "date": "2026-12-01T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-89",
+      "dishId": "kalimera-loukoumades",
+      "userId": "seed-Mehdi",
+      "userName": "Mehdi",
+      "rating": 5,
+      "comment": "Fondant, on en reprendra.",
+      "date": "2026-11-28T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-90",
+      "dishId": "kalimera-loukoumades",
+      "userId": "seed-Reda",
+      "userName": "Reda",
+      "rating": 3,
+      "comment": "Un peu trop de sirop à mon goût.",
+      "date": "2026-11-25T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-91",
+      "dishId": "atlas-soupe-lentilles",
+      "userId": "seed-Nadia",
+      "userName": "Nadia",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-12-10T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-92",
+      "dishId": "atlas-soupe-lentilles",
+      "userId": "seed-Ilyas",
+      "userName": "Ilyas",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-12-07T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-93",
+      "dishId": "atlas-salade-pois-chiches",
+      "userId": "seed-Ilyas",
+      "userName": "Ilyas",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-15T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-94",
+      "dishId": "atlas-salade-pois-chiches",
+      "userId": "seed-Adam",
+      "userName": "Adam",
+      "rating": 5,
+      "comment": "Frais et plein de goût.",
+      "date": "2026-12-12T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-95",
+      "dishId": "atlas-salade-pois-chiches",
+      "userId": "seed-Sofiane",
+      "userName": "Sofiane",
+      "rating": 4,
+      "comment": "Parfait pour commencer, bien assaisonné.",
+      "date": "2026-12-09T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-96",
+      "dishId": "atlas-salade-pois-chiches",
+      "userId": "seed-Imane",
+      "userName": "Imane",
+      "rating": 5,
+      "comment": "On sent que tout est fait maison.",
+      "date": "2026-12-06T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-97",
+      "dishId": "atlas-salade-pois-chiches",
+      "userId": "seed-Omar",
+      "userName": "Omar",
+      "rating": 3,
+      "comment": "Bon, mais la portion est un peu petite.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-98",
+      "dishId": "atlas-shakshuka",
+      "userId": "seed-Zineb",
+      "userName": "Zineb",
+      "rating": 5,
+      "comment": "Généreux, on a fini l’assiette à deux.",
+      "date": "2026-11-26T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-99",
+      "dishId": "atlas-shakshuka",
+      "userId": "seed-Sara",
+      "userName": "Sara",
+      "rating": 4,
+      "comment": "Très bon, un peu trop salé pour moi.",
+      "date": "2026-12-17T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-100",
+      "dishId": "atlas-shakshuka",
+      "userId": "seed-Ghita",
+      "userName": "Ghita",
+      "rating": 5,
+      "comment": "Copieux et arrivé encore bien chaud.",
+      "date": "2026-12-14T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-101",
+      "dishId": "atlas-shakshuka",
+      "userId": "seed-Anas",
+      "userName": "Anas",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-11T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-102",
+      "dishId": "atlas-bowl-mediterraneen",
+      "userId": "seed-Reda",
+      "userName": "Reda",
+      "rating": 4,
+      "comment": "Les épices sont bien dosées, je recommande.",
+      "date": "2026-12-09T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-103",
+      "dishId": "atlas-bowl-mediterraneen",
+      "userId": "seed-Zineb",
+      "userName": "Zineb",
+      "rating": 5,
+      "comment": "Généreux, on a fini l’assiette à deux.",
+      "date": "2026-12-06T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-104",
+      "dishId": "atlas-bowl-mediterraneen",
+      "userId": "seed-Sara",
+      "userName": "Sara",
+      "rating": 4,
+      "comment": "Très bon, un peu trop salé pour moi.",
+      "date": "2026-12-03T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-105",
+      "dishId": "atlas-limonade-menthe",
+      "userId": "seed-Amel",
+      "userName": "Amel",
+      "rating": 5,
+      "comment": "Bien frais à l’arrivée.",
+      "date": "2026-11-28T08:08:35.782143",
+      "orderId": null
+    },
+    {
+      "id": "seed-m-106",
+      "dishId": "atlas-limonade-menthe",
+      "userId": "seed-Kawtar",
+      "userName": "Kawtar",
+      "rating": 4,
+      "comment": "Rafraîchissant.",
+      "date": "2026-11-25T08:08:35.782143",
+      "orderId": null
+    }
+  ],
+  "promos": [
+    {
+      "code": "BIENVENUE10",
+      "description": "10 % sur votre commande",
+      "percent": 10,
+      "amountCents": 0,
+      "minSubtotalCents": 0,
+      "active": true,
+      "restaurantId": null
+    },
+    {
+      "code": "ZAAFRANE30",
+      "description": "30 DH offerts dès 200 DH d’achat",
+      "percent": 0,
+      "amountCents": 3000,
+      "minSubtotalCents": 20000,
+      "active": true,
+      "restaurantId": "riad"
+    },
+    {
+      "code": "MEZZE15",
+      "description": "15 % sur les mezze",
+      "percent": 15,
+      "amountCents": 0,
+      "minSubtotalCents": 0,
+      "active": true,
+      "restaurantId": "beyrouth"
+    },
+    {
+      "code": "RAMADAN20",
+      "description": "20 % pendant le Ramadan (expiré)",
+      "percent": 20,
+      "amountCents": 0,
+      "minSubtotalCents": 0,
+      "active": false,
+      "restaurantId": null
+    }
+  ],
+  "orders": [
+    {
+      "id": 1036,
+      "userId": "u-client",
+      "customerName": "Inès Bennani",
+      "restaurantId": "beyrouth",
+      "restaurantName": "Beyrouth Mezze",
+      "items": [
+        {
+          "dishId": "beyrouth-falafel",
+          "name": "Falafels (6)",
+          "unitPriceCents": 4000,
+          "quantity": 1
+        },
+        {
+          "dishId": "beyrouth-chawarma",
+          "name": "Assiette chawarma poulet",
+          "unitPriceCents": 7500,
+          "quantity": 1
+        },
+        {
+          "dishId": "beyrouth-houmous",
+          "name": "Houmous",
+          "unitPriceCents": 3500,
+          "quantity": 1
+        }
+      ],
+      "subtotalCents": 15000,
+      "deliveryFeeCents": 900,
+      "discountCents": 0,
+      "promoCode": null,
+      "address": "18 avenue Yacoub El Mansour, Majorelle",
+      "area": 0,
+      "payment": "carteTest",
+      "cardLast4": "4242",
+      "note": "",
+      "createdAt": "2026-12-13T07:08:35.785353",
+      "status": "livree",
+      "history": {
+        "recue": "2026-12-13T07:08:35.785353",
+        "enPreparation": "2026-12-13T07:10:35.785353",
+        "enLivraison": "2026-12-13T07:22:35.785353",
+        "livree": "2026-12-13T07:30:35.785353"
+      },
+      "courierId": "c-nadia",
+      "courierName": "Nadia K.",
+      "ready": true,
+      "readyAt": null,
+      "prepRemaining": 0.0,
+      "waited": 0.0,
+      "offeredTo": null,
+      "offerRemaining": 0.0,
+      "declinedBy": [],
+      "background": false
+    },
+    {
+      "id": 1038,
+      "userId": "u-client",
+      "customerName": "Inès Bennani",
+      "restaurantId": "riad",
+      "restaurantName": "Riad Zaafrane",
+      "items": [
+        {
+          "dishId": "tajine-agneau",
+          "name": "Tajine d’agneau aux pruneaux",
+          "unitPriceCents": 11000,
+          "quantity": 1
+        },
+        {
+          "dishId": "harira",
+          "name": "Harira",
+          "unitPriceCents": 2500,
+          "quantity": 2
+        },
+        {
+          "dishId": "the-menthe",
+          "name": "Thé à la menthe",
+          "unitPriceCents": 2000,
+          "quantity": 2
+        }
+      ],
+      "subtotalCents": 20000,
+      "deliveryFeeCents": 1500,
+      "discountCents": 0,
+      "promoCode": null,
+      "address": "18 avenue Yacoub El Mansour, Majorelle",
+      "area": 0,
+      "payment": "carteTest",
+      "cardLast4": "4242",
+      "note": "",
+      "createdAt": "2026-12-16T06:08:35.785353",
+      "status": "livree",
+      "history": {
+        "recue": "2026-12-16T06:08:35.785353",
+        "enPreparation": "2026-12-16T06:11:35.785353",
+        "enLivraison": "2026-12-16T06:29:35.785353",
+        "livree": "2026-12-16T06:42:35.785353"
+      },
+      "courierId": "u-livreur",
+      "courierName": "Youssef H.",
+      "ready": true,
+      "readyAt": null,
+      "prepRemaining": 0.0,
+      "waited": 0.0,
+      "offeredTo": null,
+      "offerRemaining": 0.0,
+      "declinedBy": [],
+      "background": false
+    },
+    {
+      "id": 1039,
+      "userId": "u-client",
+      "customerName": "Inès Bennani",
+      "restaurantId": "riad",
+      "restaurantName": "Riad Zaafrane",
+      "items": [
+        {
+          "dishId": "couscous-royal",
+          "name": "Couscous royal",
+          "unitPriceCents": 12000,
+          "quantity": 2
+        },
+        {
+          "dishId": "cornes-gazelle",
+          "name": "Cornes de gazelle",
+          "unitPriceCents": 3500,
+          "quantity": 1
+        }
+      ],
+      "subtotalCents": 27500,
+      "deliveryFeeCents": 1500,
+      "discountCents": 3000,
+      "promoCode": "ZAAFRANE30",
+      "address": "18 avenue Yacoub El Mansour, Majorelle",
+      "area": 0,
+      "payment": "especes",
+      "cardLast4": null,
+      "note": "",
+      "createdAt": "2026-12-18T04:08:35.785353",
+      "status": "livree",
+      "history": {
+        "recue": "2026-12-18T04:08:35.785353",
+        "enPreparation": "2026-12-18T04:10:35.785353",
+        "enLivraison": "2026-12-18T04:27:35.785353",
+        "livree": "2026-12-18T04:39:35.785353"
+      },
+      "courierId": "u-livreur",
+      "courierName": "Youssef H.",
+      "ready": true,
+      "readyAt": null,
+      "prepRemaining": 0.0,
+      "waited": 0.0,
+      "offeredTo": null,
+      "offerRemaining": 0.0,
+      "declinedBy": [],
+      "background": false
+    },
+    {
+      "id": 1040,
+      "userId": "seed-client-2",
+      "customerName": "Omar Tazi",
+      "restaurantId": "riad",
+      "restaurantName": "Riad Zaafrane",
+      "items": [
+        {
+          "dishId": "pastilla",
+          "name": "Pastilla au poulet",
+          "unitPriceCents": 9000,
+          "quantity": 1
+        },
+        {
+          "dishId": "zaalouk",
+          "name": "Zaalouk",
+          "unitPriceCents": 3000,
+          "quantity": 1
+        }
+      ],
+      "subtotalCents": 12000,
+      "deliveryFeeCents": 1500,
+      "discountCents": 0,
+      "promoCode": null,
+      "address": "Riad Dar Lalla, derb Dabachi, Médina",
+      "area": 1,
+      "payment": "carteTest",
+      "cardLast4": "4242",
+      "note": "",
+      "createdAt": "2026-12-19T07:54:35.785353",
+      "status": "enPreparation",
+      "history": {
+        "recue": "2026-12-19T07:54:35.785353",
+        "enPreparation": "2026-12-19T07:56:35.785353"
+      },
+      "courierId": null,
+      "courierName": null,
+      "ready": false,
+      "readyAt": null,
+      "prepRemaining": 20.0,
+      "waited": 0.0,
+      "offeredTo": null,
+      "offerRemaining": 0.0,
+      "declinedBy": [],
+      "background": false
+    },
+    {
+      "id": 1041,
+      "userId": "seed-client-3",
+      "customerName": "Sara El Fassi",
+      "restaurantId": "riad",
+      "restaurantName": "Riad Zaafrane",
+      "items": [
+        {
+          "dishId": "tajine-poulet",
+          "name": "Tajine de poulet au citron confit",
+          "unitPriceCents": 8500,
+          "quantity": 2
+        },
+        {
+          "dishId": "jus-orange",
+          "name": "Jus d’orange pressé",
+          "unitPriceCents": 2000,
+          "quantity": 2
+        }
+      ],
+      "subtotalCents": 21000,
+      "deliveryFeeCents": 1500,
+      "discountCents": 2100,
+      "promoCode": "BIENVENUE10",
+      "address": "9 rue Ibn Aicha, Guéliz",
+      "area": 2,
+      "payment": "especes",
+      "cardLast4": null,
+      "note": "Immeuble Atlas, 3e étage. Appelez en arrivant.",
+      "createdAt": "2026-12-19T08:04:35.785353",
+      "status": "recue",
+      "history": {
+        "recue": "2026-12-19T08:04:35.785353"
+      },
+      "courierId": null,
+      "courierName": null,
+      "ready": false,
+      "readyAt": null,
+      "prepRemaining": 0.0,
+      "waited": 0.0,
+      "offeredTo": null,
+      "offerRemaining": 0.0,
+      "declinedBy": [],
+      "background": false
+    }
+  ],
+  "couriers": [
+    {
+      "id": "u-livreur",
+      "name": "Youssef Haddad",
+      "vehicle": "scooter",
+      "rating": 4.9,
+      "userId": "u-livreur",
+      "area": 0,
+      "phase": "horsLigne",
+      "orderId": null,
+      "progress": 0.0,
+      "dwell": 0.0,
+      "deliveries": 2,
+      "earningsCents": 3200
+    },
+    {
+      "id": "c-nadia",
+      "name": "Nadia Kettani",
+      "vehicle": "scooter",
+      "rating": 4.8,
+      "userId": null,
+      "area": 1,
+      "phase": "disponible",
+      "orderId": null,
+      "progress": 0.0,
+      "dwell": 0.0,
+      "deliveries": 9,
+      "earningsCents": 14400
+    },
+    {
+      "id": "c-malik",
+      "name": "Malik Ouazzani",
+      "vehicle": "moto",
+      "rating": 4.7,
+      "userId": null,
+      "area": 2,
+      "phase": "disponible",
+      "orderId": null,
+      "progress": 0.0,
+      "dwell": 0.0,
+      "deliveries": 12,
+      "earningsCents": 19200
+    },
+    {
+      "id": "c-salma",
+      "name": "Salma Idrissi",
+      "vehicle": "velo",
+      "rating": 4.9,
+      "userId": null,
+      "area": 3,
+      "phase": "disponible",
+      "orderId": null,
+      "progress": 0.0,
+      "dwell": 0.0,
+      "deliveries": 7,
+      "earningsCents": 11200
+    },
+    {
+      "id": "c-samir",
+      "name": "Samir Benali",
+      "vehicle": "moto",
+      "rating": 4.6,
+      "userId": null,
+      "area": 4,
+      "phase": "disponible",
+      "orderId": null,
+      "progress": 0.0,
+      "dwell": 0.0,
+      "deliveries": 14,
+      "earningsCents": 22400
+    },
+    {
+      "id": "c-hajar",
+      "name": "Hajar Chraibi",
+      "vehicle": "scooter",
+      "rating": 4.8,
+      "userId": null,
+      "area": 5,
+      "phase": "disponible",
+      "orderId": null,
+      "progress": 0.0,
+      "dwell": 0.0,
+      "deliveries": 5,
+      "earningsCents": 8000
+    },
+    {
+      "id": "c-rayan",
+      "name": "Rayan Bouzid",
+      "vehicle": "scooter",
+      "rating": 4.7,
+      "userId": null,
+      "area": 0,
+      "phase": "disponible",
+      "orderId": null,
+      "progress": 0.0,
+      "dwell": 0.0,
+      "deliveries": 10,
+      "earningsCents": 16000
+    }
+  ],
+  "nextOrderId": 1042,
+  "distances": {
+    "riad>0": 1909,
+    "riad>1": 1334,
+    "riad>2": 2438,
+    "riad>3": 2366,
+    "riad>4": 3307,
+    "riad>5": 2089,
+    "beyrouth>0": 1743,
+    "beyrouth>1": 3074,
+    "beyrouth>2": 396,
+    "beyrouth>3": 1989,
+    "beyrouth>4": 3218,
+    "beyrouth>5": 3393,
+    "anatolia>0": 2201,
+    "anatolia>1": 2193,
+    "anatolia>2": 1616,
+    "anatolia>3": 880,
+    "anatolia>4": 3821,
+    "anatolia>5": 2266,
+    "sfax>0": 2244,
+    "sfax>1": 4372,
+    "sfax>2": 1831,
+    "sfax>3": 3404,
+    "sfax>4": 2719,
+    "sfax>5": 4690,
+    "andalous>0": 2733,
+    "andalous>1": 1005,
+    "andalous>2": 2725,
+    "andalous>3": 2311,
+    "andalous>4": 4352,
+    "andalous>5": 835,
+    "kalimera>0": 2317,
+    "kalimera>1": 2997,
+    "kalimera>2": 257,
+    "kalimera>3": 1372,
+    "kalimera>4": 3937,
+    "kalimera>5": 3316,
+    "atlas>0": 666,
+    "atlas>1": 2983,
+    "atlas>2": 1875,
+    "atlas>3": 2913,
+    "atlas>4": 2143,
+    "atlas>5": 3705
+  }
+}

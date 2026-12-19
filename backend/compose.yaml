@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: dar_zaafrane
+      POSTGRES_USER: dar_zaafrane
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définissez POSTGRES_PASSWORD avant de démarrer PostgreSQL}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - dar_zaafrane_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dar_zaafrane -d dar_zaafrane"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  dar_zaafrane_data:
