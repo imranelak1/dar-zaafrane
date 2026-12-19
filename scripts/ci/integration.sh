@@ -4,11 +4,12 @@ cd "$(dirname "$0")/../.."
 : "${APP_IMAGE:?}"
 [[ "${GITHUB_ACTIONS:-}" == true ]] || exit 2
 export COMPOSE_PROJECT_NAME="dz-ci-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-export POSTGRES_PASSWORD JWT_SECRET GF_SECURITY_ADMIN_PASSWORD
+export POSTGRES_ADMIN_PASSWORD POSTGRES_PASSWORD JWT_SECRET GF_SECURITY_ADMIN_PASSWORD
+POSTGRES_ADMIN_PASSWORD=$(openssl rand -hex 28)
 POSTGRES_PASSWORD=$(openssl rand -hex 24)
 JWT_SECRET=$(openssl rand -hex 32)
 GF_SECURITY_ADMIN_PASSWORD=$(openssl rand -hex 20)
-for secret in "$POSTGRES_PASSWORD" "$JWT_SECRET" "$GF_SECURITY_ADMIN_PASSWORD"; do
+for secret in "$POSTGRES_ADMIN_PASSWORD" "$POSTGRES_PASSWORD" "$JWT_SECRET" "$GF_SECURITY_ADMIN_PASSWORD"; do
   echo "::add-mask::$secret"
 done
 docker compose config --quiet

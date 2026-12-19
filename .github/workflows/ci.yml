@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 env:
   APP_IMAGE: dar-zaafrane:sha-${{ github.sha }}
 
@@ -110,8 +114,10 @@ jobs:
           registry="ghcr.io/${GITHUB_REPOSITORY,,}"
           ref="$registry:sha-$GITHUB_SHA"
           docker tag "$APP_IMAGE" "$ref"
-          docker push "$ref"
-          digest=$(docker image inspect "$ref" --format '{{index .RepoDigests 0}}')
+          docker push "$ref" | tee "$RUNNER_TEMP/push.log"
+          hash=$(sed -nE 's/.*digest: (sha256:[0-9a-f]{64}).*/\1/p' "$RUNNER_TEMP/push.log" | tail -1)
+          [[ "$hash" =~ ^sha256:[0-9a-f]{64}$ ]]
+          digest="$registry@$hash"
           [[ "$digest" == "$registry@sha256:"* ]]
           echo "image=$digest" >> "$GITHUB_OUTPUT"
           echo "Image publiée — \`$digest\`" >> "$GITHUB_STEP_SUMMARY"
