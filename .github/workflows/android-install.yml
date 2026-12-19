@@ -1,0 +1,47 @@
+name: Installer et lancer l’APK
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Identifiant de la compilation Android réussie
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer l’APK de ce dépôt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: Dar-Zaafrane-Android
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+          path: apk
+      - name: Contrôler le fichier et activer l’accélération pour l’émulateur
+        run: |
+          (cd apk && sha256sum -c Dar-Zaafrane.apk.sha256)
+          sudo chown "$(id -u)" /dev/kvm
+      - name: Tester le lancement sur Android 15
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            adb install apk/Dar-Zaafrane.apk
+            adb shell am start -W -n com.darzaafrane.dar_zaafrane/.MainActivity
+            sleep 8
+            adb shell pidof com.darzaafrane.dar_zaafrane
+            adb shell dumpsys activity activities | grep -E '(mResumedActivity|topResumedActivity).*com.darzaafrane.dar_zaafrane'
+            adb exec-out screencap -p > connexion-android.png
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Ecran-Android
+          path: connexion-android.png
+          if-no-files-found: error
+          retention-days: 7
